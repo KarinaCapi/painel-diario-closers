@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Executivo · Performance de Closers · Set–Dez 2026 · CapiHair</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f9; --surface:#ffffff; --surface-2:#f7f8fb; --border:#e4e7ee; --grid:#eceef3;
+  --text:#191919; --text-2:#5f6672; --text-3:#8a909b;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --good:#0aac23; --good-text:#006c10; --warn:#fbb315; --warn-text:#8a5d00; --bad:#dc3c3d; --bad-text:#b42324;
+  --accent:#1b64be; --hero-a:#0f4a96; --hero-b:#257de0;
+  --seq-0:#cce3fd; --seq-1:#84b9f3; --seq-2:#338ced; --seq-3:#1b64be; --seq-4:#0e3d7e;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111214; --surface:#191919; --surface-2:#202124; --border:#2e3035; --grid:#2a2c30;
+  --text:#efefef; --text-2:#a7abb3; --text-3:#7d828b;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+  --good:#0aac23; --good-text:#3fd25a; --warn:#fbb315; --warn-text:#fbb315; --bad:#dc3c3d; --bad-text:#ff7b7c;
+  --accent:#6aabf1; --hero-a:#0e3d7e; --hero-b:#1b64be;
+  --seq-0:#1d2a3d; --seq-1:#1757ac; --seq-2:#257de0; --seq-3:#6aabf1; --seq-4:#cce3fd;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;transition:background .2s,color .2s}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px 40px}
+.hero{background:linear-gradient(120deg,var(--hero-a),var(--hero-b));color:#fff;border-radius:0 0 18px 18px;padding:22px 28px 18px;margin:0 -20px 18px}
+.hero h1{font-size:1.45rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.hero .sub{opacity:.85;font-size:.86rem;margin-top:4px}
+.hero .btn-theme{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 12px;font-size:.85rem}
+.hero .btn-theme:hover{background:rgba(255,255,255,.26)}
+.filters{position:sticky;top:0;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:18px}
+.filters label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);font-weight:600;margin-bottom:3px}
+.filters .form-select{background-color:var(--surface-2);color:var(--text);border-color:var(--border);font-size:.88rem}
+.badge-period{background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-weight:500;border-radius:8px;padding:6px 10px;font-size:.8rem}
+.section-title{font-size:1rem;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:9px;color:var(--text)}
+.section-title i{color:var(--accent)}
+.section-title .hint{font-weight:400;font-size:.8rem;color:var(--text-3);margin-left:4px}
+.card-x{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px;height:100%}
+.card-x h6{font-size:.82rem;font-weight:700;color:var(--text);margin:0 0 2px}
+.card-x .csub{font-size:.75rem;color:var(--text-3);margin-bottom:8px}
+.kpi{position:relative;overflow:hidden}
+.kpi .k-top{display:flex;justify-content:space-between;align-items:flex-start}
+.kpi .k-label{font-size:.74rem;color:var(--text-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi .k-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--accent);font-size:.9rem}
+.kpi .k-value{font-size:1.55rem;font-weight:700;margin-top:6px;letter-spacing:-.02em;line-height:1.15}
+.kpi .k-value.sm{font-size:1.12rem}
+.kpi .k-foot{font-size:.76rem;color:var(--text-3);margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.kpi.is-up{border-left:3px solid var(--good)}
+.kpi.is-down{border-left:3px solid var(--bad)}
+.kpi.is-best{border-left:3px solid var(--accent)}
+.delta{font-weight:600;border-radius:6px;padding:1px 6px;font-size:.74rem;white-space:nowrap}
+.delta.up{color:var(--good-text);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.delta.down{color:var(--bad-text);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.delta.flat{color:var(--text-2);background:var(--surface-2)}
+.special{background:linear-gradient(120deg,var(--hero-a),var(--hero-b));color:#fff;border:none}
+.special .k-label,.special .k-foot{color:rgba(255,255,255,.85)}
+.special .k-icon{background:rgba(255,255,255,.18);color:#fff}
+.tbl{width:100%;font-size:.83rem;border-collapse:collapse}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);font-weight:600;border-bottom:1px solid var(--border);padding:7px 8px;text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;color:var(--text);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .muted{color:var(--text-3)}
+.bar-cell{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.bar-cell .b{height:6px;border-radius:3px;background:var(--s1);min-width:2px}
+.rank{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--surface-2);font-size:.72rem;font-weight:700;align-items:center;justify-content:center;margin-right:6px;color:var(--text-2)}
+.rank.r1{background:var(--accent);color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.meta-card .progress{height:8px;background:var(--surface-2);border-radius:5px}
+.meta-card .progress-bar{border-radius:5px}
+.insight{border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:.82rem;background:var(--surface-2);border-left:3px solid var(--border);color:var(--text)}
+.insight b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.insight.pos{border-left-color:var(--good)} .insight.pos b{color:var(--good-text)}
+.insight.alert{border-left-color:var(--bad)} .insight.alert b{color:var(--bad-text)}
+.insight.warn{border-left-color:var(--warn)} .insight.warn b{color:var(--warn-text)}
+.insight.opp{border-left-color:var(--accent)} .insight.opp b{color:var(--accent)}
+.chart{width:100%;min-height:300px}
+.chart.sm{min-height:250px}
+.note{font-size:.76rem;color:var(--text-3)}
+.pill{display:inline-block;font-size:.68rem;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.pill.warn{color:var(--warn-text);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+footer{margin-top:28px;font-size:.78rem;color:var(--text-2)}
+footer ul{padding-left:18px;margin-bottom:8px}
+footer li{margin-bottom:3px}
+.text-up{color:var(--good-text)} .text-down{color:var(--bad-text)}
+@media (max-width:768px){.hero{padding:18px}.kpi .k-value{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div id="capiGate" style="position:fixed;inset:0;z-index:9999;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font-family:Inter,'Segoe UI',sans-serif">
+<form id="capiGateF" style="width:300px"><div style="font-size:22px;font-weight:700;color:#14213D">Performance de Closers</div><div style="color:#5B6680;margin:4px 0 16px">CapiHair, acesso da diretoria</div>
+<input id="capiGateP" type="password" placeholder="Senha" aria-label="Senha" style="width:100%;padding:10px 12px;border:1px solid #D5DBE5;border-radius:8px">
+<button style="width:100%;margin-top:10px;padding:10px;border:0;border-radius:8px;background:#0E7C86;color:#fff;font-weight:600">Entrar</button><div id="capiGateE" style="color:#C2412D;font-size:13px;margin-top:8px"></div></form></div>
+<script>(function(){try{if(sessionStorage.getItem("capi-closers-ok")==="1"){document.getElementById("capiGate").remove();return;}}catch(e){}
+document.getElementById("capiGateF").addEventListener("submit",function(e){e.preventDefault();if(document.getElementById("capiGateP").value.trim()==="260820"){try{sessionStorage.setItem("capi-closers-ok","1");}catch(x){}document.getElementById("capiGate").remove();}else{document.getElementById("capiGateE").textContent="Senha incorreta. Tente de novo.";}});})();</script>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1><i class="fa-solid fa-chart-line me-2"></i>Performance de Closers · CapiHair</h1>
+        <div class="sub">Dashboard executivo semanal · Setembro a Dezembro de 2026 (31/08 a 12/12) · Botafogo · Barra · Goiânia · Atualizado em 14/12/2026</div>
+      </div>
+      <a href="./" class="btn-theme me-2" style="text-decoration:none">Placar diário</a><button class="btn-theme" id="btnTheme" type="button"><i class="fa-solid fa-moon me-1"></i><span>Modo escuro</span></button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-3"><label for="fFilial">Filial</label>
+        <select id="fFilial" class="form-select form-select-sm"></select></div>
+      <div class="col-6 col-md-3"><label for="fCloser">Closer</label>
+        <select id="fCloser" class="form-select form-select-sm"></select></div>
+      <div class="col-12 col-md-3"><label for="fPeriodo">Período</label>
+        <select id="fPeriodo" class="form-select form-select-sm"></select></div>
+      <div class="col-12 col-md-3 text-md-end"><span class="badge-period" id="periodBadge"></span></div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-gauge-high"></i>Indicadores principais<span class="hint" id="kpiHint"></span></div>
+  <div class="row g-3" id="kpiRow"></div>
+
+  <div class="section-title"><i class="fa-solid fa-bullseye"></i>Meta vs. realizado<span class="hint" id="metaHint"></span></div>
+  <div class="row g-3" id="metaRow"></div>
+
+  <div class="section-title"><i class="fa-solid fa-arrows-left-right"></i>Análise vertical e horizontal</div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Análise vertical</h6><div class="csub" id="vertSub"></div><div id="vertTbl"></div><div class="mt-3" id="vertFil"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Análise horizontal</h6><div class="csub" id="horSub"></div><div id="horTbl"></div><div id="chartHor" class="chart sm mt-2"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-filter"></i>Funil comercial e canais</div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Funil comercial</h6><div class="csub">Avaliações registradas → comparecimentos aptos a transplante → fechamentos</div><div id="chartFunil" class="chart"></div><div id="funilTbl"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Participação por canal</h6><div class="csub">Presencial, vídeo e individual analisados separadamente</div><div id="chartCanal" class="chart sm"></div><div id="canalTbl"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-ranking-star"></i>Rankings<span class="hint" id="rankHint"></span></div>
+  <div class="row g-3">
+    <div class="col-xl-7"><div class="card-x"><h6>Ranking de closers</h6><div class="csub">Ordenado por receita · conversão = fechamentos presenciais ÷ avaliações presenciais</div><div id="rankCloser"></div></div></div>
+    <div class="col-xl-5"><div class="card-x"><h6>Ranking de filiais</h6><div class="csub">Ordenado por receita</div><div id="rankFilial"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-calendar-week"></i>Evolução semanal<span class="hint">semana de segunda a sábado · semana selecionada em destaque</span></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card-x"><h6>Receita por semana</h6><div class="csub">Valor de contrato (R$)</div><div id="chartEvoRec" class="chart sm"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6>Vendas por semana</h6><div class="csub">Contratos de transplante fechados</div><div id="chartEvoVen" class="chart sm"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6>Conversão presencial por semana</h6><div class="csub">Fechamentos presenciais ÷ avaliações presenciais</div><div id="chartEvoConv" class="chart sm"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-sack-dollar"></i>Receita, conversão e ticket</div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Receita por filial</h6><div class="csub">Por mês · valor de contrato</div><div id="chartRecFil" class="chart"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Receita por closer</h6><div class="csub" id="recCloserSub"></div><div id="chartRecCloser" class="chart"></div></div></div>
+    <div class="col-lg-7"><div class="card-x"><h6>Conversão presencial por closer · mapa de calor</h6><div class="csub">Por semana · células vazias = sem avaliação presencial lançada</div><div id="chartHeat" class="chart"></div></div></div>
+    <div class="col-lg-5"><div class="card-x"><h6>Ticket médio por closer</h6><div class="csub" id="ticketSub"></div><div id="chartTicket" class="chart"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-lightbulb"></i>Insights automáticos<span class="hint" id="insHint"></span></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-circle-check text-up me-1"></i>Destaques positivos</h6><div class="mt-2" id="insPos"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-triangle-exclamation text-down me-1"></i>Alertas</h6><div class="mt-2" id="insAlert"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-rocket me-1" style="color:var(--accent)"></i>Oportunidades</h6><div class="mt-2" id="insOpp"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-user-tag"></i>Análise separada · Silvia (Goiânia)<span class="hint">fora dos totais de Goiânia e da rede</span></div>
+  <div class="row g-3" id="silviaRow"></div>
+
+  <footer>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="card-x">
+        <h6><i class="fa-solid fa-book me-1"></i>Metodologia</h6>
+        <ul class="mt-2">
+          <li><b>Fontes:</b> planilhas oficiais "CLOSERES – SETEMBRO", "CLOSERES – OUTUBRO 2026" e "CLOSERES – NOVEMBRO" (Google Drive). Vendas e receita vêm da aba TICKET MÉDIO (1 linha = 1 contrato); avaliações vêm das abas BOTAFOGO, BARRA e GOIÂNIA.</li>
+          <li><b>Receita</b> = valor de contrato vendido, não o caixa recebido. <b>Ticket médio</b> = receita ÷ vendas.</li>
+          <li><b>Conversão</b> = fechamentos presenciais ÷ avaliações presenciais. Vídeo e individual são analisados separadamente. Vetadas e tratamentos ficam fora do funil de transplante.</li>
+          <li><b>Semanas</b> de segunda a sábado. Set S5 (28–30/09) e Out S1 (01–03/10) são semanas parciais. Novembro fechado em 28/11. A semana de 30/11 a 05/12 entra no ciclo de dezembro (Dez S1), por isso dezembro aqui soma 30/11.</li>
+          <li><b>Dezembro:</b> números lidos dos relatórios diários do grupo de WhatsApp "Closeres" (a planilha não é atualizada todo dia). Avaliações presenciais aqui são os comparecimentos aptos (sem vetados); os relatórios do WhatsApp não separam avaliações individuais. Meta de dezembro definida pela gestão: 4, 1 e 1 vendas por dia útil (24, 6 e 6 por semana; 88, 22 e 23 no mês).</li>
+          <li><b>Meta:</b> 18 vendas por semana em Botafogo, 6 na Barra e 6 em Goiânia (91, 30 e 30 por mês). Com um closer filtrado, a meta da filial é dividida entre os closers ativos no mês.</li>
+          <li><b>Fórmulas corrigidas nas planilhas em 30/11/2026:</b> Set BOTAFOGO M5 e K13, Set BARRA B12 e F7, Out BOTAFOGO M5 e I13, Nov BOTAFOGO M5 e C13.</li>
+          <li><b>Base auditada e aprovada:</b> 343 vendas · R$ 5.026.838 · ticket R$ 14.656 (sem Silvia).</li>
+        </ul>
+      </div></div>
+      <div class="col-lg-6"><div class="card-x">
+        <h6><i class="fa-solid fa-clipboard-list me-1"></i>Observações e pendências para dezembro</h6>
+        <ul class="mt-2">
+          <li><b>Dezembro, pendência:</b> relatório da Assucena de sexta, 04/12, ainda não enviado no grupo.</li>
+          <li><b>Luana, 08/12:</b> o cabeçalho do relatório diz 0 fechamentos de transplante; a venda listada (paciente que veio em 03/12 para tratamento) não foi contada.</li>
+          <li><b>João Pedro, 28/11:</b> 2 vendas do Relatório Diário incluídas em Botafogo com os valores recebidos (R$ 15.800 e R$ 13.900). O valor de contrato está pendente de lançamento na aba TICKET MÉDIO, e o canal não foi informado (essas vendas entram em vendas e receita, não na conversão).</li>
+          <li><b>João Pedro, Out S4 (19–24/10):</b> zero real, por treinamento em Goiânia.</li>
+          <li><b>Avaliações individuais:</b> várias semanas têm mais fechamentos que avaliações lançadas, o que gera conversões acima de 100%. É preciso padronizar o lançamento das avaliações individuais.</li>
+          <li><b>Assucena, novembro:</b> a distribuição por semana diverge entre a aba TICKET MÉDIO e a aba BOTAFOGO (o total do mês bate em 37). Há 2 lançamentos no domingo 15/11.</li>
+          <li><b>Valores divergentes em outubro:</b> Lucas Ferreira (R$ 18.000 na lista nominal contra R$ 15.000 na TICKET MÉDIO) e Rodrigo Macedo (R$ 13.500 contra R$ 13.900). Foi usado o valor da TICKET MÉDIO.</li>
+          <li><b>Silvia:</b> definir se passa a ser closer oficial de Goiânia e lançar as avaliações dela. A venda de 27/11 está como R$ 13.999 (o recebido foi R$ 1.399): conferir.</li>
+          <li><b>Fabi, setembro:</b> 33 vendas na TICKET MÉDIO contra 32 no Relatório Diário.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="text-center mt-3 note">CapiHair · Dashboard Executivo de Performance de Closers · atualizado em 14/12/2026</div>
+  </footer>
+</div>
+
+<script>
+const D = {"weeks": [{"k": "Set1", "mes": "Set", "sem": 1, "label": "Set S1", "range": "31/08–05/09", "parcial": false}, {"k": "Set2", "mes": "Set", "sem": 2, "label": "Set S2", "range": "07–12/09", "parcial": false}, {"k": "Set3", "mes": "Set", "sem": 3, "label": "Set S3", "range": "14–19/09", "parcial": false}, {"k": "Set4", "mes": "Set", "sem": 4, "label": "Set S4", "range": "21–26/09", "parcial": false}, {"k": "Set5", "mes": "Set", "sem": 5, "label": "Set S5", "range": "28–30/09", "parcial": true}, {"k": "Out1", "mes": "Out", "sem": 1, "label": "Out S1", "range": "01–03/10", "parcial": true}, {"k": "Out2", "mes": "Out", "sem": 2, "label": "Out S2", "range": "05–10/10", "parcial": false}, {"k": "Out3", "mes": "Out", "sem": 3, "label": "Out S3", "range": "12–17/10", "parcial": false}, {"k": "Out4", "mes": "Out", "sem": 4, "label": "Out S4", "range": "19–24/10", "parcial": false}, {"k": "Out5", "mes": "Out", "sem": 5, "label": "Out S5", "range": "26–31/10", "parcial": false}, {"k": "Nov1", "mes": "Nov", "sem": 1, "label": "Nov S1", "range": "02–07/11", "parcial": false}, {"k": "Nov2", "mes": "Nov", "sem": 2, "label": "Nov S2", "range": "09–14/11", "parcial": false}, {"k": "Nov3", "mes": "Nov", "sem": 3, "label": "Nov S3", "range": "16–21/11", "parcial": false}, {"k": "Nov4", "mes": "Nov", "sem": 4, "label": "Nov S4", "range": "23–28/11", "parcial": false}, {"k": "Dez1", "mes": "Dez", "sem": 1, "label": "Dez S1", "range": "30/11–05/12", "parcial": false}, {"k": "Dez2", "mes": "Dez", "sem": 2, "label": "Dez S2", "range": "07–12/12", "parcial": false}], "av": [{"w": "Set1", "c": "Assucena", "f": "Botafogo", "avP": 8, "avV": 0, "avI": 1, "vet": 0, "trat": 1, "fP": 4, "fV": 0, "fI": 4, "fT": 0}, {"w": "Set1", "c": "João Pedro", "f": "Botafogo", "avP": 4, "avV": 0, "avI": 2, "vet": 2, "trat": 4, "fP": 2, "fV": 0, "fI": 3, "fT": 2}, {"w": "Set2", "c": "Assucena", "f": "Botafogo", "avP": 2, "avV": 0, "avI": 1, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set2", "c": "João Pedro", "f": "Botafogo", "avP": 8, "avV": 1, "avI": 0, "vet": 2, "trat": 2, "fP": 4, "fV": 1, "fI": 0, "fT": 2}, {"w": "Set3", "c": "Assucena", "f": "Botafogo", "avP": 6, "avV": 1, "avI": 1, "vet": 1, "trat": 1, "fP": 4, "fV": 0, "fI": 1, "fT": 0}, {"w": "Set3", "c": "João Pedro", "f": "Botafogo", "avP": 15, "avV": 1, "avI": 0, "vet": 4, "trat": 0, "fP": 9, "fV": 0, "fI": 1, "fT": 2}, {"w": "Set4", "c": "Assucena", "f": "Botafogo", "avP": 15, "avV": 0, "avI": 0, "vet": 1, "trat": 1, "fP": 10, "fV": 0, "fI": 2, "fT": 0}, {"w": "Set4", "c": "João Pedro", "f": "Botafogo", "avP": 6, "avV": 1, "avI": 0, "vet": 1, "trat": 5, "fP": 4, "fV": 0, "fI": 2, "fT": 4}, {"w": "Set5", "c": "Assucena", "f": "Botafogo", "avP": 6, "avV": 1, "avI": 1, "vet": 0, "trat": 0, "fP": 2, "fV": 1, "fI": 2, "fT": 0}, {"w": "Set5", "c": "João Pedro", "f": "Botafogo", "avP": 6, "avV": 0, "avI": 1, "vet": 1, "trat": 1, "fP": 7, "fV": 0, "fI": 1, "fT": 1}, {"w": "Set1", "c": "Luana", "f": "Goiânia", "avP": 2, "avV": 1, "avI": 2, "vet": 0, "trat": 1, "fP": 1, "fV": 0, "fI": 2, "fT": 0}, {"w": "Set1", "c": "Tayany", "f": "Goiânia", "avP": 2, "avV": 3, "avI": 0, "vet": 0, "trat": 1, "fP": 1, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set2", "c": "Luana", "f": "Goiânia", "avP": 1, "avV": 0, "avI": 0, "vet": 0, "trat": 0, "fP": 1, "fV": 0, "fI": 2, "fT": 0}, {"w": "Set2", "c": "Tayany", "f": "Goiânia", "avP": 1, "avV": 5, "avI": 0, "vet": 0, "trat": 1, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set3", "c": "Luana", "f": "Goiânia", "avP": 2, "avV": 0, "avI": 0, "vet": 0, "trat": 0, "fP": 1, "fV": 0, "fI": 1, "fT": 0}, {"w": "Set3", "c": "Tayany", "f": "Goiânia", "avP": 8, "avV": 0, "avI": 0, "vet": 1, "trat": 1, "fP": 2, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set4", "c": "Luana", "f": "Goiânia", "avP": 6, "avV": 2, "avI": 0, "vet": 1, "trat": 0, "fP": 5, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set4", "c": "Tayany", "f": "Goiânia", "avP": 2, "avV": 2, "avI": 0, "vet": 1, "trat": 0, "fP": 2, "fV": 0, "fI": 0, "fT": 0}, {"w": "Set5", "c": "Luana", "f": "Goiânia", "avP": 6, "avV": 1, "avI": 0, "vet": 1, "trat": 0, "fP": 2, "fV": 1, "fI": 0, "fT": 0}, {"w": "Set5", "c": "Tayany", "f": "Goiânia", "avP": 2, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 1, "fV": 1, "fI": 0, "fT": 0}, {"w": "Set1", "c": "Fabi", "f": "Barra", "avP": 9, "avV": 1, "avI": 0, "vet": 1, "trat": 2, "fP": 5, "fV": 2, "fI": 1, "fT": 0}, {"w": "Set2", "c": "Fabi", "f": "Barra", "avP": 6, "avV": 0, "avI": 2, "vet": 1, "trat": 0, "fP": 5, "fV": 0, "fI": 2, "fT": 0}, {"w": "Set3", "c": "Fabi", "f": "Barra", "avP": 5, "avV": 0, "avI": 1, "vet": 3, "trat": 2, "fP": 3, "fV": 0, "fI": 1, "fT": 1}, {"w": "Set4", "c": "Fabi", "f": "Barra", "avP": 9, "avV": 0, "avI": 2, "vet": 3, "trat": 0, "fP": 5, "fV": 0, "fI": 2, "fT": 0}, {"w": "Set5", "c": "Fabi", "f": "Barra", "avP": 5, "avV": 2, "avI": 0, "vet": 0, "trat": 0, "fP": 5, "fV": 2, "fI": 0, "fT": 0}, {"w": "Out1", "c": "Assucena", "f": "Botafogo", "avP": 2, "avV": 0, "avI": 0, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 1, "fT": 0}, {"w": "Out1", "c": "João Pedro", "f": "Botafogo", "avP": 3, "avV": 0, "avI": 0, "vet": 0, "trat": 4, "fP": 3, "fV": 0, "fI": 0, "fT": 1}, {"w": "Out2", "c": "Assucena", "f": "Botafogo", "avP": 9, "avV": 0, "avI": 1, "vet": 0, "trat": 2, "fP": 4, "fV": 0, "fI": 1, "fT": 2}, {"w": "Out2", "c": "João Pedro", "f": "Botafogo", "avP": 4, "avV": 1, "avI": 5, "vet": 2, "trat": 1, "fP": 3, "fV": 1, "fI": 4, "fT": 1}, {"w": "Out3", "c": "Assucena", "f": "Botafogo", "avP": 4, "avV": 2, "avI": 1, "vet": 1, "trat": 1, "fP": 4, "fV": 0, "fI": 0, "fT": 1}, {"w": "Out3", "c": "João Pedro", "f": "Botafogo", "avP": 8, "avV": 0, "avI": 3, "vet": 0, "trat": 1, "fP": 6, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out4", "c": "Assucena", "f": "Botafogo", "avP": 12, "avV": 0, "avI": 1, "vet": 1, "trat": 3, "fP": 9, "fV": 0, "fI": 2, "fT": 2}, {"w": "Out4", "c": "João Pedro", "f": "Botafogo", "avP": 0, "avV": 0, "avI": 0, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out5", "c": "Assucena", "f": "Botafogo", "avP": 4, "avV": 0, "avI": 3, "vet": 0, "trat": 1, "fP": 6, "fV": 1, "fI": 2, "fT": 1}, {"w": "Out5", "c": "João Pedro", "f": "Botafogo", "avP": 8, "avV": 2, "avI": 4, "vet": 0, "trat": 0, "fP": 7, "fV": 2, "fI": 4, "fT": 0}, {"w": "Out1", "c": "Luana", "f": "Goiânia", "avP": 1, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 0, "fV": 1, "fI": 0, "fT": 0}, {"w": "Out1", "c": "Tayany", "f": "Goiânia", "avP": 0, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out2", "c": "Luana", "f": "Goiânia", "avP": 4, "avV": 0, "avI": 0, "vet": 1, "trat": 0, "fP": 3, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out2", "c": "Tayany", "f": "Goiânia", "avP": 3, "avV": 3, "avI": 0, "vet": 0, "trat": 1, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out3", "c": "Luana", "f": "Goiânia", "avP": 3, "avV": 0, "avI": 3, "vet": 0, "trat": 0, "fP": 2, "fV": 0, "fI": 1, "fT": 0}, {"w": "Out3", "c": "Tayany", "f": "Goiânia", "avP": 1, "avV": 1, "avI": 0, "vet": 3, "trat": 0, "fP": 1, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out4", "c": "Luana", "f": "Goiânia", "avP": 5, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 2, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out4", "c": "Tayany", "f": "Goiânia", "avP": 3, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 1, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out5", "c": "Luana", "f": "Goiânia", "avP": 2, "avV": 0, "avI": 0, "vet": 0, "trat": 2, "fP": 1, "fV": 0, "fI": 0, "fT": 2}, {"w": "Out5", "c": "Tayany", "f": "Goiânia", "avP": 2, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out1", "c": "Fabi", "f": "Barra", "avP": 1, "avV": 0, "avI": 1, "vet": 0, "trat": 0, "fP": 0, "fV": 0, "fI": 1, "fT": 0}, {"w": "Out2", "c": "Fabi", "f": "Barra", "avP": 6, "avV": 0, "avI": 0, "vet": 0, "trat": 0, "fP": 2, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out3", "c": "Fabi", "f": "Barra", "avP": 6, "avV": 0, "avI": 0, "vet": 1, "trat": 0, "fP": 4, "fV": 0, "fI": 0, "fT": 0}, {"w": "Out4", "c": "Fabi", "f": "Barra", "avP": 8, "avV": 0, "avI": 1, "vet": 0, "trat": 2, "fP": 5, "fV": 0, "fI": 1, "fT": 1}, {"w": "Out5", "c": "Fabi", "f": "Barra", "avP": 3, "avV": 0, "avI": 0, "vet": 1, "trat": 0, "fP": 2, "fV": 0, "fI": 0, "fT": 0}, {"w": "Nov1", "c": "Assucena", "f": "Botafogo", "avP": 8, "avV": 0, "avI": 4, "vet": 0, "trat": 0, "fP": 6, "fV": 0, "fI": 4, "fT": 0}, {"w": "Nov1", "c": "João Pedro", "f": "Botafogo", "avP": 6, "avV": 0, "avI": 0, "vet": 0, "trat": 1, "fP": 4, "fV": 0, "fI": 1, "fT": 1}, {"w": "Nov2", "c": "Assucena", "f": "Botafogo", "avP": 8, "avV": 0, "avI": 1, "vet": 0, "trat": 2, "fP": 8, "fV": 0, "fI": 1, "fT": 3}, {"w": "Nov2", "c": "João Pedro", "f": "Botafogo", "avP": 10, "avV": 0, "avI": 1, "vet": 2, "trat": 1, "fP": 7, "fV": 0, "fI": 1, "fT": 2}, {"w": "Nov3", "c": "Assucena", "f": "Botafogo", "avP": 6, "avV": 0, "avI": 1, "vet": 0, "trat": 0, "fP": 5, "fV": 0, "fI": 2, "fT": 0}, {"w": "Nov3", "c": "João Pedro", "f": "Botafogo", "avP": 5, "avV": 1, "avI": 2, "vet": 0, "trat": 0, "fP": 5, "fV": 1, "fI": 2, "fT": 0}, {"w": "Nov4", "c": "Assucena", "f": "Botafogo", "avP": 6, "avV": 2, "avI": 1, "vet": 0, "trat": 3, "fP": 8, "fV": 0, "fI": 3, "fT": 2}, {"w": "Nov4", "c": "João Pedro", "f": "Botafogo", "avP": 9, "avV": 1, "avI": 2, "vet": 0, "trat": 1, "fP": 9, "fV": 1, "fI": 6, "fT": 1}, {"w": "Nov1", "c": "Luana", "f": "Goiânia", "avP": 6, "avV": 2, "avI": 1, "vet": 0, "trat": 0, "fP": 6, "fV": 0, "fI": 1, "fT": 0}, {"w": "Nov2", "c": "Luana", "f": "Goiânia", "avP": 10, "avV": 0, "avI": 2, "vet": 1, "trat": 0, "fP": 7, "fV": 0, "fI": 3, "fT": 0}, {"w": "Nov3", "c": "Luana", "f": "Goiânia", "avP": 11, "avV": 4, "avI": 0, "vet": 2, "trat": 2, "fP": 6, "fV": 0, "fI": 1, "fT": 2}, {"w": "Nov4", "c": "Luana", "f": "Goiânia", "avP": 8, "avV": 1, "avI": 0, "vet": 1, "trat": 1, "fP": 9, "fV": 0, "fI": 0, "fT": 1}, {"w": "Nov1", "c": "Fabi", "f": "Barra", "avP": 1, "avV": 0, "avI": 1, "vet": 0, "trat": 3, "fP": 1, "fV": 0, "fI": 1, "fT": 3}, {"w": "Nov2", "c": "Fabi", "f": "Barra", "avP": 5, "avV": 0, "avI": 1, "vet": 0, "trat": 1, "fP": 2, "fV": 0, "fI": 3, "fT": 0}, {"w": "Nov3", "c": "Fabi", "f": "Barra", "avP": 2, "avV": 0, "avI": 1, "vet": 1, "trat": 0, "fP": 3, "fV": 0, "fI": 1, "fT": 0}, {"w": "Nov4", "c": "Fabi", "f": "Barra", "avP": 8, "avV": 0, "avI": 7, "vet": 0, "trat": 0, "fP": 9, "fV": 1, "fI": 5, "fT": 0}, {"w": "Dez1", "c": "Assucena", "f": "Botafogo", "avP": 4, "avV": 0, "avI": 0, "vet": 2, "trat": 1, "fP": 4, "fV": 0, "fI": 0, "fT": 1}, {"w": "Dez1", "c": "João Pedro", "f": "Botafogo", "avP": 4, "avV": 1, "avI": 0, "vet": 2, "trat": 2, "fP": 6, "fV": 0, "fI": 0, "fT": 2}, {"w": "Dez1", "c": "Fabi", "f": "Barra", "avP": 5, "avV": 1, "avI": 0, "vet": 0, "trat": 0, "fP": 3, "fV": 1, "fI": 0, "fT": 0}, {"w": "Dez1", "c": "Luana", "f": "Goiânia", "avP": 10, "avV": 0, "avI": 0, "vet": 0, "trat": 2, "fP": 3, "fV": 0, "fI": 0, "fT": 2}, {"w": "Dez2", "c": "Assucena", "f": "Botafogo", "avP": 11, "avV": 1, "avI": 0, "vet": 1, "trat": 4, "fP": 10, "fV": 0, "fI": 0, "fT": 4}, {"w": "Dez2", "c": "João Pedro", "f": "Botafogo", "avP": 6, "avV": 0, "avI": 0, "vet": 2, "trat": 1, "fP": 2, "fV": 0, "fI": 0, "fT": 1}, {"w": "Dez2", "c": "Fabi", "f": "Barra", "avP": 5, "avV": 0, "avI": 0, "vet": 2, "trat": 1, "fP": 8, "fV": 0, "fI": 0, "fT": 1}, {"w": "Dez2", "c": "Luana", "f": "Goiânia", "avP": 1, "avV": 5, "avI": 0, "vet": 1, "trat": 2, "fP": 2, "fV": 0, "fI": 0, "fT": 2}], "vd": [{"w": "Set1", "d": "2026-08-31", "c": "João Pedro", "f": "Botafogo", "v": 17500.0}, {"w": "Set1", "d": "2026-08-31", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Set1", "d": "2026-08-31", "c": "Tayany", "f": "Goiânia", "v": 12500.0}, {"w": "Set1", "d": "2026-09-01", "c": "João Pedro", "f": "Botafogo", "v": 22000.0}, {"w": "Set1", "d": "2026-09-01", "c": "Luana", "f": "Goiânia", "v": 12000.0}, {"w": "Set1", "d": "2026-09-02", "c": "João Pedro", "f": "Botafogo", "v": 24000.0}, {"w": "Set1", "d": "2026-09-02", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Set1", "d": "2026-09-02", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Set1", "d": "2026-09-02", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Set1", "d": "2026-09-03", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Set1", "d": "2026-09-03", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set1", "d": "2026-09-03", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Set1", "d": "2026-09-04", "c": "Assucena", "f": "Botafogo", "v": 10000.0}, {"w": "Set1", "d": "2026-09-04", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set1", "d": "2026-09-04", "c": "João Pedro", "f": "Botafogo", "v": 22000.0}, {"w": "Set1", "d": "2026-09-04", "c": "Assucena", "f": "Botafogo", "v": 10000.0}, {"w": "Set1", "d": "2026-09-04", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set1", "d": "2026-09-04", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Set1", "d": "2026-09-04", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set1", "d": "2026-09-04", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Set1", "d": "2026-09-05", "c": "João Pedro", "f": "Botafogo", "v": 13100.0}, {"w": "Set1", "d": "2026-09-05", "c": "Fabi", "f": "Barra", "v": 10000.0}, {"w": "Set1", "d": "2026-09-05", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set1", "d": "2026-09-05", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set1", "d": "2026-09-05", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set2", "d": "2026-09-08", "c": "João Pedro", "f": "Botafogo", "v": 14100.0}, {"w": "Set2", "d": "2026-09-08", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set2", "d": "2026-09-08", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set2", "d": "2026-09-08", "c": "João Pedro", "f": "Botafogo", "v": 13500.0}, {"w": "Set2", "d": "2026-09-09", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set2", "d": "2026-09-09", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Set2", "d": "2026-09-10", "c": "João Pedro", "f": "Botafogo", "v": 15000.0}, {"w": "Set2", "d": "2026-09-10", "c": "Fabi", "f": "Barra", "v": 13500.0}, {"w": "Set2", "d": "2026-09-10", "c": "Fabi", "f": "Barra", "v": 15000.0}, {"w": "Set2", "d": "2026-09-11", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set2", "d": "2026-09-11", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Set2", "d": "2026-09-11", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set2", "d": "2026-09-12", "c": "João Pedro", "f": "Botafogo", "v": 15200.0}, {"w": "Set2", "d": "2026-09-12", "c": "Fabi", "f": "Barra", "v": 10000.0}, {"w": "Set2", "d": "2026-09-12", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set3", "d": "2026-09-14", "c": "João Pedro", "f": "Botafogo", "v": 15800.0}, {"w": "Set3", "d": "2026-09-14", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set3", "d": "2026-09-14", "c": "Tayany", "f": "Goiânia", "v": 16065.0}, {"w": "Set3", "d": "2026-09-14", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set3", "d": "2026-09-15", "c": "João Pedro", "f": "Botafogo", "v": 15000.0}, {"w": "Set3", "d": "2026-09-15", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Set3", "d": "2026-09-15", "c": "João Pedro", "f": "Botafogo", "v": 16500.0}, {"w": "Set3", "d": "2026-09-15", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Set3", "d": "2026-09-15", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set3", "d": "2026-09-15", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set3", "d": "2026-09-16", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set3", "d": "2026-09-16", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set3", "d": "2026-09-16", "c": "Tayany", "f": "Goiânia", "v": 16000.0}, {"w": "Set3", "d": "2026-09-17", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Set3", "d": "2026-09-17", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set3", "d": "2026-09-17", "c": "Luana", "f": "Goiânia", "v": 13290.0}, {"w": "Set3", "d": "2026-09-17", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Set3", "d": "2026-09-18", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set3", "d": "2026-09-18", "c": "João Pedro", "f": "Botafogo", "v": 16000.0}, {"w": "Set3", "d": "2026-09-18", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Set3", "d": "2026-09-18", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set3", "d": "2026-09-19", "c": "João Pedro", "f": "Botafogo", "v": 17000.0}, {"w": "Set3", "d": "2026-09-19", "c": "João Pedro", "f": "Botafogo", "v": 13000.0}, {"w": "Set4", "d": "2026-09-21", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-21", "c": "Fabi", "f": "Barra", "v": 12500.0}, {"w": "Set4", "d": "2026-09-21", "c": "Luana", "f": "Goiânia", "v": 18900.0}, {"w": "Set4", "d": "2026-09-21", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-22", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Set4", "d": "2026-09-22", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-22", "c": "Fabi", "f": "Barra", "v": 12200.0}, {"w": "Set4", "d": "2026-09-22", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-22", "c": "Fabi", "f": "Barra", "v": 25000.0}, {"w": "Set4", "d": "2026-09-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set4", "d": "2026-09-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set4", "d": "2026-09-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set4", "d": "2026-09-24", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-24", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-24", "c": "Tayany", "f": "Goiânia", "v": 14653.2}, {"w": "Set4", "d": "2026-09-24", "c": "Tayany", "f": "Goiânia", "v": 12000.0}, {"w": "Set4", "d": "2026-09-25", "c": "João Pedro", "f": "Botafogo", "v": 22000.0}, {"w": "Set4", "d": "2026-09-25", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Set4", "d": "2026-09-25", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set4", "d": "2026-09-25", "c": "Luana", "f": "Goiânia", "v": 17900.0}, {"w": "Set4", "d": "2026-09-25", "c": "João Pedro", "f": "Botafogo", "v": 21000.0}, {"w": "Set4", "d": "2026-09-25", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Set4", "d": "2026-09-25", "c": "Luana", "f": "Goiânia", "v": 12000.0}, {"w": "Set4", "d": "2026-09-25", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set4", "d": "2026-09-25", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Set4", "d": "2026-09-25", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set4", "d": "2026-09-26", "c": "Assucena", "f": "Botafogo", "v": 12500.0}, {"w": "Set4", "d": "2026-09-26", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Set4", "d": "2026-09-26", "c": "Assucena", "f": "Botafogo", "v": 14500.0}, {"w": "Set4", "d": "2026-09-26", "c": "Assucena", "f": "Botafogo", "v": 16000.0}, {"w": "Set4", "d": "2026-09-26", "c": "Assucena", "f": "Botafogo", "v": 14000.0}, {"w": "Set4", "d": "2026-09-26", "c": "Assucena", "f": "Botafogo", "v": 12500.0}, {"w": "Set5", "d": "2026-09-28", "c": "João Pedro", "f": "Botafogo", "v": 14740.0}, {"w": "Set5", "d": "2026-09-28", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set5", "d": "2026-09-28", "c": "Tayany", "f": "Goiânia", "v": 12000.0}, {"w": "Set5", "d": "2026-09-28", "c": "João Pedro", "f": "Botafogo", "v": 17000.0}, {"w": "Set5", "d": "2026-09-28", "c": "João Pedro", "f": "Botafogo", "v": 16200.0}, {"w": "Set5", "d": "2026-09-28", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Set5", "d": "2026-09-29", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Set5", "d": "2026-09-29", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Set5", "d": "2026-09-29", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set5", "d": "2026-09-29", "c": "João Pedro", "f": "Botafogo", "v": 13200.0}, {"w": "Set5", "d": "2026-09-29", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set5", "d": "2026-09-29", "c": "Fabi", "f": "Barra", "v": 21000.0}, {"w": "Set5", "d": "2026-09-30", "c": "João Pedro", "f": "Botafogo", "v": 15000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Set5", "d": "2026-09-30", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set5", "d": "2026-09-30", "c": "Tayany", "f": "Goiânia", "v": 16000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Luana", "f": "Goiânia", "v": 15000.0}, {"w": "Set5", "d": "2026-09-30", "c": "João Pedro", "f": "Botafogo", "v": 16000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Luana", "f": "Goiânia", "v": 14990.0}, {"w": "Set5", "d": "2026-09-30", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Set5", "d": "2026-09-30", "c": "Luana", "f": "Goiânia", "v": 15000.0}, {"w": "Set5", "d": "2026-09-30", "c": "Assucena", "f": "Botafogo", "v": 13200.0}, {"w": "Out1", "d": "2026-10-01", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Out1", "d": "2026-10-02", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out1", "d": "2026-10-02", "c": "João Pedro", "f": "Botafogo", "v": 23000.0}, {"w": "Out1", "d": "2026-10-02", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Out1", "d": "2026-10-03", "c": "Fabi", "f": "Barra", "v": 22000.0}, {"w": "Out1", "d": "2026-10-03", "c": "Luana", "f": "Goiânia", "v": 15000.0}, {"w": "Out2", "d": "2026-10-05", "c": "Assucena", "f": "Botafogo", "v": 12900.0}, {"w": "Out2", "d": "2026-10-05", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out2", "d": "2026-10-05", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Out2", "d": "2026-10-06", "c": "João Pedro", "f": "Botafogo", "v": 13000.0}, {"w": "Out2", "d": "2026-10-06", "c": "Luana", "f": "Goiânia", "v": 11500.0}, {"w": "Out2", "d": "2026-10-06", "c": "João Pedro", "f": "Botafogo", "v": 9000.0}, {"w": "Out2", "d": "2026-10-06", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Out2", "d": "2026-10-07", "c": "João Pedro", "f": "Botafogo", "v": 22500.0}, {"w": "Out2", "d": "2026-10-07", "c": "Assucena", "f": "Botafogo", "v": 14000.0}, {"w": "Out2", "d": "2026-10-07", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out2", "d": "2026-10-08", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Out2", "d": "2026-10-08", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out2", "d": "2026-10-08", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out2", "d": "2026-10-08", "c": "João Pedro", "f": "Botafogo", "v": 25000.0}, {"w": "Out2", "d": "2026-10-09", "c": "João Pedro", "f": "Botafogo", "v": 25000.0}, {"w": "Out2", "d": "2026-10-09", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out2", "d": "2026-10-10", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Out2", "d": "2026-10-10", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Out2", "d": "2026-10-10", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Out3", "d": "2026-10-13", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Out3", "d": "2026-10-13", "c": "Assucena", "f": "Botafogo", "v": 23000.0}, {"w": "Out3", "d": "2026-10-13", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Out3", "d": "2026-10-13", "c": "João Pedro", "f": "Botafogo", "v": 23500.0}, {"w": "Out3", "d": "2026-10-14", "c": "Assucena", "f": "Botafogo", "v": 11500.0}, {"w": "Out3", "d": "2026-10-14", "c": "Tayany", "f": "Goiânia", "v": 18900.0}, {"w": "Out3", "d": "2026-10-14", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Out3", "d": "2026-10-15", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Out3", "d": "2026-10-15", "c": "Fabi", "f": "Barra", "v": 15000.0}, {"w": "Out3", "d": "2026-10-15", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out3", "d": "2026-10-16", "c": "João Pedro", "f": "Botafogo", "v": 13000.0}, {"w": "Out3", "d": "2026-10-16", "c": "Assucena", "f": "Botafogo", "v": 10000.0}, {"w": "Out3", "d": "2026-10-16", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out3", "d": "2026-10-16", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out3", "d": "2026-10-16", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Out3", "d": "2026-10-17", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out3", "d": "2026-10-17", "c": "Fabi", "f": "Barra", "v": 21000.0}, {"w": "Out3", "d": "2026-10-17", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out4", "d": "2026-10-19", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Out4", "d": "2026-10-19", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out4", "d": "2026-10-19", "c": "Tayany", "f": "Goiânia", "v": 13900.0}, {"w": "Out4", "d": "2026-10-20", "c": "Assucena", "f": "Botafogo", "v": 12500.0}, {"w": "Out4", "d": "2026-10-20", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out4", "d": "2026-10-20", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out4", "d": "2026-10-21", "c": "Assucena", "f": "Botafogo", "v": 21000.0}, {"w": "Out4", "d": "2026-10-21", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Out4", "d": "2026-10-21", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Out4", "d": "2026-10-22", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Out4", "d": "2026-10-22", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out4", "d": "2026-10-22", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Out4", "d": "2026-10-22", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Out4", "d": "2026-10-22", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Out4", "d": "2026-10-23", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Out4", "d": "2026-10-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out4", "d": "2026-10-24", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Out4", "d": "2026-10-24", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out4", "d": "2026-10-24", "c": "Assucena", "f": "Botafogo", "v": 10500.0}, {"w": "Out4", "d": "2026-10-24", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Out5", "d": "2026-10-26", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Out5", "d": "2026-10-26", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out5", "d": "2026-10-26", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Out5", "d": "2026-10-27", "c": "João Pedro", "f": "Botafogo", "v": 17000.0}, {"w": "Out5", "d": "2026-10-27", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Out5", "d": "2026-10-27", "c": "Fabi", "f": "Barra", "v": 21000.0}, {"w": "Out5", "d": "2026-10-27", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Out5", "d": "2026-10-28", "c": "João Pedro", "f": "Botafogo", "v": 14000.0}, {"w": "Out5", "d": "2026-10-28", "c": "Assucena", "f": "Botafogo", "v": 20000.0}, {"w": "Out5", "d": "2026-10-28", "c": "Fabi", "f": "Barra", "v": 15000.0}, {"w": "Out5", "d": "2026-10-28", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Out5", "d": "2026-10-29", "c": "João Pedro", "f": "Botafogo", "v": 25000.0}, {"w": "Out5", "d": "2026-10-29", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Out5", "d": "2026-10-29", "c": "Luana", "f": "Goiânia", "v": 14000.0}, {"w": "Out5", "d": "2026-10-29", "c": "João Pedro", "f": "Botafogo", "v": 12900.0}, {"w": "Out5", "d": "2026-10-29", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Out5", "d": "2026-10-29", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out5", "d": "2026-10-29", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out5", "d": "2026-10-30", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Out5", "d": "2026-10-30", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Out5", "d": "2026-10-30", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Out5", "d": "2026-10-30", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Out5", "d": "2026-10-31", "c": "João Pedro", "f": "Botafogo", "v": 25000.0}, {"w": "Out5", "d": "2026-10-31", "c": "Assucena", "f": "Botafogo", "v": 13100.0}, {"w": "Out5", "d": "2026-10-31", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-03", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-03", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-03", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-04", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-04", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov1", "d": "2026-11-04", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-04", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov1", "d": "2026-11-05", "c": "João Pedro", "f": "Botafogo", "v": 10000.0}, {"w": "Nov1", "d": "2026-11-05", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Nov1", "d": "2026-11-05", "c": "João Pedro", "f": "Botafogo", "v": 16900.0}, {"w": "Nov1", "d": "2026-11-06", "c": "João Pedro", "f": "Botafogo", "v": 11000.0}, {"w": "Nov1", "d": "2026-11-06", "c": "Assucena", "f": "Botafogo", "v": 14000.0}, {"w": "Nov1", "d": "2026-11-06", "c": "Luana", "f": "Goiânia", "v": 11000.0}, {"w": "Nov1", "d": "2026-11-06", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-06", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-07", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Luana", "f": "Goiânia", "v": 18900.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Luana", "f": "Goiânia", "v": 12000.0}, {"w": "Nov1", "d": "2026-11-07", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-09", "c": "Assucena", "f": "Botafogo", "v": 16000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-09", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "João Pedro", "f": "Botafogo", "v": 14000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Nov2", "d": "2026-11-09", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Nov2", "d": "2026-11-10", "c": "João Pedro", "f": "Botafogo", "v": 11000.0}, {"w": "Nov2", "d": "2026-11-10", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Nov2", "d": "2026-11-10", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-10", "c": "João Pedro", "f": "Botafogo", "v": 14000.0}, {"w": "Nov2", "d": "2026-11-10", "c": "João Pedro", "f": "Botafogo", "v": 10500.0}, {"w": "Nov2", "d": "2026-11-11", "c": "João Pedro", "f": "Botafogo", "v": 23000.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Fabi", "f": "Barra", "v": 8500.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Assucena", "f": "Botafogo", "v": 15000.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-11", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Nov2", "d": "2026-11-12", "c": "João Pedro", "f": "Botafogo", "v": 11000.0}, {"w": "Nov2", "d": "2026-11-12", "c": "Assucena", "f": "Botafogo", "v": 14000.0}, {"w": "Nov2", "d": "2026-11-12", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-12", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-12", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-13", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-13", "c": "Luana", "f": "Goiânia", "v": 15000.0}, {"w": "Nov2", "d": "2026-11-14", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov2", "d": "2026-11-14", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov2", "d": "2026-11-14", "c": "Luana", "f": "Goiânia", "v": 25000.0}, {"w": "Nov2", "d": "2026-11-14", "c": "Luana", "f": "Goiânia", "v": 18900.0}, {"w": "Nov2", "d": "2026-11-14", "c": "Luana", "f": "Goiânia", "v": 17000.0}, {"w": "Nov2", "d": "2026-11-15", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov2", "d": "2026-11-15", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov3", "d": "2026-11-16", "c": "João Pedro", "f": "Botafogo", "v": 13500.0}, {"w": "Nov3", "d": "2026-11-16", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov3", "d": "2026-11-16", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov3", "d": "2026-11-16", "c": "Luana", "f": "Goiânia", "v": 15000.0}, {"w": "Nov3", "d": "2026-11-17", "c": "João Pedro", "f": "Botafogo", "v": 15500.0}, {"w": "Nov3", "d": "2026-11-17", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Nov3", "d": "2026-11-17", "c": "Fabi", "f": "Barra", "v": 9000.0}, {"w": "Nov3", "d": "2026-11-17", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov3", "d": "2026-11-17", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov3", "d": "2026-11-17", "c": "Assucena", "f": "Botafogo", "v": 10000.0}, {"w": "Nov3", "d": "2026-11-18", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Assucena", "f": "Botafogo", "v": 22000.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Luana", "f": "Goiânia", "v": 18900.0}, {"w": "Nov3", "d": "2026-11-18", "c": "João Pedro", "f": "Botafogo", "v": 13300.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Assucena", "f": "Botafogo", "v": 23000.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Nov3", "d": "2026-11-18", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov3", "d": "2026-11-19", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Nov3", "d": "2026-11-19", "c": "Luana", "f": "Goiânia", "v": 18900.0}, {"w": "Nov3", "d": "2026-11-19", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Nov3", "d": "2026-11-19", "c": "João Pedro", "f": "Botafogo", "v": 15000.0}, {"w": "Nov3", "d": "2026-11-19", "c": "João Pedro", "f": "Botafogo", "v": 18600.0}, {"w": "Nov3", "d": "2026-11-21", "c": "Assucena", "f": "Botafogo", "v": 20000.0}, {"w": "Nov3", "d": "2026-11-21", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Nov4", "d": "2026-11-23", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-23", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Fabi", "f": "Barra", "v": 12500.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Luana", "f": "Goiânia", "v": 13000.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "João Pedro", "f": "Botafogo", "v": 11000.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Fabi", "f": "Barra", "v": 9000.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "João Pedro", "f": "Botafogo", "v": 11000.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Luana", "f": "Goiânia", "v": 12900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-25", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "João Pedro", "f": "Botafogo", "v": 13200.0}, {"w": "Nov4", "d": "2026-11-26", "c": "João Pedro", "f": "Botafogo", "v": 23500.0}, {"w": "Nov4", "d": "2026-11-26", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Nov4", "d": "2026-11-26", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-26", "c": "Assucena", "f": "Botafogo", "v": 21000.0}, {"w": "Nov4", "d": "2026-11-26", "c": "Fabi", "f": "Barra", "v": 11000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 16500.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 12500.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Luana", "f": "Goiânia", "v": 12200.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 9000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Assucena", "f": "Botafogo", "v": 12000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 11000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 10000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 21000.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 11500.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Nov4", "d": "2026-11-27", "c": "João Pedro", "f": "Botafogo", "v": 10600.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Nov4", "d": "2026-11-28", "c": "João Pedro", "f": "Botafogo", "v": 15800.0, "prov": 1}, {"w": "Nov4", "d": "2026-11-28", "c": "João Pedro", "f": "Botafogo", "v": 13900.0, "prov": 1}, {"w": "Dez1", "d": "2026-11-30", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Dez1", "d": "2026-11-30", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Dez1", "d": "2026-11-30", "c": "Assucena", "f": "Botafogo", "v": 11000.0}, {"w": "Dez1", "d": "2026-12-02", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Dez1", "d": "2026-11-30", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Dez1", "d": "2026-12-02", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Dez1", "d": "2026-12-04", "c": "João Pedro", "f": "Botafogo", "v": 13500.0}, {"w": "Dez1", "d": "2026-12-04", "c": "João Pedro", "f": "Botafogo", "v": 9500.0}, {"w": "Dez1", "d": "2026-12-04", "c": "João Pedro", "f": "Botafogo", "v": 12500.0}, {"w": "Dez1", "d": "2026-12-04", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Dez1", "d": "2026-11-30", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Dez1", "d": "2026-12-01", "c": "Fabi", "f": "Barra", "v": 11000.0}, {"w": "Dez1", "d": "2026-12-03", "c": "Fabi", "f": "Barra", "v": 12500.0}, {"w": "Dez1", "d": "2026-12-04", "c": "Fabi", "f": "Barra", "v": 13000.0}, {"w": "Dez1", "d": "2026-11-30", "c": "Luana", "f": "Goiânia", "v": 13900.0}, {"w": "Dez1", "d": "2026-11-30", "c": "Luana", "f": "Goiânia", "v": 13200.0}, {"w": "Dez1", "d": "2026-12-01", "c": "Luana", "f": "Goiânia", "v": 13200.0}, {"w": "Dez2", "d": "2026-12-07", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Dez2", "d": "2026-12-08", "c": "Assucena", "f": "Botafogo", "v": 10000.0}, {"w": "Dez2", "d": "2026-12-08", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Assucena", "f": "Botafogo", "v": 9000.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Assucena", "f": "Botafogo", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-10", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Dez2", "d": "2026-12-10", "c": "Assucena", "f": "Botafogo", "v": 13000.0}, {"w": "Dez2", "d": "2026-12-10", "c": "Assucena", "f": "Botafogo", "v": 25000.0}, {"w": "Dez2", "d": "2026-12-11", "c": "Assucena", "f": "Botafogo", "v": 18900.0}, {"w": "Dez2", "d": "2026-12-07", "c": "João Pedro", "f": "Botafogo", "v": 18900.0}, {"w": "Dez2", "d": "2026-12-09", "c": "João Pedro", "f": "Botafogo", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-07", "c": "Fabi", "f": "Barra", "v": 12000.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Fabi", "f": "Barra", "v": 10000.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Fabi", "f": "Barra", "v": 11000.0}, {"w": "Dez2", "d": "2026-12-11", "c": "Fabi", "f": "Barra", "v": 12500.0}, {"w": "Dez2", "d": "2026-12-12", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-12", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-12", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-12", "c": "Fabi", "f": "Barra", "v": 13900.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Luana", "f": "Goiânia", "v": 14000.0}, {"w": "Dez2", "d": "2026-12-09", "c": "Luana", "f": "Goiânia", "v": 12500.0}], "sil": [{"w": "Nov4", "d": "2026-11-24", "c": "Silvia", "f": "Goiânia", "v": 12900.0}, {"w": "Nov4", "d": "2026-11-24", "c": "Silvia", "f": "Goiânia", "v": 12900.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Silvia", "f": "Goiânia", "v": 18000.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Silvia", "f": "Goiânia", "v": 13800.0}, {"w": "Nov4", "d": "2026-11-25", "c": "Silvia", "f": "Goiânia", "v": 13800.0}, {"w": "Nov4", "d": "2026-11-27", "c": "Silvia", "f": "Goiânia", "v": 13999.0}]};
+const META_SEM = {"Botafogo":18,"Barra":6,"Goiânia":6};
+const META_MES = {"Botafogo":91,"Barra":30,"Goiânia":30};
+// Metas por mês definidas pela gestão (dezembro/2026: 4, 1 e 1 vendas por dia útil; 22, 22 e 23 dias úteis)
+const META_SEM_M = {"Dez":{"Botafogo":24,"Barra":6,"Goiânia":6}};
+const META_MES_M = {"Dez":{"Botafogo":88,"Barra":22,"Goiânia":23}};
+const FILIAIS = ["Botafogo","Barra","Goiânia"];
+const CLOSERS = {"Botafogo":["João Pedro","Assucena"],"Barra":["Fabi"],"Goiânia":["Luana","Tayany"]};
+const ALL_CLOSERS = ["João Pedro","Assucena","Fabi","Luana","Tayany"];
+const CLOSER_FIL = {"João Pedro":"Botafogo","Assucena":"Botafogo","Fabi":"Barra","Luana":"Goiânia","Tayany":"Goiânia"};
+const MESES = ["Set","Out","Nov","Dez"];
+const MES_NOME = {"Set":"Setembro","Out":"Outubro","Nov":"Novembro","Dez":"Dezembro"};
+const FIL_SLOT = {"Botafogo":"--s1","Barra":"--s2","Goiânia":"--s3"};
+const WKEYS = D.weeks.map(w=>w.k);
+const WK = Object.fromEntries(D.weeks.map(w=>[w.k,w]));
+const S = {filial:"todas", closer:"todos", periodo:"w:Dez2"};
+
+// ---------- helpers ----------
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+const brlK = v => v>=1e6 ? "R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi" : "R$ "+(v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil";
+const num = v => Math.round(v).toLocaleString("pt-BR");
+const pct = (v,d=1) => (v==null||!isFinite(v)) ? "—" : v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
+const div = (a,b) => b ? a/b : null;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function weeksOf(p){
+  if(p==="all") return WKEYS.slice();
+  if(p.startsWith("m:")) return WKEYS.filter(k=>WK[k].mes===p.slice(2));
+  return [p.slice(2)];
+}
+function ptype(p){return p==="all"?"all":p[0];}
+function refWeek(p){const ws=weeksOf(p);return ws[ws.length-1];}
+function prevWeek(k){const i=WKEYS.indexOf(k);return i>0?WKEYS[i-1]:null;}
+function prevPeriod(p){
+  if(p==="all") return null;
+  if(p.startsWith("m:")){const i=MESES.indexOf(p.slice(2));return i>0?"m:"+MESES[i-1]:null;}
+  const pw=prevWeek(p.slice(2)); return pw?"w:"+pw:null;
+}
+function sameWeekPrevMonth(k){
+  const w=WK[k], i=MESES.indexOf(w.mes); if(i<1) return null;
+  const c=MESES[i-1]+w.sem; return WK[c]?c:null;
+}
+function periodLabel(p){
+  if(p==="all") return "Set–Dez 2026 (31/08 a 12/12)";
+  if(p.startsWith("m:")) return MES_NOME[p.slice(2)]+" 2026";
+  const w=WK[p.slice(2)]; return MES_NOME[w.mes]+" · Semana "+w.sem+" ("+w.range+")"+(w.parcial?" · parcial":"");
+}
+function shortLabel(p){
+  if(!p) return "—";
+  if(p==="all") return "Set–Dez";
+  if(p.startsWith("m:")) return MES_NOME[p.slice(2)];
+  const w=WK[p.slice(2)]; return w.label+" ("+w.range+")";
+}
+function matchF(rf,rc,f,c){
+  f = f===undefined?S.filial:f; c = c===undefined?S.closer:c;
+  if(f!=="todas" && rf!==f) return false;
+  if(c!=="todos" && rc!==c) return false;
+  return true;
+}
+function agg(ws,f,c){
+  const set=new Set(ws);
+  const o={avP:0,avV:0,avI:0,vet:0,trat:0,fP:0,fV:0,fI:0,fT:0,n:0,rec:0,prov:0};
+  D.av.forEach(r=>{ if(set.has(r.w)&&matchF(r.f,r.c,f,c)){ ["avP","avV","avI","vet","trat","fP","fV","fI","fT"].forEach(k=>o[k]+=r[k]); }});
+  D.vd.forEach(r=>{ if(set.has(r.w)&&matchF(r.f,r.c,f,c)){ o.n++; o.rec+=r.v; if(r.prov) o.prov++; }});
+  o.aval=o.avP+o.avV+o.avI; o.fech=o.fP+o.fV+o.fI; o.reg=o.aval+o.vet+o.trat;
+  o.convP=div(o.fP,o.avP); o.convV=div(o.fV,o.avV); o.convI=div(o.fI,o.avI);
+  o.ticket=div(o.rec,o.n);
+  return o;
+}
+function activeClosers(fil,mes){
+  const ws=new Set(WKEYS.filter(k=>WK[k].mes===mes));
+  return CLOSERS[fil].filter(c=>D.av.some(r=>ws.has(r.w)&&r.c===c&&(r.avP+r.avV+r.avI+r.fP+r.fV+r.fI)>0)||D.vd.some(r=>ws.has(r.w)&&r.c===c));
+}
+function metaFor(p,f,c){
+  f = f===undefined?S.filial:f; c = c===undefined?S.closer:c;
+  const t=ptype(p), ws=weeksOf(p);
+  const meses=[...new Set(ws.map(k=>WK[k].mes))];
+  const fils = c!=="todos" ? [CLOSER_FIL[c]] : (f==="todas"?FILIAIS:[f]);
+  let m=0;
+  meses.forEach(mes=>{
+    fils.forEach(fl=>{
+      const base = t==="w" ? (META_SEM_M[mes]||META_SEM)[fl] : (META_MES_M[mes]||META_MES)[fl];
+      let share=1;
+      if(c!=="todos"){const ac=activeClosers(fl,mes); share = ac.includes(c)? 1/ac.length : 0;}
+      m += base*share;
+    });
+  });
+  return m;
+}
+function delta(cur,prev,mode){
+  if(prev==null||cur==null||!isFinite(prev)) return '<span class="delta flat">sem base</span>';
+  let d, txt;
+  if(mode==="pp"){ d=(cur-prev)*100; txt=(d>=0?"+":"")+d.toLocaleString("pt-BR",{maximumFractionDigits:1})+" p.p."; }
+  else { if(prev===0) return '<span class="delta flat">sem base</span>'; d=(cur-prev)/prev*100; txt=(d>=0?"+":"")+d.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"; }
+  const cls = Math.abs(d)<0.05?"flat":(d>0?"up":"down");
+  const ic = cls==="up"?"fa-arrow-trend-up":(cls==="down"?"fa-arrow-trend-down":"fa-minus");
+  return `<span class="delta ${cls}"><i class="fa-solid ${ic} me-1"></i>${txt}</span>`;
+}
+function dirOf(cur,prev){ if(prev==null||cur==null||!isFinite(prev)||prev===cur) return 0; return cur>prev?1:-1; }
+
+// ---------- filters ----------
+function fillFilters(){
+  const ff=document.getElementById("fFilial");
+  ff.innerHTML='<option value="todas">Todas as filiais</option>'+FILIAIS.map(f=>`<option>${f}</option>`).join("");
+  ff.value=S.filial;
+  fillCloser();
+  const fp=document.getElementById("fPeriodo");
+  let h='<option value="all">Todo o período (Set–Dez)</option><optgroup label="Mês">'+MESES.map(m=>`<option value="m:${m}">${MES_NOME[m]}${m==="Nov"?" (até 28/11)":(m==="Dez"?" (30/11 a 12/12)":"")}</option>`).join("")+'</optgroup>';
+  MESES.forEach(m=>{ h+=`<optgroup label="Semanas · ${MES_NOME[m]}">`+D.weeks.filter(w=>w.mes===m).map(w=>`<option value="w:${w.k}">${w.label} · ${w.range}${w.parcial?" (parcial)":""}</option>`).join("")+'</optgroup>'; });
+  fp.innerHTML=h; fp.value=S.periodo;
+}
+function fillCloser(){
+  const fc=document.getElementById("fCloser");
+  const list = S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial];
+  fc.innerHTML='<option value="todos">Todos os closers</option>'+list.map(c=>`<option>${c}</option>`).join("");
+  if(S.closer!=="todos" && !list.includes(S.closer)) S.closer="todos";
+  fc.value=S.closer;
+}
+
+// ---------- KPIs ----------
+function kpiCard(o){
+  const cls = o.best?"is-best":(o.dir>0?"is-up":(o.dir<0?"is-down":""));
+  return `<div class="col-6 col-md-4 col-xl-3"><div class="card-x kpi ${o.special?"special":cls}">
+    <div class="k-top"><div class="k-label">${o.label}</div><div class="k-icon"><i class="fa-solid ${o.icon}"></i></div></div>
+    <div class="k-value ${o.sm?"sm":""}">${o.value}</div>
+    <div class="k-foot">${o.foot||""}</div></div></div>`;
+}
+function renderKPIs(){
+  const p=S.periodo, ws=weeksOf(p), pp=prevPeriod(p);
+  const a=agg(ws), b=pp?agg(weeksOf(pp)):null;
+  const vs = pp?` vs ${shortLabel(pp)}`:"";
+  const meta=metaFor(p), metaPrev=pp?metaFor(pp):null;
+  const ating=div(a.n,meta), atingPrev=b&&metaPrev?div(b.n,metaPrev):null;
+  const rw=refWeek(p), pw=prevWeek(rw);
+  const ra=agg([rw]), rb=pw?agg([pw]):null;
+  // best closer / filial of the reference week (respecting filial filter)
+  const cands = (S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]).filter(c=>S.closer==="todos"||c===S.closer);
+  const bc = cands.map(c=>({c,x:agg([rw],"todas",c)})).filter(o=>o.x.n>0).sort((x,y)=>y.x.rec-x.x.rec)[0];
+  const fcands = S.filial==="todas"?FILIAIS:[S.filial];
+  const bf = fcands.map(f=>({f,x:agg([rw],f,"todos"),m:metaFor("w:"+rw,f,"todos")})).filter(o=>o.x.n>0).sort((x,y)=>y.x.rec-x.x.rec)[0];
+  const mesRef=WK[rw].mes, tm=agg(weeksOf("m:"+mesRef)), mi=MESES.indexOf(mesRef), tmPrev=mi>0?agg(weeksOf("m:"+MESES[mi-1])):null;
+  const provNote = a.prov?` <span class="pill warn" title="Vendas do Relatório Diário com valor de contrato pendente">${a.prov} provisória(s)</span>`:"";
+  const cards=[
+    {label:"Total de vendas",icon:"fa-handshake",value:num(a.n),foot:delta(a.n,b&&b.n)+vs+provNote,dir:dirOf(a.n,b&&b.n)},
+    {label:"Receita gerada",icon:"fa-sack-dollar",value:brl(a.rec),foot:delta(a.rec,b&&b.rec)+vs,dir:dirOf(a.rec,b&&b.rec)},
+    {label:"Ticket médio",icon:"fa-receipt",value:a.ticket?brl(a.ticket):"—",foot:delta(a.ticket,b&&b.ticket)+vs,dir:dirOf(a.ticket,b&&b.ticket)},
+    {label:"Conversão presencial",icon:"fa-percent",value:pct(a.convP!=null?a.convP*100:null),foot:delta(a.convP,b&&b.convP,"pp")+` · ${a.fP}/${a.avP}`,dir:dirOf(a.convP,b&&b.convP)},
+    {label:"Avaliações presenciais",icon:"fa-user-doctor",value:num(a.avP),foot:delta(a.avP,b&&b.avP)+vs,dir:dirOf(a.avP,b&&b.avP)},
+    {label:"Avaliações por vídeo",icon:"fa-video",value:num(a.avV),foot:delta(a.avV,b&&b.avV)+vs,dir:dirOf(a.avV,b&&b.avV)},
+    {label:"Fechamentos presenciais",icon:"fa-file-signature",value:num(a.fP),foot:delta(a.fP,b&&b.fP)+vs,dir:dirOf(a.fP,b&&b.fP)},
+    {label:"Fechamentos por vídeo",icon:"fa-laptop-medical",value:num(a.fV),foot:delta(a.fV,b&&b.fV)+` · conv. vídeo ${pct(a.convV!=null?a.convV*100:null)}`,dir:dirOf(a.fV,b&&b.fV)},
+    {label:"Meta (vendas)",icon:"fa-bullseye",value:num(meta),foot:(ptype(p)==="w"?"meta semanal":(ptype(p)==="m"?"meta mensal":"soma das metas mensais"))+(S.closer!=="todos"?" · rateio":"")},
+    {label:"Realizado",icon:"fa-flag-checkered",value:num(a.n),foot:`${num(a.n)} de ${num(meta)} vendas`,dir:a.n>=meta?1:-1},
+    {label:"% de atingimento",icon:"fa-chart-pie",value:pct(ating!=null?ating*100:null),foot:delta(ating,atingPrev,"pp")+vs,dir:ating!=null?(ating>=1?1:-1):0},
+    {label:"Crescimento semanal",icon:"fa-arrow-trend-up",value:rb&&rb.rec?((ra.rec-rb.rec)/rb.rec*100>=0?"+":"")+pct((ra.rec-rb.rec)/rb.rec*100):"—",foot:`receita ${WK[rw].label} vs ${pw?WK[pw].label:"—"} · vendas ${delta(ra.n,rb&&rb.n)}`,dir:dirOf(ra.rec,rb&&rb.rec)},
+    {label:"Melhor closer da semana",icon:"fa-trophy",value:bc?esc(bc.c):"—",sm:true,best:!!bc,foot:bc?`${WK[rw].label}: ${brl(bc.x.rec)} · ${bc.x.n} vendas`:"sem vendas na semana"},
+    {label:"Melhor filial da semana",icon:"fa-building",value:bf?esc(bf.f):"—",sm:true,best:!!bf,foot:bf?`${WK[rw].label}: ${brl(bf.x.rec)} · ${bf.x.n}/${bf.m} da meta`:"sem vendas na semana"},
+    {label:"Avaliações individuais",icon:"fa-user",value:num(a.avI),foot:`${a.fI} fechamentos individuais`+(a.fI>a.avI?' <span class="pill warn">fech. &gt; aval.</span>':''),dir:dirOf(a.avI,b&&b.avI)},
+    {label:"Ticket médio do mês",icon:"fa-star",special:true,value:tm.ticket?brl(tm.ticket):"—",foot:`${MES_NOME[mesRef]}: ${tm.n} vendas · ${brl(tm.rec)}`+(tmPrev&&tmPrev.ticket?` · ${MES_NOME[MESES[mi-1]]}: ${brl(tmPrev.ticket)}`:"")},
+  ];
+  document.getElementById("kpiRow").innerHTML=cards.map(kpiCard).join("");
+  document.getElementById("kpiHint").textContent = periodLabel(p) + (pp?" · comparado com "+shortLabel(pp):"");
+}
+
+// ---------- Meta ----------
+function renderMeta(){
+  const p=S.periodo, ws=weeksOf(p);
+  const fils = S.closer!=="todos"?[CLOSER_FIL[S.closer]]:(S.filial==="todas"?FILIAIS:[S.filial]);
+  let h="", tn=0, tm=0;
+  fils.forEach(f=>{
+    const c = S.closer;
+    const x=agg(ws,f,c), m=metaFor(p,f,c), r=div(x.n,m);
+    tn+=x.n; tm+=m;
+    const col = r>=1?"var(--good)":(r>=0.7?"var(--warn)":"var(--bad)");
+    const ic = r>=1?"fa-circle-check text-up":(r>=0.7?"fa-circle-exclamation":"fa-circle-xmark text-down");
+    const lbl = r>=1?"Meta atingida":(r>=0.7?"Atenção":"Abaixo da meta");
+    h+=`<div class="col-6 col-lg-3"><div class="card-x meta-card">
+      <div class="d-flex justify-content-between"><span class="k-label" style="font-size:.74rem;font-weight:600;text-transform:uppercase;color:var(--text-2)"><span class="dot" style="background:var(${FIL_SLOT[f]})"></span>${f}${c!=="todos"?" · "+esc(c):""}</span><span class="note"><i class="fa-solid ${ic} me-1"></i>${lbl}</span></div>
+      <div class="kpi"><div class="k-value">${num(x.n)} <span style="font-size:.9rem;color:var(--text-3);font-weight:500">/ ${num(m)}</span></div></div>
+      <div class="progress mt-2 mb-1"><div class="progress-bar" style="width:${Math.min((r||0)*100,100)}%;background:${col}"></div></div>
+      <div class="note">${pct(r!=null?r*100:null)} de atingimento · ${brl(x.rec)}</div></div></div>`;
+  });
+  if(fils.length>1){
+    const r=div(tn,tm), col=r>=1?"var(--good)":(r>=0.7?"var(--warn)":"var(--bad)");
+    h+=`<div class="col-6 col-lg-3"><div class="card-x meta-card special" style="color:#fff">
+      <div class="d-flex justify-content-between"><span style="font-size:.74rem;font-weight:600;text-transform:uppercase;opacity:.85">Total da rede</span><span style="font-size:.76rem;opacity:.85">${r>=1?"Meta atingida":"Em andamento"}</span></div>
+      <div style="font-size:1.55rem;font-weight:700;margin-top:6px">${num(tn)} <span style="font-size:.9rem;opacity:.75;font-weight:500">/ ${num(tm)}</span></div>
+      <div class="progress mt-2 mb-1" style="background:rgba(255,255,255,.25)"><div class="progress-bar" style="width:${Math.min((r||0)*100,100)}%;background:#fff"></div></div>
+      <div style="font-size:.76rem;opacity:.85">${pct(r*100)} de atingimento</div></div></div>`;
+  }
+  document.getElementById("metaRow").innerHTML=h;
+  document.getElementById("metaHint").textContent=periodLabel(p);
+}
+
+// ---------- Vertical / Horizontal ----------
+function cmpRows(a,b){
+  const rows=[
+    ["Vendas",a.n,b&&b.n,"n"],["Receita",a.rec,b&&b.rec,"brl"],["Ticket médio",a.ticket,b&&b.ticket,"brl"],
+    ["Conversão presencial",a.convP,b&&b.convP,"pp"],["Avaliações presenciais",a.avP,b&&b.avP,"n"],["Avaliações por vídeo",a.avV,b&&b.avV,"n"]];
+  return rows.map(([l,c,p,t])=>{
+    const f = v=>v==null?"—":(t==="brl"?brl(v):(t==="pp"?pct(v*100):num(v)));
+    let abs="—";
+    if(c!=null&&p!=null){ if(t==="pp") abs=((c-p)*100>=0?"+":"")+((c-p)*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+" p.p."; else abs=(c-p>=0?"+":"−")+(t==="brl"?brl(Math.abs(c-p)):num(Math.abs(c-p))); }
+    return `<tr><td>${l}</td><td>${f(c)}</td><td class="muted">${f(p)}</td><td>${abs}</td><td>${t==="pp"?delta(c,p,"pp"):delta(c,p)}</td></tr>`;
+  }).join("");
+}
+function renderVertical(){
+  const rw=refWeek(S.periodo), pm=sameWeekPrevMonth(rw);
+  const a=agg([rw]), b=pm?agg([pm]):null;
+  document.getElementById("vertSub").innerHTML = `${WK[rw].label} (${WK[rw].range}) vs mesma semana do mês anterior: ${pm?WK[pm].label+" ("+WK[pm].range+")":"agosto fora do escopo"}`+((WK[rw].parcial||(pm&&WK[pm].parcial))?' <span class="pill warn">semana parcial na comparação</span>':"")+(pm==="Out4"&&(S.closer==="todos"||S.closer==="João Pedro")&&S.filial!=="Barra"&&S.filial!=="Goiânia"?' <span class="pill">Out S4: João Pedro em treinamento</span>':"");
+  document.getElementById("vertTbl").innerHTML = `<table class="tbl"><thead><tr><th>Indicador</th><th>${WK[rw].label}</th><th>${pm?WK[pm].label:"—"}</th><th>Cresc. absoluto</th><th>Cresc. %</th></tr></thead><tbody>${cmpRows(a,b)}</tbody></table>`;
+  if(pm && S.closer==="todos"){
+    const fils=S.filial==="todas"?FILIAIS:[S.filial];
+    document.getElementById("vertFil").innerHTML = `<table class="tbl"><thead><tr><th>Filial</th><th>Receita atual</th><th>Receita anterior</th><th>Var. receita</th><th>Var. conversão</th></tr></thead><tbody>`+
+      fils.map(f=>{const x=agg([rw],f,"todos"),y=agg([pm],f,"todos");return `<tr><td><span class="dot" style="background:var(${FIL_SLOT[f]})"></span>${f}</td><td>${brl(x.rec)}</td><td class="muted">${brl(y.rec)}</td><td>${delta(x.rec,y.rec)}</td><td>${delta(x.convP,y.convP,"pp")}</td></tr>`;}).join("")+`</tbody></table>`;
+  } else document.getElementById("vertFil").innerHTML="";
+}
+function renderHorizontal(){
+  const rw=refWeek(S.periodo), mes=WK[rw].mes;
+  const mw=WKEYS.filter(k=>WK[k].mes===mes);
+  const i=mw.indexOf(rw), pw=i>0?mw[i-1]:null;
+  const a=agg([rw]), b=pw?agg([pw]):null;
+  document.getElementById("horSub").innerHTML = pw?`Últimas 2 semanas de ${MES_NOME[mes]}: ${WK[pw].label} (${WK[pw].range}) → ${WK[rw].label} (${WK[rw].range})`:`${WK[rw].label} é a primeira semana de ${MES_NOME[mes]}, então não há semana anterior no mesmo mês`;
+  const rows=[["Vendas",a.n,b&&b.n,"n"],["Receita",a.rec,b&&b.rec,"brl"],["Conversão presencial",a.convP,b&&b.convP,"pp"],["Ticket médio",a.ticket,b&&b.ticket,"brl"]];
+  document.getElementById("horTbl").innerHTML = `<table class="tbl"><thead><tr><th>Evolução</th><th>${pw?WK[pw].label:"—"}</th><th>${WK[rw].label}</th><th>Variação</th></tr></thead><tbody>`+
+    rows.map(([l,c,p,t])=>{const f=v=>v==null?"—":(t==="brl"?brl(v):(t==="pp"?pct(v*100):num(v)));return `<tr><td>${l}</td><td class="muted">${f(p)}</td><td>${f(c)}</td><td>${t==="pp"?delta(c,p,"pp"):delta(c,p)}</td></tr>`;}).join("")+`</tbody></table>`;
+  // chart: weeks of the month, receita bars, selected highlighted
+  const xs=mw.map(k=>WK[k].label), ys=mw.map(k=>agg([k]).rec);
+  const cols=mw.map(k=>k===rw||k===pw?css("--s1"):css("--seq-1"));
+  Plotly.react("chartHor",[{type:"bar",x:xs,y:ys,marker:{color:cols},hovertemplate:"%{x}<br>Receita: R$ %{y:,.0f}<extra></extra>",text:ys.map(v=>brlK(v)),textposition:"outside",cliponaxis:false,textfont:{color:css("--text-2"),size:11}}],
+    baseLayout({margin:{t:20,b:30,l:50,r:10},yaxis:{tickprefix:"R$ ",tickformat:",.0f"},height:220}),PCFG);
+}
+
+// ---------- Plotly base ----------
+const PCFG={displayModeBar:false,responsive:true};
+function baseLayout(extra){
+  const ax={gridcolor:css("--grid"),linecolor:css("--border"),zerolinecolor:css("--border"),tickfont:{color:css("--text-2"),size:11},title:{font:{color:css("--text-2"),size:11}}};
+  const L={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"Inter,Segoe UI,Roboto,sans-serif",color:css("--text"),size:12},
+    margin:{t:16,b:40,l:56,r:16},xaxis:{...ax},yaxis:{...ax},showlegend:false,
+    hoverlabel:{bgcolor:css("--surface"),bordercolor:css("--border"),font:{color:css("--text"),size:12}},
+    legend:{orientation:"h",y:1.12,x:0,font:{color:css("--text-2"),size:11}},separators:",."};
+  if(extra){ for(const k in extra){ if((k==="xaxis"||k==="yaxis")&&typeof extra[k]==="object") L[k]={...L[k],...extra[k]}; else L[k]=extra[k]; } }
+  return L;
+}
+
+// ---------- Funil ----------
+function renderFunil(){
+  const a=agg(weeksOf(S.periodo));
+  const st=[["Avaliações registradas",a.reg],["Comparecimentos aptos",a.aval],["Fechamentos",a.fech]];
+  const cols=[css("--seq-1"),css("--seq-2"),css("--seq-3")];
+  Plotly.react("chartFunil",[{type:"funnel",y:st.map(s=>s[0]),x:st.map(s=>s[1]),textinfo:"value+percent initial",marker:{color:cols},connector:{line:{color:css("--border"),width:1},fillcolor:css("--surface-2")},
+    textfont:{color:"#fff",size:13},hovertemplate:"%{y}: %{x}<br>%{percentInitial:.1%} do total registrado<extra></extra>"}],
+    baseLayout({margin:{t:10,b:10,l:150,r:20},height:250,yaxis:{tickfont:{color:css("--text"),size:12}}}),PCFG);
+  const c1=div(a.aval,a.reg), c2=div(a.fech,a.aval), cA=div(a.fech,a.reg);
+  document.getElementById("funilTbl").innerHTML=`<table class="tbl mt-1"><thead><tr><th>Etapa</th><th>Volume</th><th>Conv. da etapa</th><th>Conv. acumulada</th></tr></thead><tbody>
+   <tr><td>Avaliações registradas <span class="note">(inclui ${a.vet} vetadas e ${a.trat} tratamentos)</span></td><td>${num(a.reg)}</td><td>—</td><td>100%</td></tr>
+   <tr><td>Comparecimentos aptos <span class="note">(${a.avP} pres. · ${a.avV} vídeo · ${a.avI} indiv.)</span></td><td>${num(a.aval)}</td><td>${pct(c1!=null?c1*100:null)}</td><td>${pct(c1!=null?c1*100:null)}</td></tr>
+   <tr><td>Fechamentos <span class="note">(${a.fP} pres. · ${a.fV} vídeo · ${a.fI} indiv.)</span></td><td>${num(a.fech)}</td><td>${pct(c2!=null?c2*100:null)}</td><td>${pct(cA!=null?cA*100:null)}</td></tr></tbody></table>
+   ${a.fech>a.aval?'<div class="note mt-1"><span class="pill warn">atenção</span> Há mais fechamentos que comparecimentos lançados, provavelmente avaliações individuais ou de semanas anteriores que não foram lançadas.</div>':""}<div class="note mt-1">Na etapa Fechamentos entram todos os canais. A taxa oficial de conversão (presencial) é ${pct(a.convP!=null?a.convP*100:null)}.</div>`;
+}
+
+// ---------- Canal ----------
+function renderCanal(){
+  const a=agg(weeksOf(S.periodo));
+  const cats=["Presencial","Vídeo","Individual"], av=[a.avP,a.avV,a.avI], fe=[a.fP,a.fV,a.fI];
+  Plotly.react("chartCanal",[
+    {type:"bar",name:"Avaliações",x:cats,y:av,marker:{color:css("--s1")},hovertemplate:"%{x}<br>Avaliações: %{y}<extra></extra>"},
+    {type:"bar",name:"Fechamentos",x:cats,y:fe,marker:{color:css("--s2")},hovertemplate:"%{x}<br>Fechamentos: %{y}<extra></extra>"}],
+    baseLayout({barmode:"group",bargap:.35,bargroupgap:.08,showlegend:true,height:230,margin:{t:30,b:30,l:40,r:10}}),PCFG);
+  const tk=a.ticket||0, tf=a.fech||0;
+  const rows=cats.map((c,i)=>{const conv=div(fe[i],av[i]);const share=div(fe[i],tf);return `<tr><td>${c}${i===0?' <span class="pill">oficial</span>':""}</td><td>${av[i]}</td><td>${fe[i]}</td><td>${pct(conv!=null?conv*100:null)}${conv>1?' <span class="pill warn">&gt;100%</span>':""}</td><td>${pct(share!=null?share*100:null)}</td><td>${brl(fe[i]*tk)}</td></tr>`;}).join("");
+  document.getElementById("canalTbl").innerHTML=`<table class="tbl mt-1"><thead><tr><th>Canal</th><th>Avaliações</th><th>Fechamentos</th><th>Conversão</th><th>% dos fechamentos</th><th>Receita est.*</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="note mt-1">* A planilha não informa o canal de cada contrato. A receita por canal é estimada como fechamentos do canal × ticket médio do período.</div>`;
+}
+
+// ---------- Rankings ----------
+function renderRankings(){
+  const ws=weeksOf(S.periodo);
+  const cl=(S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]).map(c=>({c,x:agg(ws,"todas",c)})).filter(o=>o.x.n>0||o.x.aval>0).sort((a,b)=>b.x.rec-a.x.rec);
+  const mx=Math.max(1,...cl.map(o=>o.x.rec));
+  document.getElementById("rankCloser").innerHTML=`<table class="tbl"><thead><tr><th>Closer</th><th>Receita</th><th>Fechamentos</th><th>Conv. presencial</th><th>Conv. vídeo</th><th>Ticket médio</th></tr></thead><tbody>`+
+    cl.map((o,i)=>`<tr${S.closer===o.c?' style="background:var(--surface-2)"':""}><td><span class="rank ${i===0?"r1":""}">${i+1}</span>${esc(o.c)} <span class="note">· ${CLOSER_FIL[o.c]}</span></td>
+      <td><div class="bar-cell"><div class="b" style="width:${Math.max(2,o.x.rec/mx*90)}px"></div>${brl(o.x.rec)}</div></td><td>${o.x.n}</td>
+      <td>${pct(o.x.convP!=null?o.x.convP*100:null)}${o.x.convP>1?' <span class="pill warn">&gt;100%</span>':""}</td><td class="muted">${pct(o.x.convV!=null?o.x.convV*100:null)}</td><td>${o.x.ticket?brl(o.x.ticket):"—"}</td></tr>`).join("")+`</tbody></table>`;
+  const fl=(S.filial==="todas"?FILIAIS:[S.filial]).map(f=>({f,x:agg(ws,f,"todos"),m:metaFor(S.periodo,f,"todos")})).sort((a,b)=>b.x.rec-a.x.rec);
+  const mf=Math.max(1,...fl.map(o=>o.x.rec));
+  document.getElementById("rankFilial").innerHTML=`<table class="tbl"><thead><tr><th>Filial</th><th>Receita</th><th>Conv. pres.</th><th>Fech.</th><th>% meta</th></tr></thead><tbody>`+
+    fl.map((o,i)=>`<tr><td><span class="rank ${i===0?"r1":""}">${i+1}</span><span class="dot" style="background:var(${FIL_SLOT[o.f]})"></span>${o.f}</td>
+      <td><div class="bar-cell"><div class="b" style="width:${Math.max(2,o.x.rec/mf*70)}px"></div>${brl(o.x.rec)}</div></td><td>${pct(o.x.convP!=null?o.x.convP*100:null)}</td><td>${o.x.n}</td>
+      <td class="${o.x.n>=o.m?"text-up":"text-down"}">${pct(div(o.x.n,o.m)*100)}</td></tr>`).join("")+`</tbody></table>`;
+  document.getElementById("rankHint").textContent=periodLabel(S.periodo);
+}
+
+// ---------- Evolução semanal ----------
+function renderEvolucao(){
+  const sel=new Set(weeksOf(S.periodo));
+  const xs=D.weeks.map(w=>w.label);
+  const data=WKEYS.map(k=>agg([k]));
+  const hl=k=>sel.has(k)?css("--s1"):css("--seq-1");
+  const cols=WKEYS.map(hl);
+  const ht=WKEYS.map(k=>WK[k].range+(WK[k].parcial?" (parcial)":"")+(k==="Out4"?" · JP em treinamento":""));
+  const L=h=>baseLayout({height:h||250,margin:{t:12,b:46,l:56,r:10},xaxis:{tickangle:-45,tickfont:{size:10,color:css("--text-2")}}});
+  Plotly.react("chartEvoRec",[{type:"bar",x:xs,y:data.map(d=>d.rec),customdata:ht,marker:{color:cols},hovertemplate:"%{x} · %{customdata}<br>Receita: R$ %{y:,.0f}<extra></extra>"}],
+    {...L(),yaxis:{...L().yaxis,tickprefix:"R$ ",tickformat:"~s"}},PCFG);
+  Plotly.react("chartEvoVen",[{type:"bar",x:xs,y:data.map(d=>d.n),customdata:ht,marker:{color:cols},hovertemplate:"%{x} · %{customdata}<br>Vendas: %{y}<extra></extra>"}],L(),PCFG);
+  const conv=data.map(d=>d.convP!=null?d.convP*100:null);
+  Plotly.react("chartEvoConv",[{type:"scatter",mode:"lines+markers",x:xs,y:conv,customdata:data.map((d,i)=>[d.fP,d.avP,ht[i]]),line:{color:css("--s1"),width:2},
+    marker:{size:WKEYS.map(k=>sel.has(k)?10:7),color:WKEYS.map(k=>sel.has(k)?css("--s1"):css("--surface")),line:{color:css("--s1"),width:2}},connectgaps:false,
+    hovertemplate:"%{x} · %{customdata[2]}<br>Conversão: %{y:.1f}%<br>%{customdata[0]} de %{customdata[1]} presenciais<extra></extra>"}],
+    {...L(),yaxis:{...L().yaxis,ticksuffix:"%",rangemode:"tozero"},shapes:[{type:"line",xref:"paper",x0:0,x1:1,y0:100,y1:100,line:{color:css("--border"),width:1}}]},PCFG);
+}
+
+// ---------- Receita por filial / closer / heatmap / ticket ----------
+function renderReceita(){
+  const fils=S.closer!=="todos"?[CLOSER_FIL[S.closer]]:(S.filial==="todas"?FILIAIS:[S.filial]);
+  const tr=fils.map(f=>({type:"bar",name:f+(S.closer!=="todos"?" · "+S.closer:""),x:MESES.map(m=>MES_NOME[m]),y:MESES.map(m=>agg(weeksOf("m:"+m),f,S.closer).rec),marker:{color:css(FIL_SLOT[f])},
+    hovertemplate:f+"<br>%{x}: R$ %{y:,.0f}<extra></extra>"}));
+  Plotly.react("chartRecFil",tr,baseLayout({barmode:"group",bargap:.3,bargroupgap:.06,showlegend:true,height:300,margin:{t:30,b:30,l:64,r:10},yaxis:{tickprefix:"R$ ",tickformat:"~s"}}),PCFG);
+
+  const ws=weeksOf(S.periodo);
+  const cl=(S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]).map(c=>({c,x:agg(ws,"todas",c)})).filter(o=>o.x.n>0).sort((a,b)=>a.x.rec-b.x.rec);
+  const colC=cl.map(o=>S.closer==="todos"||o.c===S.closer?css("--s1"):css("--seq-1"));
+  document.getElementById("recCloserSub").textContent=periodLabel(S.periodo);
+  Plotly.react("chartRecCloser",[{type:"bar",orientation:"h",y:cl.map(o=>o.c),x:cl.map(o=>o.x.rec),marker:{color:colC},text:cl.map(o=>brlK(o.x.rec)),textposition:"outside",cliponaxis:false,textfont:{color:css("--text-2"),size:11},
+    customdata:cl.map(o=>o.x.n),hovertemplate:"%{y}<br>Receita: R$ %{x:,.0f}<br>%{customdata} vendas<extra></extra>"}],
+    baseLayout({height:300,margin:{t:10,b:30,l:90,r:60},xaxis:{tickprefix:"R$ ",tickformat:"~s"}}),PCFG);
+
+  // heatmap
+  const hc=(S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]);
+  const z=hc.map(c=>WKEYS.map(k=>{const x=agg([k],"todas",c);return x.avP?Math.round(x.convP*1000)/10:null;}));
+  const cd=hc.map(c=>WKEYS.map(k=>{const x=agg([k],"todas",c);return [x.fP,x.avP,WK[k].range];}));
+  const txt=z.map(r=>r.map(v=>v==null?"":Math.round(v)+"%"));
+  Plotly.react("chartHeat",[{type:"heatmap",z:z,x:D.weeks.map(w=>w.label),y:hc,customdata:cd,text:txt,texttemplate:"%{text}",textfont:{size:10},
+    colorscale:[[0,css("--seq-0")],[0.35,css("--seq-1")],[0.6,css("--seq-2")],[0.8,css("--seq-3")],[1,css("--seq-4")]],zmin:0,zmax:100,xgap:2,ygap:2,
+    colorbar:{ticksuffix:"%",thickness:10,len:.9,tickfont:{color:css("--text-2"),size:10},outlinewidth:0},
+    hovertemplate:"%{y} · %{x} (%{customdata[2]})<br>Conversão presencial: %{z:.1f}%<br>%{customdata[0]} de %{customdata[1]} presenciais<extra></extra>"}],
+    baseLayout({height:Math.max(240,hc.length*44+80),margin:{t:10,b:50,l:90,r:10},xaxis:{tickangle:-45,tickfont:{size:10,color:css("--text-2")},showgrid:false},yaxis:{autorange:"reversed",showgrid:false}}),PCFG);
+
+  // ticket
+  const tc=(S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]).map(c=>({c,x:agg(ws,"todas",c)})).filter(o=>o.x.n>0).sort((a,b)=>a.x.ticket-b.x.ticket);
+  const tot=agg(ws,S.filial,"todos");
+  document.getElementById("ticketSub").textContent=periodLabel(S.periodo)+" · a linha vertical marca a média do recorte ("+(tot.ticket?brl(tot.ticket):"—")+")";
+  Plotly.react("chartTicket",[{type:"bar",orientation:"h",y:tc.map(o=>o.c),x:tc.map(o=>o.x.ticket),marker:{color:tc.map(o=>S.closer==="todos"||o.c===S.closer?css("--s1"):css("--seq-1"))},
+    text:tc.map(o=>brl(o.x.ticket)),textposition:"outside",cliponaxis:false,textfont:{color:css("--text-2"),size:11},customdata:tc.map(o=>o.x.n),
+    hovertemplate:"%{y}<br>Ticket médio: R$ %{x:,.0f}<br>%{customdata} vendas<extra></extra>"}],
+    baseLayout({height:300,margin:{t:10,b:30,l:90,r:80},xaxis:{tickprefix:"R$ ",tickformat:"~s",range:[0,Math.max(1,...tc.map(o=>o.x.ticket))*1.2]},
+      shapes:tot.ticket?[{type:"line",x0:tot.ticket,x1:tot.ticket,yref:"paper",y0:0,y1:1,line:{color:css("--text-3"),width:1}}]:[]}),PCFG);
+}
+
+// ---------- Insights ----------
+function ins(cls,t,txt){return `<div class="insight ${cls}"><b>${t}</b>${txt}</div>`;}
+function renderInsights(){
+  const p=S.periodo, ws=weeksOf(p), pp=prevPeriod(p), pws=pp?weeksOf(pp):null;
+  const clist=(S.filial==="todas"?ALL_CLOSERS:CLOSERS[S.filial]).filter(c=>S.closer==="todos"||c===S.closer);
+  const C=clist.map(c=>({c,x:agg(ws,"todas",c),y:pws?agg(pws,"todas",c):null})).filter(o=>o.x.n>0||o.x.aval>0);
+  const flist=S.closer!=="todos"?[CLOSER_FIL[S.closer]]:(S.filial==="todas"?FILIAIS:[S.filial]);
+  const F=flist.map(f=>({f,x:agg(ws,f,S.closer),y:pws?agg(pws,f,S.closer):null,m:metaFor(p,f,S.closer)}));
+  const tot=agg(ws), totP=pws?agg(pws):null;
+  let pos="",al="",op="";
+  const bc=[...C].sort((a,b)=>b.x.rec-a.x.rec)[0];
+  if(bc&&bc.x.n) pos+=ins("pos","Melhor closer",`${esc(bc.c)} lidera com ${brl(bc.x.rec)} em ${bc.x.n} vendas (ticket ${brl(bc.x.ticket)}).`);
+  const bf=[...F].sort((a,b)=>b.x.rec-a.x.rec)[0];
+  if(bf&&bf.x.n&&flist.length>1) pos+=ins("pos","Melhor filial",`${bf.f}: ${brl(bf.x.rec)}, ${bf.x.n} vendas e ${pct(div(bf.x.n,bf.m)*100)} da meta.`);
+  if(pws){
+    const g=C.filter(o=>o.y&&o.y.rec>0).map(o=>({...o,g:(o.x.rec-o.y.rec)/o.y.rec})).sort((a,b)=>b.g-a.g)[0];
+    if(g&&g.g>0) pos+=ins("pos","Maior crescimento",`${esc(g.c)}: receita +${pct(g.g*100)} vs ${shortLabel(pp)} (${brl(g.y.rec)} → ${brl(g.x.rec)}).`);
+  }
+  const bcv=C.filter(o=>o.x.avP>=4&&o.x.convP<=1).sort((a,b)=>b.x.convP-a.x.convP)[0];
+  if(bcv) pos+=ins("pos","Melhor conversão",`${esc(bcv.c)}: ${pct(bcv.x.convP*100)} presencial (${bcv.x.fP} de ${bcv.x.avP}).`);
+  F.filter(o=>o.x.n>=o.m&&o.m>0).forEach(o=>{pos+=ins("pos","Meta batida",`${o.f}: ${o.x.n}/${num(o.m)} vendas (${pct(div(o.x.n,o.m)*100)}).`);});
+  if(!pos) pos='<div class="note">Sem destaques para o recorte.</div>';
+
+  // alerts
+  if(pws){
+    C.forEach(o=>{ if(o.y&&o.y.convP!=null&&o.x.convP!=null&&(o.x.convP-o.y.convP)<=-0.10) al+=ins("alert","Queda de conversão",`${esc(o.c)}: ${pct(o.y.convP*100)} → ${pct(o.x.convP*100)} (${((o.x.convP-o.y.convP)*100).toLocaleString("pt-BR",{maximumFractionDigits:1})} p.p.).`); });
+    C.forEach(o=>{ if(o.y&&o.y.rec>0&&(o.x.rec-o.y.rec)/o.y.rec<=-0.15) al+=ins("alert","Queda de receita",`${esc(o.c)}: ${brl(o.y.rec)} → ${brl(o.x.rec)} (${pct((o.x.rec-o.y.rec)/o.y.rec*100)}).`+(o.c==="João Pedro"&&ws.includes("Out4")?" Out S4: treinamento em Goiânia.":"")); });
+    if(totP&&totP.rec>0&&(tot.rec-totP.rec)/totP.rec<=-0.10) al+=ins("alert","Queda de receita do recorte",`${brl(totP.rec)} → ${brl(tot.rec)} vs ${shortLabel(pp)}.`);
+  }
+  F.filter(o=>o.x.n<o.m).forEach(o=>{al+=ins("alert","Meta não atingida",`${o.f}${S.closer!=="todos"?" ("+esc(S.closer)+")":""}: ${o.x.n}/${num(o.m)} vendas (${pct(div(o.x.n,o.m)*100)}). Faltaram ${num(Math.ceil(o.m-o.x.n))}.`);});
+  if(tot.convP!=null) C.filter(o=>o.x.avP>=4&&o.x.convP<tot.convP-0.10).forEach(o=>{al+=ins("warn","Abaixo da média",`${esc(o.c)}: conversão presencial de ${pct(o.x.convP*100)}, contra ${pct(tot.convP*100)} no recorte.`);});
+  const over=C.filter(o=>o.x.fP>o.x.avP||o.x.fI>o.x.avI);
+  if(over.length) al+=ins("warn","Qualidade do lançamento",`Mais fechamentos que avaliações em: ${over.map(o=>esc(o.c)).join(", ")}. Isso infla a conversão, então vale revisar o lançamento das avaliações.`);
+  if(!al) al='<div class="note">Nenhum alerta para o recorte.</div>';
+
+  // opportunities
+  if(tot.avV>=3 && tot.convV!=null && tot.convP!=null && tot.convV<tot.convP-0.2){
+    const gap=Math.round(tot.avV*(tot.convP*0.6)-tot.fV);
+    op+=ins("opp","Vídeo convertendo pouco",`O vídeo converte ${pct(tot.convV*100)}, contra ${pct(tot.convP*100)} no presencial (${tot.fV} de ${tot.avV}). Levar a conversão do vídeo a 60% da presencial renderia cerca de ${Math.max(gap,0)} vendas a mais${tot.ticket?` (~${brl(Math.max(gap,0)*tot.ticket)})`:""}. Sugestão: convidar os leads de vídeo para uma avaliação presencial e fazer follow-up em até 48h.`);
+  }
+  if(tot.ticket){ const lo=C.filter(o=>o.x.n>=3&&o.x.ticket<tot.ticket*0.95); lo.forEach(o=>{op+=ins("opp","Ticket abaixo da média",`${esc(o.c)}: ticket de ${brl(o.x.ticket)}, ${pct((1-o.x.ticket/tot.ticket)*100)} abaixo da média (${brl(tot.ticket)}). Trabalhar pacotes de maior valor e reduzir descontos poderia somar ~${brl((tot.ticket-o.x.ticket)*o.x.n)} no período.`);}); }
+  if(tot.vet+tot.trat>0 && tot.reg) op+=ins("opp","Avaliações fora do funil",`${tot.vet} vetadas e ${tot.trat} tratamentos são ${pct((tot.vet+tot.trat)/tot.reg*100)} das avaliações registradas. Qualificar melhor no SDR libera agenda dos closers.`);
+  const gap=F.filter(o=>o.x.n<o.m).map(o=>({f:o.f,falta:Math.ceil(o.m-o.x.n),conv:o.x.convP}));
+  gap.forEach(g=>{ if(g.conv) op+=ins("opp","Caminho para a meta",`${g.f}: faltaram ${g.falta} vendas. Com a conversão atual (${pct(g.conv*100)}), seriam necessárias cerca de ${Math.ceil(g.falta/g.conv)} avaliações presenciais a mais.`);});
+  if(!op) op='<div class="note">Sem oportunidades calculadas para o recorte.</div>';
+  document.getElementById("insPos").innerHTML=pos;document.getElementById("insAlert").innerHTML=al;document.getElementById("insOpp").innerHTML=op;
+  document.getElementById("insHint").textContent=periodLabel(p)+(pp?" vs "+shortLabel(pp):"");
+}
+
+// ---------- Silvia ----------
+function renderSilvia(){
+  const s=D.sil, n=s.length, rec=s.reduce((a,r)=>a+r.v,0), tk=rec/n;
+  const go=agg(weeksOf("m:Nov"),"Goiânia","todos");
+  const card=(l,v,f,ic)=>`<div class="col-6 col-lg-3"><div class="card-x kpi"><div class="k-top"><div class="k-label">${l}</div><div class="k-icon"><i class="fa-solid ${ic}"></i></div></div><div class="k-value">${v}</div><div class="k-foot">${f}</div></div></div>`;
+  let h=card("Vendas · Silvia",n,"24 a 27/11 (Nov S4)","fa-handshake")+card("Receita · Silvia",brl(rec),`equivale a ${pct(rec/go.rec*100)} da receita de Goiânia em novembro`,"fa-sack-dollar")+
+        card("Ticket médio · Silvia",brl(tk),`Goiânia em nov.: ${brl(go.ticket)}`,"fa-receipt")+card("Conversão","—","nenhuma avaliação lançada na aba GOIÂNIA","fa-percent");
+  h+=`<div class="col-lg-6"><div class="card-x"><h6>Contratos da Silvia</h6><div class="csub">Aba TICKET MÉDIO, coluna SILVIA · novembro</div><table class="tbl"><thead><tr><th>Data</th><th>Valor</th><th>Obs.</th></tr></thead><tbody>`+
+    s.map(r=>`<tr><td>${r.d.split("-").reverse().join("/")}</td><td>${brl(r.v)}</td><td class="muted">${r.v===13999?"conferir: recebido R$ 1.399":""}</td></tr>`).join("")+`</tbody></table></div></div>`;
+  h+=`<div class="col-lg-6"><div class="card-x"><h6>Impacto se a Silvia fosse incluída em Goiânia</h6><div class="csub">Novembro · apenas simulação</div><table class="tbl"><thead><tr><th>Indicador</th><th>Sem Silvia (oficial)</th><th>Com Silvia</th></tr></thead><tbody>
+    <tr><td>Vendas Goiânia</td><td>${go.n}</td><td>${go.n+n}</td></tr>
+    <tr><td>Receita Goiânia</td><td>${brl(go.rec)}</td><td>${brl(go.rec+rec)}</td></tr>
+    <tr><td>% meta mensal (30)</td><td>${pct(go.n/30*100)}</td><td>${pct((go.n+n)/30*100)}</td></tr>
+    <tr><td>Rede · vendas nov.</td><td>${agg(weeksOf("m:Nov"),"todas","todos").n}</td><td>${agg(weeksOf("m:Nov"),"todas","todos").n+n}</td></tr></tbody></table>
+    <div class="note mt-2">A Silvia não é closer oficial, por isso fica fora dos totais. O Relatório Diário também registra vendas dela em setembro (2) e outubro (1) que não estão na aba TICKET MÉDIO.</div></div></div>`;
+  document.getElementById("silviaRow").innerHTML=h;
+}
+
+// ---------- render ----------
+function renderAll(){
+  document.getElementById("periodBadge").innerHTML=`<i class="fa-regular fa-calendar me-1"></i>${periodLabel(S.periodo)}`;
+  renderKPIs(); renderMeta(); renderVertical(); renderHorizontal(); renderFunil(); renderCanal(); renderRankings(); renderEvolucao(); renderReceita(); renderInsights(); renderSilvia();
+}
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  try{localStorage.setItem("capi-theme",t);}catch(e){}
+  const b=document.getElementById("btnTheme");
+  b.querySelector("i").className = t==="dark"?"fa-solid fa-sun me-1":"fa-solid fa-moon me-1";
+  b.querySelector("span").textContent = t==="dark"?"Modo claro":"Modo escuro";
+  renderAll();
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  fillFilters();
+  document.getElementById("fFilial").addEventListener("change",e=>{S.filial=e.target.value;fillCloser();renderAll();});
+  document.getElementById("fCloser").addEventListener("change",e=>{S.closer=e.target.value;renderAll();});
+  document.getElementById("fPeriodo").addEventListener("change",e=>{S.periodo=e.target.value;renderAll();});
+  document.getElementById("btnTheme").addEventListener("click",()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
+  let t="light"; try{t=localStorage.getItem("capi-theme")||"light";}catch(e){}
+  setTheme(t);
+});
+</script>
+</body>
+</html>
