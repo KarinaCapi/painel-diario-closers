@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Diário de Closers · CapiHair</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f9; --surface:#ffffff; --surface-2:#f7f8fb; --border:#e4e7ee; --grid:#eceef3;
+  --text:#191919; --text-2:#5f6672; --text-3:#8a909b;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --good:#0aac23; --good-text:#006c10; --warn:#fbb315; --warn-text:#8a5d00; --bad:#dc3c3d; --bad-text:#b42324;
+  --accent:#1b64be; --hero-a:#0f4a96; --hero-b:#257de0;
+  --seq-0:#cce3fd; --seq-1:#84b9f3; --seq-2:#338ced; --seq-3:#1b64be; --seq-4:#0e3d7e;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111214; --surface:#191919; --surface-2:#202124; --border:#2e3035; --grid:#2a2c30;
+  --text:#efefef; --text-2:#a7abb3; --text-3:#7d828b;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+  --good:#0aac23; --good-text:#3fd25a; --warn:#fbb315; --warn-text:#fbb315; --bad:#dc3c3d; --bad-text:#ff7b7c;
+  --accent:#6aabf1; --hero-a:#0e3d7e; --hero-b:#1b64be;
+  --seq-0:#1d2a3d; --seq-1:#1757ac; --seq-2:#257de0; --seq-3:#6aabf1; --seq-4:#cce3fd;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;transition:background .2s,color .2s}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px 40px}
+.hero{background:linear-gradient(120deg,var(--hero-a),var(--hero-b));color:#fff;border-radius:0 0 18px 18px;padding:22px 28px 18px;margin:0 -20px 18px}
+.hero h1{font-size:1.45rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.hero .sub{opacity:.85;font-size:.86rem;margin-top:4px}
+.hero .btn-theme{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 12px;font-size:.85rem}
+.hero .btn-theme:hover{background:rgba(255,255,255,.26)}
+.filters{position:sticky;top:0;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:18px}
+.filters label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);font-weight:600;margin-bottom:3px}
+.filters .form-select{background-color:var(--surface-2);color:var(--text);border-color:var(--border);font-size:.88rem}
+.badge-period{background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-weight:500;border-radius:8px;padding:6px 10px;font-size:.8rem}
+.section-title{font-size:1rem;font-weight:700;margin:26px 0 12px;display:flex;align-items:center;gap:9px;color:var(--text)}
+.section-title i{color:var(--accent)}
+.section-title .hint{font-weight:400;font-size:.8rem;color:var(--text-3);margin-left:4px}
+.card-x{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px;height:100%}
+.card-x h6{font-size:.82rem;font-weight:700;color:var(--text);margin:0 0 2px}
+.card-x .csub{font-size:.75rem;color:var(--text-3);margin-bottom:8px}
+.kpi{position:relative;overflow:hidden}
+.kpi .k-top{display:flex;justify-content:space-between;align-items:flex-start}
+.kpi .k-label{font-size:.74rem;color:var(--text-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi .k-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--accent);font-size:.9rem}
+.kpi .k-value{font-size:1.55rem;font-weight:700;margin-top:6px;letter-spacing:-.02em;line-height:1.15}
+.kpi .k-value.sm{font-size:1.12rem}
+.kpi .k-foot{font-size:.76rem;color:var(--text-3);margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.kpi.is-up{border-left:3px solid var(--good)}
+.kpi.is-down{border-left:3px solid var(--bad)}
+.kpi.is-best{border-left:3px solid var(--accent)}
+.delta{font-weight:600;border-radius:6px;padding:1px 6px;font-size:.74rem;white-space:nowrap}
+.delta.up{color:var(--good-text);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.delta.down{color:var(--bad-text);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.delta.flat{color:var(--text-2);background:var(--surface-2)}
+.special{background:linear-gradient(120deg,var(--hero-a),var(--hero-b));color:#fff;border:none}
+.special .k-label,.special .k-foot{color:rgba(255,255,255,.85)}
+.special .k-icon{background:rgba(255,255,255,.18);color:#fff}
+.tbl{width:100%;font-size:.83rem;border-collapse:collapse}
+.tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);font-weight:600;border-bottom:1px solid var(--border);padding:7px 8px;text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;color:var(--text);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .muted{color:var(--text-3)}
+.bar-cell{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.bar-cell .b{height:6px;border-radius:3px;background:var(--s1);min-width:2px}
+.rank{display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--surface-2);font-size:.72rem;font-weight:700;align-items:center;justify-content:center;margin-right:6px;color:var(--text-2)}
+.rank.r1{background:var(--accent);color:#fff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.meta-card .progress{height:8px;background:var(--surface-2);border-radius:5px}
+.meta-card .progress-bar{border-radius:5px}
+.insight{border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:.82rem;background:var(--surface-2);border-left:3px solid var(--border);color:var(--text)}
+.insight b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.insight.pos{border-left-color:var(--good)} .insight.pos b{color:var(--good-text)}
+.insight.alert{border-left-color:var(--bad)} .insight.alert b{color:var(--bad-text)}
+.insight.warn{border-left-color:var(--warn)} .insight.warn b{color:var(--warn-text)}
+.insight.opp{border-left-color:var(--accent)} .insight.opp b{color:var(--accent)}
+.chart{width:100%;min-height:300px}
+.chart.sm{min-height:250px}
+.note{font-size:.76rem;color:var(--text-3)}
+.pill{display:inline-block;font-size:.68rem;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.pill.warn{color:var(--warn-text);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+footer{margin-top:28px;font-size:.78rem;color:var(--text-2)}
+footer ul{padding-left:18px;margin-bottom:8px}
+footer li{margin-bottom:3px}
+.text-up{color:var(--good-text)} .text-down{color:var(--bad-text)}
+@media (max-width:768px){.hero{padding:18px}.kpi .k-value{font-size:1.3rem}}
+
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{max-width:320px;width:100%;height:auto}
+.gate .form-control{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.status-card{border-left:3px solid var(--border)}
+.status-card.ok{border-left-color:var(--good)} .status-card.pendente{border-left-color:var(--warn)} .status-card.folga{border-left-color:var(--text-3)}
+.status-card .k-label{font-size:.82rem;font-weight:700;color:var(--text)}
+.sqrow{display:flex;gap:4px}
+.sq{width:22px;height:22px;border-radius:6px;font-size:.66rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text-3);border:1px solid var(--border)}
+.sq.ok{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good-text);border-color:transparent}
+.sq.pendente{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn-text);border-color:transparent}
+.card-x div:has(> table.tbl){overflow-x:auto}
+.special .delta{background:rgba(255,255,255,.18);color:#fff}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><div class="gate-box card-x">
+  <div class="text-center mb-2"><i class="fa-solid fa-lock" style="font-size:1.6rem;color:var(--accent)"></i></div>
+  <h6 class="text-center mb-1">Painel Diário de Closers · CapiHair</h6>
+  <div class="csub text-center">Acesso restrito à diretoria</div>
+  <input id="gatePwd" type="password" class="form-control form-control-sm mt-2" placeholder="Senha" autocomplete="current-password">
+  <button id="gateBtn" class="btn btn-primary btn-sm w-100 mt-2">Entrar</button>
+  <div id="gateErr" class="note text-center mt-2" style="color:var(--bad-text);display:none">Senha incorreta</div>
+</div></div>
+<div class="wrap" id="app" style="display:none">
+  <div class="hero">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1><i class="fa-solid fa-calendar-day me-2"></i>Painel Diário de Closers · CapiHair</h1>
+        <div class="sub" id="heroSub"></div>
+      </div>
+      <button class="btn-theme" id="btnTheme" type="button"><i class="fa-solid fa-moon me-1"></i><span>Modo escuro</span></button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-3"><label for="fFilial">Filial</label><select id="fFilial" class="form-select form-select-sm"></select></div>
+      <div class="col-6 col-md-3"><label for="fCloser">Closer</label><select id="fCloser" class="form-select form-select-sm"></select></div>
+      <div class="col-12 col-md-3"><label for="fDia">Dia apurado (D-1)</label><select id="fDia" class="form-select form-select-sm"></select></div>
+      <div class="col-12 col-md-3 text-md-end"><span class="badge-period" id="periodBadge"></span></div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-clipboard-check"></i>Status dos relatórios no grupo<span class="hint" id="statusHint"></span></div>
+  <div class="row g-3" id="statusRow"></div>
+
+  <div class="section-title"><i class="fa-solid fa-calendar-day"></i>D-1 · <span id="t1"></span><span class="hint" id="h1"></span></div>
+  <div class="row g-3" id="kpiDia"></div>
+
+  <div class="section-title"><i class="fa-solid fa-calendar-week"></i>Acumulado da semana · <span id="t2"></span><span class="hint" id="h2"></span></div>
+  <div class="row g-3" id="kpiSem"></div>
+
+  <div class="section-title"><i class="fa-solid fa-bullseye"></i>Meta, crescimento e destaques<span class="hint" id="metaHint"></span></div>
+  <div class="row g-3" id="metaRow"></div>
+
+  <div class="section-title"><i class="fa-solid fa-arrows-left-right"></i>Análise vertical e horizontal</div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Análise vertical · dia apurado vs mesmo dia da semana passada</h6><div class="csub" id="vertSub"></div><div id="vertTbl"></div><div class="mt-3" id="vertFil"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Análise horizontal · semana atual vs semana anterior (acumulado dia a dia)</h6><div class="csub" id="horSub"></div><div id="horTbl"></div><div id="chartHor" class="chart sm mt-2"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-filter"></i>Funil comercial e canais<span class="hint">acumulado da semana</span></div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Funil comercial</h6><div class="csub">Avaliações realizadas → aptas a transplante (sem vetados/desqualificados) → fechamentos</div><div id="chartFunil" class="chart sm"></div><div id="funilTbl"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Participação por canal</h6><div class="csub">Presencial × vídeo · avaliações, fechamentos, conversão e receita</div><div id="chartCanal" class="chart sm"></div><div id="canalTbl"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-ranking-star"></i>Rankings<span class="hint">acumulado da semana, com o D-1 ao lado</span></div>
+  <div class="row g-3">
+    <div class="col-xl-7"><div class="card-x"><h6>Ranking de closers</h6><div class="csub">Ordenado por receita da semana</div><div id="rankCloser"></div></div></div>
+    <div class="col-xl-5"><div class="card-x"><h6>Ranking de filiais</h6><div class="csub">Ordenado por receita da semana</div><div id="rankFilial"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-chart-column"></i>Evolução diária<span class="hint">últimas 3 semanas · dia apurado em destaque · semana de segunda a sábado</span></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card-x"><h6>Receita por dia</h6><div class="csub">Valor de contrato (R$)</div><div id="chartEvoRec" class="chart sm"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6>Vendas por dia</h6><div class="csub">Transplantes fechados</div><div id="chartEvoVen" class="chart sm"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6>Conversão por semana</h6><div class="csub">Fechamentos ÷ avaliações (presencial + vídeo)</div><div id="chartEvoConv" class="chart sm"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-sack-dollar"></i>Receita, conversão e ticket</div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6>Receita por filial</h6><div class="csub">D-1 × acumulado da semana × semana anterior (mesmo ponto)</div><div id="chartRecFil" class="chart"></div></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6>Receita por closer</h6><div class="csub">D-1 × acumulado da semana × semana anterior (mesmo ponto)</div><div id="chartRecCloser" class="chart"></div></div></div>
+    <div class="col-lg-7"><div class="card-x"><h6>Conversão por closer · mapa de calor diário</h6><div class="csub">Fechamentos ÷ avaliações do dia · vazio = sem avaliação · "P" = relatório pendente</div><div id="chartHeat" class="chart"></div></div></div>
+    <div class="col-lg-5"><div class="card-x"><h6>Ticket médio por closer</h6><div class="csub">Semana atual × semana anterior</div><div id="chartTicket" class="chart"></div></div></div>
+  </div>
+
+  <div class="section-title"><i class="fa-solid fa-lightbulb"></i>Insights automáticos<span class="hint" id="insHint"></span></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-circle-check text-up me-1"></i>Destaques positivos</h6><div class="mt-2" id="insPos"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-triangle-exclamation text-down me-1"></i>Alertas</h6><div class="mt-2" id="insAlert"></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><h6><i class="fa-solid fa-rocket me-1" style="color:var(--accent)"></i>Oportunidades</h6><div class="mt-2" id="insOpp"></div></div></div>
+  </div>
+
+  <footer><div class="row g-3">
+    <div class="col-lg-6"><div class="card-x"><h6><i class="fa-solid fa-book me-1"></i>Metodologia</h6><ul class="mt-2">
+      <li><b>Fonte:</b> relatórios diários publicados pelos closers no grupo de WhatsApp "Closeres". O relatório oficial do dia é a única fonte que confirma um fechamento.</li>
+      <li><b>D-1</b> = último dia de atendimento já apurado (segunda a sábado). Na segunda-feira, o D-1 é o sábado.</li>
+      <li><b>Comparação:</b> o dia apurado contra o mesmo dia da semana anterior; o acumulado da semana (segunda até o dia apurado) contra a semana anterior até o mesmo dia.</li>
+      <li><b>Vendas</b> = só transplantes (inclui segundo transplante). Tratamentos, renovações e sessões avulsas ficam fora. <b>Receita</b> = valor de contrato informado no relatório. <b>Ticket</b> = receita ÷ vendas.</li>
+      <li><b>Conversão</b> = fechamentos ÷ avaliações do período. Pacientes avaliados antes e fechados depois contam no dia do fechamento, por isso a conversão de um dia pode passar de 100%.</li>
+      <li><b>Unidade:</b> a venda é do closer autor do relatório; nomes entre parênteses são a origem/SDR do lead.</li>
+      <li><b>Meta</b> = vendas por dia útil e por filial definidas pela gestão (dezembro/2026: Botafogo 4, Barra 1, Goiânia 1; novembro: 3, 1 e 2), sem feriados nem dias de filial fechada. O acumulado compara as vendas com a soma da meta dos dias úteis até o dia apurado. Sábado é por escala: closer sem relatório no sábado não é pendência.</li>
+      <li><b>Atualização automática</b> de segunda a sexta às 11h. Relatórios que chegam depois são incorporados na atualização seguinte (as últimas 2 semanas são relidas a cada atualização).</li>
+    </ul></div></div>
+    <div class="col-lg-6"><div class="card-x"><h6><i class="fa-solid fa-clipboard-list me-1"></i>Pendências e observações</h6><ul class="mt-2" id="pendList"></ul></div></div>
+  </div>
+  <div class="text-center mt-3 note" id="footNote"></div></footer>
+</div>
+
+<script>
+// ================= Painel Diário de Closers · CapiHair =================
+// Dados em data.js (window.PAINEL_DATA), gerados a partir do grupo "Closeres".
+const PWD_HASH = "260820"; // mesma senha dos demais painéis da diretoria
+const PCFG = {displayModeBar:false,responsive:true};
+const DIAS_SEM = ["dom","seg","ter","qua","qui","sex","sáb"];
+const DIAS_SEM_L = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+let D, REG, CLOSERS, FILIAIS, CLOSERS_BY_F, ALL_DATES;
+const S = {filial:"todas", closer:"todos", dia:null};
+
+// ---------- utilidades ----------
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = n => n==null?"—":Number(n).toLocaleString("pt-BR");
+const brl = n => n==null?"—":"R$ "+Math.round(n).toLocaleString("pt-BR");
+const brlK = n => n==null?"—":(Math.abs(n)>=1000?"R$ "+(n/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil":brl(n));
+const pct = (n,d=1) => n==null||!isFinite(n)?"—":n.toLocaleString("pt-BR",{maximumFractionDigits:d,minimumFractionDigits:0})+"%";
+const div = (a,b) => b?a/b:null;
+function toD(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);}
+function iso(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");}
+function addDays(s,n){const d=toD(s);d.setDate(d.getDate()+n);return iso(d);}
+function dm(s){const d=toD(s);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");}
+function wd(s){return DIAS_SEM[toD(s).getDay()];}
+function monday(s){const d=toD(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d);}
+function datesBetween(a,b){const out=[];let c=a;while(c<=b){if(toD(c).getDay()!==0)out.push(c);c=addDays(c,1);}return out;}
+
+// ---------- agregação ----------
+function sel(f=S.filial,c=S.closer){
+  return REG.filter(r=>(f==="todas"||r.filial===f)&&(c==="todos"||r.closer===c));
+}
+function agg(dates,f=S.filial,c=S.closer){
+  const set=new Set(dates); const rs=sel(f,c).filter(r=>set.has(r.data));
+  const a={n:0,rec:0,avP:0,avV:0,fP:0,fV:0,recP:0,recV:0,vet:0,trat:0,ind:0,pend:0,ok:0,folga:0};
+  rs.forEach(r=>{
+    if(r.status==="pendente"){a.pend++;return;} if(r.status==="folga"){a.folga++;return;} a.ok++;
+    a.avP+=r.avP; a.avV+=r.avV; a.vet+=r.vet; a.trat+=r.trat; a.ind+=r.ind;
+    r.vendas.forEach(v=>{a.n++;a.rec+=v.valor; if(v.canal==="V"){a.fV++;a.recV+=v.valor;}else{a.fP++;a.recP+=v.valor;}});
+  });
+  a.av=a.avP+a.avV; a.ticket=div(a.rec,a.n); a.conv=div(a.n,a.av); a.convP=div(a.fP,a.avP); a.convV=div(a.fV,a.avV);
+  a.aptos=Math.max(a.av-a.vet,0);
+  return a;
+}
+function weekDates(ref){return datesBetween(monday(ref),ref);}           // seg .. dia apurado
+function prevWeekDates(ref){return weekDates(addDays(ref,-7));}          // seg-7 .. dia apurado-7
+function fullWeek(ref){const m=monday(ref);return datesBetween(m,addDays(m,5));}
+function activeClosers(f,c){
+  if(c!=="todos") return 1;
+  return CLOSERS.filter(x=>f==="todas"||x.filial===f).length;
+}
+function metaMes(d){const k=d.slice(0,7);const ks=Object.keys(D.meta_diaria).sort();let m=ks[0];ks.forEach(x=>{if(x<=k)m=x;});return D.meta_diaria[m];}
+function diaUtil(d,f){if(toD(d).getDay()===0)return false;if((D.feriados||[]).includes(d))return false;const ff=(D.feriados_filial||{})[d];return !(ff&&ff.includes(f));}
+function metaDia(d,f=S.filial,c=S.closer){
+  const fs=f==="todas"?FILIAIS:[f]; let m=0; const mm=metaMes(d)||{};
+  fs.forEach(ff=>{if(!diaUtil(d,ff))return; const dd=mm[ff]||0;
+    if(c==="todos") m+=dd; else { const cl=CLOSERS.find(x=>x.nome===c); if(cl&&cl.filial===ff) m+=dd/CLOSERS_BY_F[ff].length; }});
+  return m;
+}
+function metaP(dates,f=S.filial,c=S.closer){return dates.reduce((s,d)=>s+metaDia(d,f,c),0);}
+function nDias(ref){return weekDates(ref).length;}
+
+// ---------- deltas ----------
+function delta(cur,prev,mode){
+  if(cur==null||prev==null) return '<span class="delta flat">sem base</span>';
+  if(mode==="pp"){const d=(cur-prev)*100; const c=Math.abs(d)<0.05?"flat":(d>0?"up":"down");
+    return `<span class="delta ${c}"><i class="fa-solid fa-caret-${d>=0?"up":"down"}"></i> ${d>0?"+":""}${d.toLocaleString("pt-BR",{maximumFractionDigits:1})} p.p.</span>`;}
+  if(prev===0){ if(cur===0) return '<span class="delta flat">= 0</span>'; return '<span class="delta up"><i class="fa-solid fa-caret-up"></i> novo</span>';}
+  const d=(cur-prev)/Math.abs(prev)*100; const c=Math.abs(d)<0.5?"flat":(d>0?"up":"down");
+  return `<span class="delta ${c}"><i class="fa-solid fa-caret-${d>=0?"up":"down"}"></i> ${d>0?"+":""}${d.toLocaleString("pt-BR",{maximumFractionDigits:1})}%</span>`;
+}
+const dirOf=(a,b)=>a==null||b==null?0:(a>b?1:(a<b?-1:0));
+
+// ---------- filtros ----------
+function fillFilters(){
+  const fF=document.getElementById("fFilial");
+  fF.innerHTML='<option value="todas">Todas as filiais</option>'+FILIAIS.map(f=>`<option value="${f}">${f}</option>`).join("");
+  fillCloser();
+  const fD=document.getElementById("fDia");
+  fD.innerHTML=ALL_DATES.slice().reverse().map(d=>`<option value="${d}">${DIAS_SEM_L[toD(d).getDay()]} ${dm(d)}${d===D.data_referencia?" · D-1":""}</option>`).join("");
+  fD.value=S.dia;
+}
+function fillCloser(){
+  const fC=document.getElementById("fCloser");
+  const cs=CLOSERS.filter(c=>S.filial==="todas"||c.filial===S.filial);
+  fC.innerHTML='<option value="todos">Todos os closers</option>'+cs.map(c=>`<option value="${c.nome}">${c.nome} · ${c.filial}</option>`).join("");
+  if(!cs.some(c=>c.nome===S.closer)) S.closer="todos";
+  fC.value=S.closer;
+}
+
+// ---------- status dos relatórios ----------
+function renderStatus(){
+  const d=S.dia; const cs=CLOSERS.filter(c=>(S.filial==="todas"||c.filial===S.filial)&&(S.closer==="todos"||c.nome===S.closer));
+  const wk=weekDates(d);
+  document.getElementById("statusRow").innerHTML=cs.map(c=>{
+    const r=REG.find(x=>x.data===d&&x.closer===c.nome);
+    const st=r?r.status:"pendente";
+    const ic=st==="ok"?'<i class="fa-solid fa-circle-check text-up"></i>':(st==="folga"?'<i class="fa-solid fa-mug-hot" style="color:var(--text-3)"></i>':'<i class="fa-solid fa-hourglass-half" style="color:var(--warn-text)"></i>');
+    const lab=st==="ok"?"Relatório recebido":(st==="folga"?(r&&r.obs?esc(r.obs.replace(/ \(o relat.*$/,"")):"Folga"):"Relatório pendente");
+    const semana=wk.map(x=>{const rr=REG.find(y=>y.data===x&&y.closer===c.nome);const s=rr?rr.status:"pendente";
+      return `<span title="${wd(x)} ${dm(x)}: ${s}" class="sq ${s}">${wd(x)[0].toUpperCase()}</span>`;}).join("");
+    return `<div class="col-6 col-xl-3"><div class="card-x status-card ${st}"><div class="d-flex justify-content-between"><div><div class="k-label">${esc(c.nome)}</div><div class="note">${c.filial}</div></div><div style="font-size:1.3rem">${ic}</div></div>
+      <div class="mt-1" style="font-size:.82rem;font-weight:600">${lab}</div><div class="mt-2 sqrow">${semana}</div></div></div>`;
+  }).join("");
+  const pend=REG.filter(r=>r.status==="pendente"&&wk.includes(r.data)&&cs.some(c=>c.nome===r.closer)).length;
+  document.getElementById("statusHint").textContent=pend?`${pend} relatório(s) pendente(s) na semana · números podem subir quando chegarem`:"todos os relatórios da semana recebidos";
+}
+
+// ---------- KPIs ----------
+function kpiCard(o){
+  const cls=o.special?"special":(o.best?"is-best":(o.dir>0?"is-up":(o.dir<0?"is-down":"")));
+  return `<div class="col-6 col-md-4 col-xl-3"><div class="card-x kpi ${cls}">
+    <div class="k-top"><div class="k-label">${o.label}</div><div class="k-icon"><i class="fa-solid ${o.icon}"></i></div></div>
+    <div class="k-value ${o.sm?"sm":""}">${o.value}</div><div class="k-foot">${o.foot||""}</div></div></div>`;
+}
+function kpiSet(a,b,vs){
+  return [
+    {label:"Total de vendas",icon:"fa-handshake",value:num(a.n),foot:delta(a.n,b.n)+` ${vs}: ${num(b.n)}`,dir:dirOf(a.n,b.n)},
+    {label:"Receita gerada",icon:"fa-sack-dollar",value:brl(a.rec),foot:delta(a.rec,b.rec)+` ${vs}: ${brlK(b.rec)}`,dir:dirOf(a.rec,b.rec)},
+    {label:"Ticket médio",icon:"fa-receipt",value:a.ticket?brl(a.ticket):"—",foot:delta(a.ticket,b.ticket)+` ${vs}: ${b.ticket?brlK(b.ticket):"—"}`,dir:dirOf(a.ticket,b.ticket)},
+    {label:"Taxa de conversão",icon:"fa-percent",value:pct(a.conv!=null?a.conv*100:null),foot:delta(a.conv,b.conv,"pp")+` · ${a.n}/${a.av} aval.`,dir:dirOf(a.conv,b.conv)},
+    {label:"Avaliações presenciais",icon:"fa-user-doctor",value:num(a.avP),foot:delta(a.avP,b.avP)+` ${vs}: ${num(b.avP)}`,dir:dirOf(a.avP,b.avP)},
+    {label:"Avaliações por vídeo",icon:"fa-video",value:num(a.avV),foot:delta(a.avV,b.avV)+` ${vs}: ${num(b.avV)}`,dir:dirOf(a.avV,b.avV)},
+    {label:"Fechamentos presenciais",icon:"fa-file-signature",value:num(a.fP),foot:delta(a.fP,b.fP)+` ${vs}: ${num(b.fP)}`,dir:dirOf(a.fP,b.fP)},
+    {label:"Fechamentos por vídeo",icon:"fa-laptop-medical",value:num(a.fV),foot:delta(a.fV,b.fV)+` ${vs}: ${num(b.fV)}`,dir:dirOf(a.fV,b.fV)},
+  ];
+}
+function renderKPIs(){
+  const d=S.dia, p=addDays(d,-7);
+  const a=agg([d]), b=agg([p]);
+  document.getElementById("t1").textContent=`${DIAS_SEM_L[toD(d).getDay()]} ${dm(d)}`;
+  document.getElementById("h1").innerHTML=`comparado com ${DIAS_SEM_L[toD(p).getDay()]} ${dm(p)}`+(a.pend?` · <span class="pill warn">${a.pend} relatório(s) pendente(s)</span>`:"");
+  document.getElementById("kpiDia").innerHTML=kpiSet(a,b,dm(p)).map(kpiCard).join("");
+  const w=weekDates(d), pw=prevWeekDates(d);
+  const A=agg(w), B=agg(pw);
+  document.getElementById("t2").textContent=`${dm(w[0])} a ${dm(d)}`;
+  document.getElementById("h2").innerHTML=`comparado com ${dm(pw[0])} a ${dm(pw[pw.length-1])} (mesmo ponto da semana passada)`+(A.pend?` · <span class="pill warn">${A.pend} relatório(s) pendente(s)</span>`:"");
+  document.getElementById("kpiSem").innerHTML=kpiSet(A,B,"sem. ant.").map(kpiCard).join("");
+}
+
+// ---------- Meta / destaques ----------
+function bestOf(dates){
+  const cs=CLOSERS.filter(c=>(S.filial==="todas"||c.filial===S.filial)&&(S.closer==="todos"||c.nome===S.closer));
+  const bc=cs.map(c=>({c:c.nome,f:c.filial,x:agg(dates,"todas",c.nome)})).filter(o=>o.x.n>0).sort((x,y)=>y.x.rec-x.x.rec||y.x.n-x.x.n)[0];
+  const fs=(S.filial==="todas"?FILIAIS:[S.filial]);
+  const bf=fs.map(f=>({f,x:agg(dates,f,S.closer),m:metaP(dates,f,S.closer)})).filter(o=>o.x.n>0).sort((x,y)=>y.x.rec-x.x.rec)[0];
+  return {bc,bf};
+}
+function renderMeta(){
+  {const mm=metaMes(S.dia);document.getElementById("metaHint").textContent=`meta por dia útil (${S.dia.slice(5,7)}/${S.dia.slice(0,4)}): `+FILIAIS.map(f=>`${f} ${mm[f]}`).join(" · ")+" vendas · Botafogo dividida entre os 2 closers · seg a sáb, sem feriados";}
+  const d=S.dia, w=weekDates(d), pw=prevWeekDates(d);
+  const a=agg([d]), A=agg(w), B=agg(pw), b=agg([addDays(d,-7)]);
+  const md=metaDia(d), mw=metaP(w), mfull=metaP(fullWeek(d));
+  const atD=div(a.n,md), atW=div(A.n,mw), atWprev=div(B.n,metaP(pw));
+  const mes=d.slice(0,7); const mDates=ALL_DATES.filter(x=>x.slice(0,7)===mes&&x<=d);
+  const M=agg(mDates);
+  const pm=addDays(d,-7).slice(0,7)===mes?ALL_DATES.filter(x=>x.slice(0,7)===mes&&x<=addDays(d,-7)):null;
+  const MP=pm&&pm.length?agg(pm):null;
+  const bD=bestOf([d]), bW=bestOf(w);
+  const bar=(v,col)=>`<div class="progress mt-2"><div class="progress-bar" style="width:${Math.min(100,(v||0)*100)}%;background:${col}"></div></div>`;
+  const colAt=v=>v==null?css("--text-3"):(v>=1?css("--good"):(v>=0.7?css("--warn"):css("--bad")));
+  const cards=[
+    {label:"Meta do dia",icon:"fa-flag-checkered",value:md.toLocaleString("pt-BR",{maximumFractionDigits:1})+" vendas",foot:`semana: ${mw.toLocaleString("pt-BR",{maximumFractionDigits:1})} até ${wd(d)} · ${mfull.toLocaleString("pt-BR",{maximumFractionDigits:1})} na semana cheia`},
+    {label:"Realizado no dia",icon:"fa-circle-check",value:num(a.n)+" vendas",foot:`${pct(atD!=null?atD*100:null,0)} da meta do dia`+bar(atD,colAt(atD)),dir:atD==null?0:(atD>=1?1:-1)},
+    {label:"% de atingimento · semana",icon:"fa-gauge-high",value:pct(atW!=null?atW*100:null,0),foot:`${num(A.n)} de ${mw.toLocaleString("pt-BR",{maximumFractionDigits:1})} · sem. ant. ${pct(atWprev!=null?atWprev*100:null,0)}`+bar(atW,colAt(atW)),dir:atW==null?0:(atW>=1?1:-1)},
+    {label:"Crescimento semanal",icon:"fa-arrow-trend-up",value:B.rec?((A.rec-B.rec)/B.rec*100>0?"+":"")+pct((A.rec-B.rec)/B.rec*100):"—",foot:`receita acumulada vs mesmo ponto da sem. ant. · vendas ${delta(A.n,B.n)}`,dir:dirOf(A.rec,B.rec)},
+    {label:"Melhor closer do dia",icon:"fa-medal",value:bD.bc?esc(bD.bc.c):"—",sm:true,foot:bD.bc?`${bD.bc.x.n} venda(s) · ${brlK(bD.bc.x.rec)} · ${bD.bc.f}`:"sem vendas no dia",best:!!bD.bc},
+    {label:"Melhor closer da semana",icon:"fa-trophy",value:bW.bc?esc(bW.bc.c):"—",sm:true,foot:bW.bc?`${bW.bc.x.n} venda(s) · ${brlK(bW.bc.x.rec)} · ${bW.bc.f}`:"sem vendas",best:!!bW.bc},
+    {label:"Melhor filial da semana",icon:"fa-building",value:bW.bf?bW.bf.f:"—",sm:true,foot:bW.bf?`${bW.bf.x.n} venda(s) · ${brlK(bW.bf.x.rec)} · ${pct(div(bW.bf.x.n,bW.bf.m)*100,0)} da meta`:"sem vendas",best:!!bW.bf},
+    {label:"Ticket médio do mês",icon:"fa-calendar",value:M.ticket?brl(M.ticket):"—",special:true,foot:`${num(M.n)} vendas · ${brlK(M.rec)} de ${dm(mDates[0]||d)} a ${dm(d)}`+(MP&&MP.ticket?` · há 7 dias: ${brlK(MP.ticket)}`:"")},
+  ];
+  document.getElementById("metaRow").innerHTML=cards.map(kpiCard).join("");
+}
+
+// ---------- Análises ----------
+function cmpTable(a,b,la,lb){
+  const rows=[["Vendas",a.n,b.n,num],["Receita",a.rec,b.rec,brl],["Ticket médio",a.ticket,b.ticket,brl],["Avaliações",a.av,b.av,num],["Conversão",a.conv,b.conv,"pp"]];
+  return `<table class="tbl"><thead><tr><th>Indicador</th><th>${la}</th><th>${lb}</th><th>Var. absoluta</th><th>Var. %</th></tr></thead><tbody>`+
+    rows.map(([l,x,y,f])=>{
+      if(f==="pp") return `<tr><td>${l}</td><td>${pct(x!=null?x*100:null)}</td><td>${pct(y!=null?y*100:null)}</td><td>${x!=null&&y!=null?((x-y)*100>0?"+":"")+((x-y)*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+" p.p.":"—"}</td><td>${delta(x,y,"pp")}</td></tr>`;
+      const ab=x!=null&&y!=null?x-y:null;
+      return `<tr><td>${l}</td><td>${f(x)}</td><td>${f(y)}</td><td>${ab==null?"—":(ab>0?"+":"")+f(ab)}</td><td>${delta(x,y)}</td></tr>`;}).join("")+"</tbody></table>";
+}
+function renderVertical(){
+  const d=S.dia,p=addDays(d,-7);
+  document.getElementById("vertSub").textContent=`${DIAS_SEM_L[toD(d).getDay()]} ${dm(d)} contra ${DIAS_SEM_L[toD(p).getDay()]} ${dm(p)}`;
+  document.getElementById("vertTbl").innerHTML=cmpTable(agg([d]),agg([p]),dm(d),dm(p));
+  const fs=S.filial==="todas"?FILIAIS:[S.filial];
+  document.getElementById("vertFil").innerHTML=`<table class="tbl"><thead><tr><th>Filial</th><th>Vendas ${dm(d)}</th><th>Vendas ${dm(p)}</th><th>Receita ${dm(d)}</th><th>Var. receita</th><th>Conv. ${dm(d)}</th><th>Var. conv.</th></tr></thead><tbody>`+
+    fs.map(f=>{const a=agg([d],f),b=agg([p],f);return `<tr><td><span class="dot" style="background:${fcol(f)}"></span>${f}</td><td>${num(a.n)}</td><td>${num(b.n)}</td><td>${brl(a.rec)}</td><td>${delta(a.rec,b.rec)}</td><td>${pct(a.conv!=null?a.conv*100:null)}</td><td>${delta(a.conv,b.conv,"pp")}</td></tr>`;}).join("")+"</tbody></table>";
+}
+function renderHorizontal(){
+  const d=S.dia,w=weekDates(d),pw=prevWeekDates(d);
+  document.getElementById("horSub").textContent=`Acumulado de ${dm(w[0])} a ${dm(d)} contra ${dm(pw[0])} a ${dm(pw[pw.length-1])}`;
+  document.getElementById("horTbl").innerHTML=cmpTable(agg(w),agg(pw),"Sem. atual","Sem. anterior");
+  const fw=fullWeek(d), fpw=fullWeek(addDays(d,-7));
+  let ca=0,cb=0; const ya=[],yb=[],x=[];
+  fw.forEach((dd,i)=>{x.push(DIAS_SEM[toD(dd).getDay()]); cb+=agg([fpw[i]]).rec; yb.push(cb); if(dd<=d){ca+=agg([dd]).rec; ya.push(ca);} });
+  Plotly.react("chartHor",[
+    {x,y:yb,name:"Semana anterior",type:"scatter",mode:"lines+markers",line:{color:css("--text-3"),dash:"dot",width:2},hovertemplate:"%{x}: R$ %{y:,.0f}<extra>Sem. anterior</extra>"},
+    {x:x.slice(0,ya.length),y:ya,name:"Semana atual",type:"scatter",mode:"lines+markers",line:{color:css("--s1"),width:3},hovertemplate:"%{x}: R$ %{y:,.0f}<extra>Sem. atual</extra>"}],
+    baseLayout({showlegend:true,height:230,margin:{t:30,b:30,l:70,r:10},yaxis:{tickprefix:"R$ ",tickformat:",.0f"}}),PCFG);
+}
+
+// ---------- Funil / Canal ----------
+function renderFunil(){
+  const A=agg(weekDates(S.dia));
+  const st=[["Avaliações realizadas",A.av],["Aptas a transplante",A.aptos],["Fechamentos",A.n]];
+  Plotly.react("chartFunil",[{type:"funnel",y:st.map(s=>s[0]),x:st.map(s=>s[1]),textinfo:"value",marker:{color:[css("--seq-1"),css("--seq-2"),css("--seq-3")]},
+    connector:{line:{color:css("--border"),width:1},fillcolor:css("--surface-2")},textfont:{color:"#fff",size:13},hovertemplate:"%{y}: %{x}<extra></extra>"}],
+    baseLayout({margin:{t:10,b:10,l:150,r:20},height:220,yaxis:{tickfont:{color:css("--text"),size:12}}}),PCFG);
+  const c1=div(A.aptos,A.av),c2=div(A.n,A.aptos),cA=div(A.n,A.av);
+  document.getElementById("funilTbl").innerHTML=`<table class="tbl mt-1"><thead><tr><th>Etapa</th><th>Volume</th><th>Conv. da etapa</th><th>Conv. acumulada</th></tr></thead><tbody>
+   <tr><td>Avaliações realizadas <span class="note">(${A.avP} pres. · ${A.avV} vídeo)</span></td><td>${num(A.av)}</td><td>—</td><td>100%</td></tr>
+   <tr><td>Aptas a transplante <span class="note">(− ${A.vet} vetadas/desqualificadas)</span></td><td>${num(A.aptos)}</td><td>${pct(c1!=null?c1*100:null)}</td><td>${pct(c1!=null?c1*100:null)}</td></tr>
+   <tr><td>Fechamentos <span class="note">(${A.fP} pres. · ${A.fV} vídeo)</span></td><td>${num(A.n)}</td><td>${pct(c2!=null?c2*100:null)}</td><td>${pct(cA!=null?cA*100:null)}</td></tr></tbody></table>
+   ${A.n>A.aptos?'<div class="note mt-1"><span class="pill warn">acima de 100%</span> parte dos fechamentos é de pacientes avaliados em dias anteriores.</div>':""}`;
+}
+function renderCanal(){
+  const A=agg(weekDates(S.dia)), B=agg(prevWeekDates(S.dia));
+  Plotly.react("chartCanal",[
+    {type:"bar",name:"Presencial",x:["Avaliações","Fechamentos"],y:[A.avP,A.fP],marker:{color:css("--s1")},text:[A.avP,A.fP],textposition:"outside",cliponaxis:false},
+    {type:"bar",name:"Vídeo",x:["Avaliações","Fechamentos"],y:[A.avV,A.fV],marker:{color:css("--s2")},text:[A.avV,A.fV],textposition:"outside",cliponaxis:false}],
+    baseLayout({barmode:"group",showlegend:true,height:220,margin:{t:30,b:30,l:40,r:10}}),PCFG);
+  const row=(l,av,f,rec,avb,fb)=>`<tr><td>${l}</td><td>${num(av)}</td><td>${num(f)}</td><td>${pct(div(f,av)!=null?div(f,av)*100:null)}</td><td>${brl(rec)}</td><td>${pct(div(rec,A.rec)!=null?div(rec,A.rec)*100:null,0)}</td><td>${delta(f,fb)}</td></tr>`;
+  document.getElementById("canalTbl").innerHTML=`<table class="tbl mt-1"><thead><tr><th>Canal</th><th>Aval.</th><th>Fech.</th><th>Conv.</th><th>Receita</th><th>% receita</th><th>Fech. vs sem. ant.</th></tr></thead><tbody>
+   ${row("Presencial",A.avP,A.fP,A.recP,B.avP,B.fP)}${row("Vídeo",A.avV,A.fV,A.recV,B.avV,B.fV)}</tbody></table>`;
+}
+
+// ---------- Rankings ----------
+const FCOL={Botafogo:"--s1",Barra:"--s2","Goiânia":"--s3"};
+const fcol=f=>css(FCOL[f]||"--s4");
+function renderRankings(){
+  const d=S.dia,w=weekDates(d),pw=prevWeekDates(d);
+  const cs=CLOSERS.filter(c=>(S.filial==="todas"||c.filial===S.filial)&&(S.closer==="todos"||c.nome===S.closer));
+  const rows=cs.map(c=>({c,A:agg(w,"todas",c.nome),a:agg([d],"todas",c.nome),B:agg(pw,"todas",c.nome),m:metaP(w,"todas",c.nome)})).sort((x,y)=>y.A.rec-x.A.rec||y.A.n-x.A.n);
+  const mx=Math.max(1,...rows.map(r=>r.A.rec));
+  document.getElementById("rankCloser").innerHTML=`<table class="tbl"><thead><tr><th>Closer</th><th>Receita sem.</th><th>Fech. sem.</th><th>D-1</th><th>Conversão</th><th>Ticket</th><th>Meta sem.</th><th>Vs sem. ant.</th></tr></thead><tbody>`+
+    rows.map((r,i)=>`<tr><td><span class="rank ${i===0&&r.A.rec>0?"r1":""}">${i+1}</span>${esc(r.c.nome)} <span class="note">${r.c.filial}</span></td>
+      <td><div class="bar-cell"><span>${brl(r.A.rec)}</span><span class="b" style="width:${Math.round(r.A.rec/mx*70)}px;background:${fcol(r.c.filial)}"></span></div></td>
+      <td>${num(r.A.n)}</td><td>${num(r.a.n)} <span class="note">${brlK(r.a.rec)}</span></td><td>${pct(r.A.conv!=null?r.A.conv*100:null,0)}</td><td>${r.A.ticket?brlK(r.A.ticket):"—"}</td>
+      <td>${pct(div(r.A.n,r.m)!=null?div(r.A.n,r.m)*100:null,0)}</td><td>${delta(r.A.rec,r.B.rec)}</td></tr>`).join("")+"</tbody></table>";
+  const fs=S.filial==="todas"?FILIAIS:[S.filial];
+  const fr=fs.map(f=>({f,A:agg(w,f),a:agg([d],f),B:agg(pw,f),m:metaP(w,f,S.closer)})).sort((x,y)=>y.A.rec-x.A.rec);
+  document.getElementById("rankFilial").innerHTML=`<table class="tbl"><thead><tr><th>Filial</th><th>Receita sem.</th><th>Fech.</th><th>Conv.</th><th>Meta</th><th>Vs sem. ant.</th></tr></thead><tbody>`+
+    fr.map((r,i)=>`<tr><td><span class="rank ${i===0&&r.A.rec>0?"r1":""}">${i+1}</span><span class="dot" style="background:${fcol(r.f)}"></span>${r.f}</td><td>${brl(r.A.rec)}</td><td>${num(r.A.n)}</td>
+      <td>${pct(r.A.conv!=null?r.A.conv*100:null,0)}</td><td>${pct(div(r.A.n,r.m)!=null?div(r.A.n,r.m)*100:null,0)}</td><td>${delta(r.A.rec,r.B.rec)}</td></tr>`).join("")+"</tbody></table>";
+}
+
+// ---------- Evolução ----------
+function lastDates(){const start=addDays(monday(S.dia),-14);return ALL_DATES.filter(x=>x>=start&&x<=fullWeek(S.dia)[5]);}
+function renderEvolucao(){
+  const ds=lastDates(); const x=ds.map(dd=>`${wd(dd)} ${dm(dd)}`);
+  const ag=ds.map(dd=>agg([dd]));
+  const colors=ds.map(dd=>dd===S.dia?css("--accent"):(dd>S.dia?css("--grid"):(monday(dd)===monday(S.dia)?css("--seq-2"):css("--seq-1"))));
+  const L=extra=>baseLayout({height:250,margin:{t:10,b:60,l:56,r:10},xaxis:{tickangle:-60,tickfont:{size:10,color:css("--text-2")}},...extra});
+  Plotly.react("chartEvoRec",[{type:"bar",x,y:ag.map(a=>a.rec),marker:{color:colors},hovertemplate:"%{x}: R$ %{y:,.0f}<extra></extra>"}],L({yaxis:{tickprefix:"R$ ",tickformat:"~s"}}),PCFG);
+  Plotly.react("chartEvoVen",[{type:"bar",x,y:ag.map(a=>a.n),marker:{color:colors},text:ag.map(a=>a.n||""),textposition:"outside",cliponaxis:false,hovertemplate:"%{x}: %{y} vendas<extra></extra>"}],L({}),PCFG);
+  // conversão por semana (até o mesmo dia para a semana atual)
+  const weeks=[addDays(monday(S.dia),-14),addDays(monday(S.dia),-7),monday(S.dia)];
+  const wa=weeks.map((m,i)=>i<2?agg(datesBetween(m,addDays(m,5))):agg(weekDates(S.dia)));
+  const wx=weeks.map((m,i)=>`${dm(m)}–${dm(i<2?addDays(m,5):S.dia)}`);
+  Plotly.react("chartEvoConv",[
+    {type:"bar",x:wx,y:wa.map(a=>a.conv!=null?a.conv*100:null),name:"Conversão",marker:{color:[css("--seq-1"),css("--seq-2"),css("--accent")]},text:wa.map(a=>pct(a.conv!=null?a.conv*100:null,0)),textposition:"outside",cliponaxis:false,hovertemplate:"%{x}: %{y:.1f}%<extra></extra>"},
+    {type:"scatter",mode:"lines+markers",x:wx,y:wa.map(a=>a.ticket),yaxis:"y2",name:"Ticket",line:{color:css("--s4"),width:2},hovertemplate:"Ticket: R$ %{y:,.0f}<extra></extra>"}],
+    baseLayout({height:250,showlegend:true,margin:{t:30,b:40,l:46,r:56},yaxis:{ticksuffix:"%"},yaxis2:{overlaying:"y",side:"right",tickprefix:"R$ ",tickformat:"~s",showgrid:false,tickfont:{color:css("--text-2"),size:10}}}),PCFG);
+}
+
+// ---------- Receita / heatmap / ticket ----------
+function renderReceita(){
+  const d=S.dia,w=weekDates(d),pw=prevWeekDates(d);
+  const fs=S.filial==="todas"?FILIAIS:[S.filial];
+  const tr=(lab,fn,col)=>({type:"bar",name:lab,x:fs,y:fs.map(fn),marker:{color:col},text:fs.map(f=>brlK(fn(f))),textposition:"outside",cliponaxis:false,hovertemplate:"%{x}: R$ %{y:,.0f}<extra>"+lab+"</extra>"});
+  Plotly.react("chartRecFil",[tr("D-1 "+dm(d),f=>agg([d],f).rec,css("--seq-2")),tr("Semana atual",f=>agg(w,f).rec,css("--accent")),tr("Sem. anterior (mesmo ponto)",f=>agg(pw,f).rec,css("--text-3"))],
+    baseLayout({barmode:"group",showlegend:true,height:300,margin:{t:36,b:30,l:60,r:10},yaxis:{tickprefix:"R$ ",tickformat:"~s"}}),PCFG);
+  const cs=CLOSERS.filter(c=>(S.filial==="todas"||c.filial===S.filial)&&(S.closer==="todos"||c.nome===S.closer)).map(c=>c.nome);
+  const tc=(lab,fn,col)=>({type:"bar",name:lab,x:cs,y:cs.map(fn),marker:{color:col},text:cs.map(c=>brlK(fn(c))),textposition:"outside",cliponaxis:false,hovertemplate:"%{x}: R$ %{y:,.0f}<extra>"+lab+"</extra>"});
+  Plotly.react("chartRecCloser",[tc("D-1 "+dm(d),c=>agg([d],"todas",c).rec,css("--seq-2")),tc("Semana atual",c=>agg(w,"todas",c).rec,css("--accent")),tc("Sem. anterior (mesmo ponto)",c=>agg(pw,"todas",c).rec,css("--text-3"))],
+    baseLayout({barmode:"group",showlegend:true,height:300,margin:{t:36,b:30,l:60,r:10},yaxis:{tickprefix:"R$ ",tickformat:"~s"}}),PCFG);
+  // heatmap
+  const ds=lastDates().filter(x=>x<=d);
+  const z=[],txt=[];
+  cs.forEach(c=>{const zr=[],tr2=[];ds.forEach(dd=>{const r=REG.find(y=>y.data===dd&&y.closer===c);
+    if(!r||r.status==="pendente"){zr.push(null);tr2.push("P");return;} if(r.status==="folga"){zr.push(null);tr2.push("F");return;}
+    const a=agg([dd],"todas",c); const v=a.av?Math.min(a.n/a.av,1.5)*100:null; zr.push(v); tr2.push(a.av?`${a.n}/${a.av}`:(a.n?`${a.n}/0`:""));});
+    z.push(zr);txt.push(tr2);});
+  Plotly.react("chartHeat",[{type:"heatmap",z,x:ds.map(dd=>`${wd(dd)} ${dm(dd)}`),y:cs,text:txt,texttemplate:"%{text}",textfont:{size:10,color:css("--text")},
+    colorscale:[[0,css("--seq-0")],[0.33,css("--seq-1")],[0.66,css("--seq-2")],[1,css("--seq-4")]],zmin:0,zmax:100,xgap:2,ygap:2,
+    colorbar:{ticksuffix:"%",thickness:10,tickfont:{color:css("--text-2"),size:10}},hovertemplate:"%{y} · %{x}<br>fech./aval.: %{text}<br>conv.: %{z:.0f}%<extra></extra>"}],
+    baseLayout({height:300,margin:{t:10,b:70,l:90,r:10},xaxis:{tickangle:-60,tickfont:{size:10,color:css("--text-2")},showgrid:false},yaxis:{showgrid:false}}),PCFG);
+  // ticket
+  const ta=cs.map(c=>agg(w,"todas",c).ticket), tb=cs.map(c=>agg(pw,"todas",c).ticket);
+  Plotly.react("chartTicket",[
+    {type:"bar",orientation:"h",y:cs,x:tb,name:"Sem. anterior",marker:{color:css("--text-3")},hovertemplate:"%{y}: R$ %{x:,.0f}<extra>Sem. anterior</extra>"},
+    {type:"bar",orientation:"h",y:cs,x:ta,name:"Semana atual",marker:{color:css("--accent")},text:ta.map(v=>v?brlK(v):"—"),textposition:"outside",cliponaxis:false,hovertemplate:"%{y}: R$ %{x:,.0f}<extra>Semana atual</extra>"}],
+    baseLayout({barmode:"group",showlegend:true,height:300,margin:{t:36,b:30,l:90,r:60},xaxis:{tickprefix:"R$ ",tickformat:"~s"},yaxis:{autorange:"reversed"}}),PCFG);
+}
+
+// ---------- Insights ----------
+function ins(cls,t,txt){return `<div class="insight ${cls}"><b>${t}</b>${txt}</div>`;}
+function renderInsights(){
+  const d=S.dia,w=weekDates(d),pw=prevWeekDates(d);
+  const A=agg(w),B=agg(pw),a=agg([d]),b=agg([addDays(d,-7)]);
+  const cs=CLOSERS.filter(c=>(S.filial==="todas"||c.filial===S.filial)&&(S.closer==="todos"||c.nome===S.closer));
+  const cr=cs.map(c=>({c,A:agg(w,"todas",c.nome),B:agg(pw,"todas",c.nome),m:metaP(w,"todas",c.nome)}));
+  const fs=S.filial==="todas"?FILIAIS:[S.filial];
+  const fr=fs.map(f=>({f,A:agg(w,f,S.closer),B:agg(pw,f,S.closer),m:metaP(w,f,S.closer)}));
+  const pos=[],al=[],op=[];
+  const bc=cr.filter(r=>r.A.n).sort((x,y)=>y.A.rec-x.A.rec)[0];
+  if(bc) pos.push(ins("pos","Melhor closer da semana",`${esc(bc.c.nome)} (${bc.c.filial}): ${bc.A.n} vendas e ${brl(bc.A.rec)} até ${wd(d)}.`));
+  const bf=fr.filter(r=>r.A.n).sort((x,y)=>y.A.rec-x.A.rec)[0];
+  if(bf) pos.push(ins("pos","Melhor filial da semana",`${bf.f}: ${brl(bf.A.rec)}, ${pct(div(bf.A.n,bf.m)*100,0)} da meta acumulada.`));
+  const gr=cr.filter(r=>r.A.rec>r.B.rec).sort((x,y)=>(y.A.rec-y.B.rec)-(x.A.rec-x.B.rec))[0];
+  if(gr) pos.push(ins("pos","Maior crescimento",`${esc(gr.c.nome)}: +${brl(gr.A.rec-gr.B.rec)} sobre o mesmo ponto da semana passada.`));
+  const bconv=cr.filter(r=>r.A.av>=3).sort((x,y)=>y.A.conv-x.A.conv)[0];
+  if(bconv) pos.push(ins("pos","Melhor conversão",`${esc(bconv.c.nome)}: ${pct(bconv.A.conv*100,0)} (${bconv.A.n} fechamentos em ${bconv.A.av} avaliações).`));
+  if(a.n>b.n) pos.push(ins("pos","Dia acima da semana passada",`${a.n} vendas em ${dm(d)} contra ${b.n} em ${dm(addDays(d,-7))}.`));
+  if(A.conv!=null&&B.conv!=null&&A.conv<B.conv-0.05) al.push(ins("alert","Queda de conversão",`Semana em ${pct(A.conv*100,0)} contra ${pct(B.conv*100,0)} no mesmo ponto da semana passada.`));
+  if(A.rec<B.rec) al.push(ins("alert","Queda de receita",`Acumulado de ${brl(A.rec)}, ${pct((B.rec-A.rec)/B.rec*100,0)} abaixo da semana passada (${brl(B.rec)}).`));
+  fr.filter(r=>r.m&&r.A.n<r.m).forEach(r=>al.push(ins("alert","Meta não atingida · "+r.f,`${r.A.n} de ${r.m.toLocaleString("pt-BR",{maximumFractionDigits:1})} vendas esperadas até ${wd(d)} (${pct(div(r.A.n,r.m)*100,0)}).`)));
+  const avgT=A.ticket; cr.filter(r=>r.A.n&&avgT&&r.A.ticket<avgT*0.9).forEach(r=>al.push(ins("warn","Ticket abaixo da média",`${esc(r.c.nome)}: ${brl(r.A.ticket)} contra ${brl(avgT)} da rede.`)));
+  cr.filter(r=>r.A.av>=3&&r.A.n===0).forEach(r=>al.push(ins("warn","Sem fechamento na semana",`${esc(r.c.nome)} fez ${r.A.av} avaliações e ainda não fechou.`)));
+  const pend=REG.filter(r=>r.status==="pendente"&&w.includes(r.data)&&cs.some(c=>c.nome===r.closer));
+  if(pend.length) al.push(ins("warn","Relatórios pendentes",pend.map(r=>`${esc(r.closer)} (${dm(r.data)})`).join(", ")+"."));
+  if(A.avV&&A.fV===0) op.push(ins("opp","Converter vídeo",`${A.avV} avaliações por vídeo na semana sem fechamento: vale um retorno ativo para agendar presencial.`));
+  if(A.vet>=3) op.push(ins("opp","Qualificação dos leads",`${A.vet} avaliações vetadas/desqualificadas na semana: alinhar com SDRs a triagem de grau e condição financeira.`));
+  const gap=fr.filter(r=>r.m&&r.A.n<r.m);
+  if(gap.length){const falta=gap.reduce((s,r)=>s+Math.ceil(metaP(fullWeek(d),r.f,S.closer)-r.A.n),0); if(falta>0) op.push(ins("opp","Para bater a meta da semana",`Faltam cerca de ${falta} vendas até sábado nas filiais abaixo da meta (${gap.map(r=>r.f).join(", ")}).`));}
+  const lowConv=cr.filter(r=>r.A.av>=4&&r.A.conv!=null&&A.conv!=null&&r.A.conv<A.conv*0.7);
+  lowConv.forEach(r=>op.push(ins("opp","Revisar objeções",`${esc(r.c.nome)} converte ${pct(r.A.conv*100,0)} contra ${pct(A.conv*100,0)} da rede: revisar os "vai pensar" da semana.`)));
+  if(A.ind) op.push(ins("opp","Indicações",`${A.ind} indicações registradas na semana (${pct(div(A.ind,A.av)!=null?div(A.ind,A.av)*100:null,0)} por avaliação). Pedir indicação em toda avaliação, inclusive vídeo.`));
+  document.getElementById("insPos").innerHTML=pos.join("")||'<div class="note">Sem destaques no período.</div>';
+  document.getElementById("insAlert").innerHTML=al.join("")||'<div class="note">Nenhum alerta.</div>';
+  document.getElementById("insOpp").innerHTML=op.join("")||'<div class="note">Sem oportunidades sinalizadas.</div>';
+  document.getElementById("insHint").textContent=`gerados a partir dos dados de ${dm(w[0])} a ${dm(d)}`;
+}
+function renderPend(){
+  const lim=addDays(monday(S.dia),-7);
+  const items=REG.filter(r=>r.data>=lim&&r.data<=S.dia&&(r.status!=="ok"||r.obs)).sort((x,y)=>x.data.localeCompare(y.data));
+  document.getElementById("pendList").innerHTML=items.map(r=>`<li><b>${esc(r.closer)}, ${dm(r.data)}:</b> ${r.status==="pendente"?"relatório pendente no grupo. ":(r.status==="folga"?"não trabalhou. ":"")}${esc(r.obs||"")}</li>`).join("")+(D.notas||[]).map(n=>`<li>${esc(n)}</li>`).join("")||"<li>Sem pendências.</li>";
+}
+
+// ---------- render ----------
+function baseLayout(extra){
+  const ax={gridcolor:css("--grid"),linecolor:css("--border"),zerolinecolor:css("--border"),tickfont:{color:css("--text-2"),size:11},title:{font:{color:css("--text-2"),size:11}}};
+  const L={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"Inter,Segoe UI,Roboto,sans-serif",color:css("--text"),size:12},
+    margin:{t:16,b:40,l:56,r:16},xaxis:{...ax},yaxis:{...ax},showlegend:false,
+    hoverlabel:{bgcolor:css("--surface"),bordercolor:css("--border"),font:{color:css("--text"),size:12}},
+    legend:{orientation:"h",y:1.14,x:0,font:{color:css("--text-2"),size:11}},separators:",."};
+  if(extra){for(const k in extra){if((k==="xaxis"||k==="yaxis")&&typeof extra[k]==="object")L[k]={...L[k],...extra[k]};else L[k]=extra[k];}}
+  return L;
+}
+function renderAll(){
+  const d=S.dia;
+  const upd=new Date(D.atualizado_em);
+  document.getElementById("heroSub").textContent=`Dia apurado: ${DIAS_SEM_L[toD(d).getDay()]} ${dm(d)} · semana ${dm(monday(d))} a ${dm(addDays(monday(d),5))} · Botafogo · Barra · Goiânia · Atualizado em ${upd.toLocaleDateString("pt-BR")} às ${upd.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
+  document.getElementById("periodBadge").innerHTML=`<i class="fa-regular fa-calendar me-1"></i>D-1 ${dm(d)} · semana até ${wd(d)} (${nDias(d)} dia${nDias(d)>1?"s":""})`;
+  document.getElementById("footNote").textContent=`CapiHair · Painel Diário de Closers · Fonte: ${D.fonte} · ${REG.length} relatórios de ${dm(ALL_DATES[0])} a ${dm(ALL_DATES[ALL_DATES.length-1])}`;
+  [renderStatus,renderKPIs,renderMeta,renderVertical,renderHorizontal,renderFunil,renderCanal,renderRankings,renderEvolucao,renderReceita,renderInsights,renderPend].forEach(fn=>{try{fn();}catch(e){console.error(fn.name,e);}});
+}
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  try{localStorage.setItem("capi-theme",t);}catch(e){}
+  const b=document.getElementById("btnTheme");
+  b.querySelector("i").className=t==="dark"?"fa-solid fa-sun me-1":"fa-solid fa-moon me-1";
+  b.querySelector("span").textContent=t==="dark"?"Modo claro":"Modo escuro";
+  if(D) renderAll();
+}
+function init(){
+  D=window.PAINEL_DATA;
+  CLOSERS=D.closers; FILIAIS=[...new Set(CLOSERS.map(c=>c.filial))];
+  CLOSERS_BY_F={}; CLOSERS.forEach(c=>(CLOSERS_BY_F[c.filial]=CLOSERS_BY_F[c.filial]||[]).push(c.nome));
+  const fmap={}; CLOSERS.forEach(c=>fmap[c.nome]=c.filial);
+  REG=D.registros.map(r=>({...r,filial:fmap[r.closer]}));
+  ALL_DATES=[...new Set(REG.map(r=>r.data))].sort();
+  S.dia=D.data_referencia;
+  fillFilters();
+  document.getElementById("fFilial").addEventListener("change",e=>{S.filial=e.target.value;fillCloser();renderAll();});
+  document.getElementById("fCloser").addEventListener("change",e=>{S.closer=e.target.value;renderAll();});
+  document.getElementById("fDia").addEventListener("change",e=>{S.dia=e.target.value;renderAll();});
+  renderAll();
+}
+function unlock(){
+  document.getElementById("gate").style.display="none";
+  document.getElementById("app").style.display="block";
+  const s=document.createElement("script"); s.src="data.js?v="+Date.now();
+  s.onload=init; s.onerror=()=>{document.getElementById("heroSub").textContent="Não foi possível carregar os dados (data.js).";};
+  document.body.appendChild(s);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  let t="light"; try{t=localStorage.getItem("capi-theme")||"light";}catch(e){} setTheme(t);
+  document.getElementById("btnTheme").addEventListener("click",()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
+  let ok=false; try{ok=sessionStorage.getItem("capi-closers-ok")==="1";}catch(e){}
+  if(ok){unlock();return;}
+  const go=()=>{if(document.getElementById("gatePwd").value.trim()===PWD_HASH){try{sessionStorage.setItem("capi-closers-ok","1");}catch(e){} unlock();}
+    else document.getElementById("gateErr").style.display="block";};
+  document.getElementById("gateBtn").addEventListener("click",go);
+  document.getElementById("gatePwd").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+});
+
+</script>
+</body>
+</html>
