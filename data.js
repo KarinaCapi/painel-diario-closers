@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-14T13:40:00-03:00",
+ "atualizado_em": "2026-12-14T15:25:00-03:00",
  "data_referencia": "2026-12-12",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -33,6 +33,8 @@ window.PAINEL_DATA = {
   }
  },
  "feriados": [
+  "2026-11-02",
+  "2026-11-20",
   "2026-12-24",
   "2026-12-25",
   "2026-12-30",
@@ -45,6 +47,1239 @@ window.PAINEL_DATA = {
   ]
  },
  "registros": [
+  {
+   "data": "2026-11-03",
+   "closer": "Fabi",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-03",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 1,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-03",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "individual"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-03",
+   "closer": "Assucena",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-04",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": "+2 avaliações de tratamento"
+  },
+  {
+   "data": "2026-11-04",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-04",
+   "closer": "Assucena",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 9,
+   "status": "ok",
+   "obs": "Relatório corrigido às 22h20 (3 fechamentos)"
+  },
+  {
+   "data": "2026-11-04",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 11,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-05",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": "1 avaliação de tratamento"
+  },
+  {
+   "data": "2026-11-05",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 1,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 7,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-05",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 16900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 10000,
+     "canal": "P",
+     "origem": "JP"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 6,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-05",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 25000,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-06",
+   "closer": "Luana",
+   "avP": 3,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-06",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 2,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-06",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-06",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 14000,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-07",
+   "closer": "Luana",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "individual"
+    },
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-07",
+   "closer": "Assucena",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Assucena"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-07",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "JP"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-07",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-11-09",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-09",
+   "closer": "Fabi",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 1,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-09",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 14000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Tamara"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 6,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-09",
+   "closer": "Assucena",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 9000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 16000,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 4,
+   "status": "ok",
+   "obs": "Inclui 1 venda fechada no domingo 08/11"
+  },
+  {
+   "data": "2026-11-10",
+   "closer": "Luana",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-10",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-10",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-10",
+   "closer": "João Pedro",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 14000,
+     "canal": "P",
+     "origem": "Joyce"
+    },
+    {
+     "valor": 10500,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 6,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-11",
+   "closer": "Fabi",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13100,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 8500,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-11",
+   "closer": "Luana",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 1,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-11",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 23000,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 4,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-11",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 25000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "Mayara"
+    }
+   ],
+   "trat": 1,
+   "vet": 1,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-12",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "individual"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-12",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 8,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-12",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "JP"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-12",
+   "closer": "Assucena",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 14000,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-13",
+   "closer": "Luana",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "ind"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-13",
+   "closer": "Fabi",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-13",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-13",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-14",
+   "closer": "Fabi",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "—"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 25,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-14",
+   "closer": "Luana",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 25000,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 17000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-14",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-14",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 2,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Cabeçalho com 2 atendimentos; o relatório lista 4 pacientes"
+  },
+  {
+   "data": "2026-11-16",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "2 vendas fechadas no fim de semana (contam na segunda)"
+  },
+  {
+   "data": "2026-11-16",
+   "closer": "Luana",
+   "avP": 2,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Mayara"
+    },
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 4,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-16",
+   "closer": "Fabi",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 1,
+   "ind": 1,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-16",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13500,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-17",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 2,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 1,
+   "ind": 6,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-17",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 9000,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 2,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-17",
+   "closer": "Assucena",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 10000,
+     "canal": "P",
+     "origem": "Assucena"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório corrigido em 19/11"
+  },
+  {
+   "data": "2026-11-17",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 15500,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 7,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-18",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 2,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Waleska"
+    },
+    {
+     "valor": 13990,
+     "canal": "P",
+     "origem": "ind"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-18",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 13300,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 10,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-18",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Enviado como 17/11 e corrigido para 18/11"
+  },
+  {
+   "data": "2026-11-18",
+   "closer": "Assucena",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 22000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 23000,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-19",
+   "closer": "Luana",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-19",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-19",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-19",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 18600,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 12500,
+     "canal": "V",
+     "origem": "JP"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-21",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 25000,
+     "canal": "P",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-21",
+   "closer": "Luana",
+   "avP": 3,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 1,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-11-21",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-11-21",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
   {
    "data": "2026-11-23",
    "closer": "Luana",
@@ -1061,18 +2296,12 @@ window.PAINEL_DATA = {
    "closer": "Luana",
    "avP": 0,
    "avV": 2,
-   "vendas": [
-    {
-     "valor": 12500,
-     "canal": "P",
-     "origem": "Waleska"
-    }
-   ],
+   "vendas": [],
    "trat": 0,
    "vet": 0,
    "ind": 3,
    "status": "ok",
-   "obs": "Relatório indica 'Fechamentos: 0' mas lista 1 venda fechada (paciente atendida na semana anterior); contada a venda"
+   "obs": "Cabeçalho 'Fechamentos (transplante): 0' prevalece; a paciente listada como fechada (12.500) veio em 03/12 para tratamento"
   },
   {
    "data": "2026-12-08",
