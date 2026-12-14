@@ -16,7 +16,7 @@
   --bg:#F4F6F9; --panel:#FFFFFF; --line:#E3E7EE; --line-2:#EEF1F5;
   --accent:#0E7C86; --accent-soft:#E3F2F3; --gold:#B8862B; --gold-soft:#F6EEDC;
   --up:#1A7F4B; --up-soft:#E4F3EA; --down:#C2412D; --down-soft:#FBE9E5;
-  --band:#14213D; --band-2:#1C2D52; --band-ink:#FFFFFF; --band-ink-2:#AEB8CF; --band-line:rgba(255,255,255,.12);
+  --band:#FFFFFF; --band-2:#F1F4F8; --band-ink:#14213D; --band-ink-2:#5B6680; --band-line:#E3E7EE; --sel-arrow:#5B6680;
   --c1:#0E7C86; --c2:#B8862B; --c3:#5B6FB5; --c4:#8590A6; --c-prev:#C5CCD8;
 }
 :root[data-theme="dark"]{
@@ -25,7 +25,7 @@
   --bg:#0C1424; --panel:#131E33; --line:#22304C; --line-2:#1A2740;
   --accent:#3FC1CB; --accent-soft:#123A44; --gold:#E0B24F; --gold-soft:#3A3020;
   --up:#4CC98A; --up-soft:#133A2A; --down:#F0806B; --down-soft:#41211C;
-  --band:#0A1120; --band-2:#111C33; --band-ink:#F2F5FA; --band-ink-2:#93A0BA; --band-line:rgba(255,255,255,.09);
+  --band:#0A1120; --band-2:#111C33; --band-ink:#F2F5FA; --band-ink-2:#93A0BA; --band-line:rgba(255,255,255,.09); --sel-arrow:#93A0BA;
   --c1:#3FC1CB; --c2:#E0B24F; --c3:#8C9BE0; --c4:#76819A; --c-prev:#3A4866;
 }
 *{box-sizing:border-box}
@@ -38,15 +38,16 @@ button,select,input{font:inherit;color:inherit}
 
 /* ---------- topo ---------- */
 .top{background:var(--band);color:var(--band-ink)}
+.score-wrap{border-bottom:1px solid var(--band-line)}
 .top-in{max-width:1320px;margin:0 auto;padding:18px 28px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
 .brand b{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em}
 .brand span{color:var(--band-ink-2);font-size:14px}
 .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ctl select{background:var(--band-2);border:1px solid var(--band-line);color:var(--band-ink);border-radius:8px;padding:7px 30px 7px 11px;font-size:13px;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,var(--band-ink-2) 50%),linear-gradient(135deg,var(--band-ink-2) 50%,transparent 50%);
+  background-image:linear-gradient(45deg,transparent 50%,var(--sel-arrow) 50%),linear-gradient(135deg,var(--sel-arrow) 50%,transparent 50%);
   background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
-.ctl select:hover{border-color:rgba(255,255,255,.3)}
+.ctl select:hover{border-color:var(--ink-3)}
 .theme{background:transparent;border:1px solid var(--band-line);border-radius:8px;width:36px;height:34px;color:var(--band-ink-2);cursor:pointer}
 .theme:hover{color:var(--band-ink)}
 
@@ -72,14 +73,14 @@ button,select,input{font:inherit;color:inherit}
 .goal-l b{color:var(--band-ink);font-weight:600}
 .bar{height:6px;border-radius:3px;background:var(--band-line);margin-top:6px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--gold)}
-.bar.ok i{background:#4CC98A}
+.bar.ok i{background:var(--up)}
 .d{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
 .d.up{color:var(--up);background:var(--up-soft)} .d.down{color:var(--down);background:var(--down-soft)} .d.flat{color:var(--ink-3);background:var(--line-2)}
-.score .d.up{color:#7BE0A9;background:rgba(76,201,138,.14)} .score .d.down{color:#FF9C88;background:rgba(240,128,107,.16)} .score .d.flat{color:var(--band-ink-2);background:rgba(255,255,255,.07)}
+:root[data-theme="dark"] .score .d.up{color:#7BE0A9;background:rgba(76,201,138,.14)} :root[data-theme="dark"] .score .d.down{color:#FF9C88;background:rgba(240,128,107,.16)} :root[data-theme="dark"] .score .d.flat{color:var(--band-ink-2);background:rgba(255,255,255,.07)}
 
 /* ---------- conteúdo ---------- */
 main{max-width:1320px;margin:0 auto;padding:0 28px 48px}
-.hl{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:-18px;position:relative}
+.hl{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:16px}
 .hl>div{padding:16px 18px;border-left:1px solid var(--line-2)}
 .hl>div:first-child{border-left:0}
 .hl .l{font-size:12.5px;color:var(--ink-3)}
@@ -125,11 +126,27 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .gate p{color:var(--band-ink-2);margin:0 0 18px}
 .gate input{width:100%;background:var(--band-2);border:1px solid var(--band-line);border-radius:8px;padding:10px 12px;color:var(--band-ink)}
 .gate button{width:100%;margin-top:10px;background:var(--accent);border:0;border-radius:8px;padding:10px;color:#fff;font-weight:600;cursor:pointer}
-.gate .err{color:#FF9C88;font-size:13px;margin-top:8px;min-height:18px}
+.gate .err{color:var(--down);font-size:13px;margin-top:8px;min-height:18px}
 
 @media (max-width:1100px){.score{grid-template-columns:1fr}.per{border-left:0;padding:18px 0;border-top:1px solid var(--band-line)}.per:first-child{border-top:0;padding-top:0}.hl{grid-template-columns:repeat(2,1fr)}.hl>div{border-top:1px solid var(--line-2)}.g2,.g73,.g3{grid-template-columns:1fr}}
 @media (max-width:640px){.top-in,.score-head,.score,main{padding-left:16px;padding-right:16px}.big{font-size:38px}.score-head h1{font-size:24px}.ctl{width:100%}.ctl select{flex:1;min-width:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- detalhe por filial e closer ---------- */
+.brk{margin-top:24px}
+.brk table{min-width:820px}
+.brk thead tr.grp th{font-size:13px;font-weight:600;color:var(--ink);text-align:center;border-bottom:0;padding-bottom:0}
+.brk thead tr.grp th span{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
+.brk th.gs,.brk td.gs{border-left:1px solid var(--line)}
+.brk td{padding:8px 10px}
+.brk tr.fil td{font-weight:600;background:var(--bg)}
+.brk tr.fil td:first-child{padding-left:10px}
+.brk tr.cl td:first-child{padding-left:28px;color:var(--ink-2)}
+.brk tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+.brk tr.tot td:first-child{padding-left:10px}
+.brk .z{color:var(--ink-3)}
+.brk .tag{font-size:11.5px;color:var(--ink-3);font-weight:400;margin-left:6px}
+.brk .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
 
 </style>
 </head>
@@ -159,6 +176,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 </section>
 
 <main>
+  <div class="p brk"><h4>Por filial e closer</h4><div class="sub">Avaliações realizadas (presenciais e por vídeo), vendas de transplante e receita em cada período</div><div class="tw" id="brk"></div></div>
   <div class="hl" id="hl"></div>
 
   <h3 class="sec">Ranking <small id="rkSub"></small></h3>
@@ -317,6 +335,24 @@ function renderScore(){
     periodCol("Mês",`${dm(m[0])} a ${dm(d)}`,`${MESES[toD(pm[0]||d).getMonth()]} até dia ${dt.getDate()}`,agg(m),agg(pm),metaP(m),`Meta até dia ${dt.getDate()}, mês todo ${num(metaP(fullMonth(d)))}`);
 }
 
+// ---------- detalhe por filial e closer ----------
+const FCOL={Botafogo:"--c1",Barra:"--c2","Goiânia":"--c3"};
+function renderBrk(){
+  const d=S.dia, P=[["Dia",[d],`${wd(d)} ${dm(d)}`],["Semana",weekDates(d),`${dm(monday(d))} a ${dm(d)}`],["Mês",monthDates(d),`${dm(d.slice(0,8)+"01")} a ${dm(d)}`]];
+  const cells=(f,c)=>P.map(([,ds],i)=>{const a=agg(ds,f,c); const z=v=>v?"":" z";
+    return `<td class="gs${z(a.av)}">${a.av}</td><td class="${z(a.n).trim()}">${a.n}</td><td class="${z(a.rec).trim()}">${a.rec?brl(a.rec):"–"}</td>`;}).join("");
+  const dayTag=c=>{const r=REG.find(x=>x.data===d&&x.closer===c); if(!r) return ""; return r.status==="pendente"?'<span class="tag">sem relatório no dia</span>':(r.status==="folga"?'<span class="tag">folga no dia</span>':"");};
+  let rows="";
+  visF().forEach(f=>{
+    rows+=`<tr class="fil"><td><span class="dot" style="background:${css(FCOL[f]||"--c4")}"></span>${f}</td>${cells(f,S.closer)}</tr>`;
+    visCl().filter(c=>c.filial===f).forEach(c=>{ rows+=`<tr class="cl"><td>${esc(c.nome)}${dayTag(c.nome)}</td>${cells("todas",c.nome)}</tr>`; });
+  });
+  if(visF().length>1) rows+=`<tr class="tot"><td>Total</td>${cells("todas","todos")}</tr>`;
+  document.getElementById("brk").innerHTML=`<table class="t"><thead>
+    <tr class="grp"><th></th>${P.map(([n,,r])=>`<th colspan="3" class="gs">${n}<span>${r}</span></th>`).join("")}</tr>
+    <tr><th></th>${P.map(()=>'<th class="gs">Avaliações</th><th>Vendas</th><th>Receita</th>').join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 // ---------- destaques ----------
 function best(dates){
   const bc=visCl().map(c=>({c,x:agg(dates,"todas",c.nome)})).filter(o=>o.x.n).sort((a,b)=>b.x.rec-a.x.rec||b.x.n-a.x.n)[0];
@@ -461,7 +497,7 @@ function renderIns(){
 
 // ---------- render ----------
 function renderAll(){
-  [renderScore,renderHL,renderRank,renderCmp,renderRec,renderIns].forEach(fn=>{try{fn();}catch(e){console.error(fn.name,e);}});
+  [renderScore,renderBrk,renderHL,renderRank,renderCmp,renderRec,renderIns].forEach(fn=>{try{fn();}catch(e){console.error(fn.name,e);}});
   document.getElementById("foot").textContent=`Fonte: relatórios diários do grupo Closeres. Atualizado de segunda a sexta às 11h.`;
 }
 function setTheme(t){
