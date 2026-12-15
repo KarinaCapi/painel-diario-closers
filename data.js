@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-15T11:55:29-03:00",
+ "atualizado_em": "2026-12-15T12:00:45-03:00",
  "data_referencia": "2026-12-14",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2111,8 +2111,8 @@ window.PAINEL_DATA = {
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "pendente",
-   "obs": ""
+   "status": "folga",
+   "obs": "Atestado"
   },
   {
    "data": "2026-12-04",
@@ -2651,7 +2651,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 5,
    "status": "ok",
-   "obs": "Relatório enviado em 15/12 às 10:26 com a data 15/12, em resposta ao pedido do relatório de ontem; lançado em 14/12"
+   "obs": "Relatório enviado em 15/12 às 10:26 com a data 15/12 por erro de digitação; a gestão confirmou que é de 14/12"
   },
   {
    "data": "2026-12-14",
