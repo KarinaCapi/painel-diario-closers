@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-16T11:31:02-03:00",
+ "atualizado_em": "2026-12-16T11:46:05-03:00",
  "data_referencia": "2026-12-15",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2343,12 +2343,18 @@ window.PAINEL_DATA = {
    "closer": "Luana",
    "avP": 0,
    "avV": 2,
-   "vendas": [],
+   "vendas": [
+    {
+     "valor": 12500,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
    "trat": 0,
    "vet": 0,
    "ind": 3,
    "status": "ok",
-   "obs": "Cabeçalho 'Fechamentos (transplante): 0' prevalece; a paciente listada como fechada (12.500) veio em 03/12 para tratamento"
+   "obs": "Cabeçalho 'Fechamentos (transplante): 0', mas a venda listada (12.500) conta: confirmado pela Karina em 16/12/2026"
   },
   {
    "data": "2026-12-09",
@@ -2741,7 +2747,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 1,
    "status": "ok",
-   "obs": "Campo fechamento em branco; um paciente disse que está fechado, mas o sinal ficou para sexta: não contado"
+   "obs": "1 avaliação em negociação, não é venda: confirmado pela Karina em 16/12/2026"
   },
   {
    "data": "2026-12-15",
@@ -2749,11 +2755,11 @@ window.PAINEL_DATA = {
    "avP": 0,
    "avV": 1,
    "vendas": [],
-   "trat": 1,
+   "trat": 0,
    "vet": 0,
    "ind": 1,
    "status": "ok",
-   "obs": "Cabeçalho traz 1 tratamento fechado, sem o nome na lista"
+   "obs": "Cabeçalho traz 1 tratamento fechado, mas não houve fechamento, só o atendimento: confirmado pela Karina em 16/12/2026"
   }
  ]
 };
