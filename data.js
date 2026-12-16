@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-15T12:00:45-03:00",
- "data_referencia": "2026-12-14",
+ "atualizado_em": "2026-12-16T11:31:02-03:00",
+ "data_referencia": "2026-12-15",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -2700,6 +2700,60 @@ window.PAINEL_DATA = {
    "ind": 3,
    "status": "ok",
    "obs": ""
+  },
+  {
+   "data": "2026-12-15",
+   "closer": "Assucena",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-15",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-15",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [],
+   "trat": 1,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": "Campo fechamento em branco; um paciente disse que está fechado, mas o sinal ficou para sexta: não contado"
+  },
+  {
+   "data": "2026-12-15",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 1,
+   "vendas": [],
+   "trat": 1,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": "Cabeçalho traz 1 tratamento fechado, sem o nome na lista"
   }
  ]
 };
