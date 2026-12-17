@@ -39,7 +39,7 @@ button,select,input{font:inherit;color:inherit}
 /* ---------- topo ---------- */
 .top{background:var(--band);color:var(--band-ink)}
 .score-wrap{border-bottom:1px solid var(--band-line)}
-.top-in{max-width:1320px;margin:0 auto;padding:18px 28px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top-in{max-width:1560px;margin:0 auto;padding:18px 28px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
 .brand b{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em}
 .brand span{color:var(--band-ink-2);font-size:14px}
@@ -55,9 +55,9 @@ button,select,input{font:inherit;color:inherit}
 
 /* ---------- placar ---------- */
 .score-wrap{background:var(--band);padding:22px 0 30px}
-.score-head{max-width:1320px;margin:0 auto;padding:0 28px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;color:var(--band-ink-2)}
+.score-head{max-width:1560px;margin:0 auto;padding:0 28px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;color:var(--band-ink-2)}
 .score-head h1{margin:0;color:var(--band-ink);font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:500;font-size:30px;letter-spacing:-.01em}
-.score{max-width:1320px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr)}
+.score{max-width:1560px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr)}
 .per{padding:4px 28px 0;border-left:1px solid var(--band-line);color:var(--band-ink)}
 .per:first-child{padding-left:0;border-left:0}
 .per-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -81,7 +81,7 @@ button,select,input{font:inherit;color:inherit}
 :root[data-theme="dark"] .score .d.up{color:#7BE0A9;background:rgba(76,201,138,.14)} :root[data-theme="dark"] .score .d.down{color:#FF9C88;background:rgba(240,128,107,.16)} :root[data-theme="dark"] .score .d.flat{color:var(--band-ink-2);background:rgba(255,255,255,.07)}
 
 /* ---------- conteúdo ---------- */
-main{max-width:1320px;margin:0 auto;padding:0 28px 48px}
+main{max-width:1560px;margin:0 auto;padding:0 28px 48px}
 .hl{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:16px}
 .hl>div{padding:16px 18px;border-left:1px solid var(--line-2)}
 .hl>div:first-child{border-left:0}
@@ -135,22 +135,20 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- detalhe por filial e closer ---------- */
-.brk-wrap{max-width:1320px;margin:0 auto;padding:0 28px 26px}
+.brk-wrap{max-width:1560px;margin:0 auto;padding:0 28px 26px}
 .brk{padding:16px 14px 8px}
-.brk table{min-width:1120px;font-size:13.5px;font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
+.brk table{min-width:1290px;font-size:13.5px;font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
 .brk thead tr.grp th{font-size:13px;font-weight:600;color:var(--ink);text-align:center;border-bottom:0;padding-bottom:0}
 .brk thead tr.grp th span{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
 .brk thead tr.sub2 th{border-bottom:0;padding-bottom:0}
 .brk thead tr.sub2 th.av{text-align:center}
 .brk thead tr.hd th{padding-top:1px}
 .brk th.gs,.brk td.gs{border-left:1px solid var(--line)}
-.brk th{padding-left:4px;padding-right:4px;font-size:12px}
-.brk td{padding:7px 4px;vertical-align:top;line-height:1.3}
+.brk th{padding-left:3px;padding-right:3px;font-size:11.5px}
+.brk td{padding:7px 3px;vertical-align:top;line-height:1.3}
 .brk td:last-child,.brk th:last-child{padding-right:8px}
 .brk th.e,.brk td.e{padding-right:9px}
-.brk td .x{display:block;font-size:11px;font-weight:500;min-height:15px;color:var(--ink-3)}
-.brk .x .d.flat i{display:none}
-.brk .x .d{padding:0;background:none;font-size:11px;gap:2px}
+.brk td .x{display:block;font-size:12px;font-weight:600;min-height:16px;color:var(--accent)}
 .brk tr.fil td{font-weight:600;background:var(--bg)}
 .brk th:first-child,.brk td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
 .brk tr.fil td:first-child{padding-left:8px;background:var(--bg)}
@@ -352,16 +350,24 @@ function renderScore(){
 
 // ---------- detalhe por filial e closer ----------
 const FCOL={Botafogo:"--c1",Barra:"--c2","Goiânia":"--c3"};
+// avaliações marcadas e realizadas (agenda). Só por filial: closer de filial com 2 closers fica sem base (null)
+function agenda(ds,f,c){
+  const G=D.agenda; if(!G) return null;
+  if(c!=="todos"){const cl=CLOSERS.find(x=>x.nome===c); f=cl.filial; if(BYF[f].length>1) return null;}
+  const e=ds.filter(x=>x<=G.ate); if(!e.length) return null;
+  const set=new Set(e),o={m:0,r:0,ds:e};
+  G.dias.forEach(x=>{if(set.has(x.data)&&(f==="todas"||x.filial===f)){o.m+=x.marcadas;o.r+=x.realizadas;}});
+  return o;
+}
 function renderBrk(){
-  const d=S.dia,p=addDays(d,-7),pm=prevMonthDates(d);
-  const P=[["Dia",[d],`${wd(d)} ${dm(d)}`,[p]],["Semana",weekDates(d),`${dm(monday(d))} a ${dm(d)}`,prevWeekDates(d)],["Mês",monthDates(d),`${dm(d.slice(0,8)+"01")} a ${dm(d)}`,pm]];
-  document.getElementById("brkSub").textContent=`Percentuais contra ${wd(p)} ${dm(p)}, o mesmo ponto da semana passada e ${MESES[toD(pm[0]||d).getMonth()]} até dia ${toD(d).getDate()}`;
-  const REL=(f,c)=>REG.some(x=>x.data===d&&x.status==="ok"&&(f==="todas"||x.filial===f)&&(c==="todos"||x.closer===c));
-  const cells=(f,c)=>P.map(([,ds,,pv],i)=>{
-    const a=agg(ds,f,c),b=agg(pv,f,c),show=i>0||REL(f,c);
-    const td=(v,zero,x,cls="")=>`<td class="${cls}${zero?" z":""}">${v}<span class="x">${x||""}</span></td>`;
-    const dl=(x,y,pp)=>show&&x!=null&&y!=null&&!(x===0&&y===0)?delta(x,y,pp):"";
-    return td(a.avP,!a.avP,"","gs")+td(a.avV,!a.avV)+td(a.n,!a.n,dl(a.n,b.n))+td(pct(a.conv),a.conv==null,dl(a.conv,b.conv,true))+td(a.ticket?num(Math.round(a.ticket)):"–",!a.ticket,dl(a.ticket,b.ticket))+td(a.rec?num(a.rec):"–",!a.rec,dl(a.rec,b.rec),"e");}).join("");
+  const d=S.dia;
+  const P=[["Dia",[d],`${wd(d)} ${dm(d)}`],["Semana",weekDates(d),`${dm(monday(d))} a ${dm(d)}`],["Mês",monthDates(d),`${dm(d.slice(0,8)+"01")} a ${dm(d)}`]];
+  const late=D.agenda&&D.agenda.ate<d?` Agenda até ${dm(D.agenda.ate)}.`:"";
+  document.getElementById("brkSub").textContent="Percentual de realizadas e de fechamentos sobre as avaliações marcadas. Conversão: fechamentos sobre atendimentos presenciais e por vídeo."+late;
+  const td=(v,zero,x,cls="")=>`<td class="${cls}${zero?" z":""}">${v}<span class="x">${x||""}</span></td>`;
+  const cells=(f,c)=>P.map(([,ds])=>{
+    const a=agg(ds,f,c),g=agenda(ds,f,c),nf=g?agg(g.ds,f,c).n:0,q=n=>g&&g.m?pct(n/g.m):"";
+    return td(g?g.m:"–",!g||!g.m,"","gs")+td(g?g.r:"–",!g||!g.r,q(g?g.r:0))+td(a.avP,!a.avP)+td(a.avV,!a.avV)+td(a.n,!a.n,q(nf))+td(pct(a.conv),a.conv==null)+td(a.ticket?num(Math.round(a.ticket)):"–",!a.ticket)+td(a.rec?num(a.rec):"–",!a.rec,"","e");}).join("");
   const dayTag=c=>{const r=REG.find(x=>x.data===d&&x.closer===c); if(!r) return ""; return r.status==="pendente"?'<span class="tag">sem relatório no dia</span>':(r.status==="folga"?'<span class="tag">folga no dia</span>':"");};
   let rows="";
   visF().forEach(f=>{
@@ -370,9 +376,9 @@ function renderBrk(){
   });
   if(visF().length>1) rows+=`<tr class="tot"><td>Total</td>${cells("todas","todos")}</tr>`;
   document.getElementById("brk").innerHTML=`<table class="t"><thead>
-    <tr class="grp"><th></th>${P.map(([n,,r])=>`<th colspan="6" class="gs">${n}<span>${r}</span></th>`).join("")}</tr>
-    <tr class="sub2"><th></th>${P.map(()=>'<th colspan="2" class="gs av">Avaliações</th><th></th><th></th><th>Ticket</th><th class="e">Receita</th>').join("")}</tr>
-    <tr class="hd"><th></th>${P.map(()=>'<th class="gs">Presenciais</th><th>Vídeos</th><th>Fechamentos</th><th>Conversão</th><th>médio (R$)</th><th class="e">(R$)</th>').join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+    <tr class="grp"><th></th>${P.map(([n,,r])=>`<th colspan="8" class="gs">${n}<span>${r}</span></th>`).join("")}</tr>
+    <tr class="sub2"><th></th>${P.map(()=>'<th colspan="2" class="gs av">Avaliações</th><th colspan="2" class="av">Atendimentos</th><th></th><th></th><th>Ticket</th><th class="e">Receita</th>').join("")}</tr>
+    <tr class="hd"><th></th>${P.map(()=>'<th class="gs">Marcadas</th><th>Realizadas</th><th>Presenciais</th><th>Vídeos</th><th>Fechamentos</th><th>Conversão</th><th>(R$)</th><th class="e">(R$)</th>').join("")}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 // ---------- destaques ----------

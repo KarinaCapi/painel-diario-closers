@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-17T12:25:51-03:00",
+ "atualizado_em": "2026-12-17T13:31:20-03:00",
  "data_referencia": "2026-12-16",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2833,5 +2833,664 @@ window.PAINEL_DATA = {
    "status": "ok",
    "obs": ""
   }
- ]
+ ],
+ "agenda": {
+  "ate": "2026-12-16",
+  "dias": [
+   {
+    "data": "2026-11-03",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-03",
+    "filial": "Botafogo",
+    "marcadas": 8,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-03",
+    "filial": "Goiânia",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-04",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-04",
+    "filial": "Botafogo",
+    "marcadas": 10,
+    "realizadas": 7
+   },
+   {
+    "data": "2026-11-04",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-05",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-05",
+    "filial": "Botafogo",
+    "marcadas": 7,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-05",
+    "filial": "Goiânia",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-06",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-06",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-06",
+    "filial": "Goiânia",
+    "marcadas": 7,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-07",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-07",
+    "filial": "Botafogo",
+    "marcadas": 10,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-07",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-09",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-09",
+    "filial": "Botafogo",
+    "marcadas": 11,
+    "realizadas": 7
+   },
+   {
+    "data": "2026-11-09",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-10",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-10",
+    "filial": "Botafogo",
+    "marcadas": 8,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-10",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-11",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-11",
+    "filial": "Botafogo",
+    "marcadas": 5,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-11",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-12",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-12",
+    "filial": "Botafogo",
+    "marcadas": 8,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-13",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-13",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-13",
+    "filial": "Goiânia",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-14",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-14",
+    "filial": "Botafogo",
+    "marcadas": 8,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-14",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-16",
+    "filial": "Barra",
+    "marcadas": 7,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-16",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-16",
+    "filial": "Goiânia",
+    "marcadas": 2,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-17",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-17",
+    "filial": "Botafogo",
+    "marcadas": 5,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-17",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-18",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-18",
+    "filial": "Botafogo",
+    "marcadas": 8,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-18",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-19",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-19",
+    "filial": "Botafogo",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-19",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-20",
+    "filial": "Goiânia",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-21",
+    "filial": "Botafogo",
+    "marcadas": 5,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-21",
+    "filial": "Goiânia",
+    "marcadas": 6,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-23",
+    "filial": "Barra",
+    "marcadas": 8,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-23",
+    "filial": "Botafogo",
+    "marcadas": 10,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-11-23",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-24",
+    "filial": "Barra",
+    "marcadas": 6,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-24",
+    "filial": "Botafogo",
+    "marcadas": 6,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-11-24",
+    "filial": "Goiânia",
+    "marcadas": 2,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-11-25",
+    "filial": "Barra",
+    "marcadas": 5,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-25",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-11-25",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-26",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-26",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-11-26",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-27",
+    "filial": "Barra",
+    "marcadas": 8,
+    "realizadas": 7
+   },
+   {
+    "data": "2026-11-27",
+    "filial": "Botafogo",
+    "marcadas": 10,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-11-27",
+    "filial": "Goiânia",
+    "marcadas": 7,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-11-28",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-28",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-11-30",
+    "filial": "Barra",
+    "marcadas": 5,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-30",
+    "filial": "Botafogo",
+    "marcadas": 5,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-11-30",
+    "filial": "Goiânia",
+    "marcadas": 8,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-12-01",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-01",
+    "filial": "Botafogo",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-01",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-02",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-02",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-02",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-03",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-03",
+    "filial": "Botafogo",
+    "marcadas": 5,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-03",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-04",
+    "filial": "Barra",
+    "marcadas": 5,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-04",
+    "filial": "Botafogo",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-04",
+    "filial": "Goiânia",
+    "marcadas": 2,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-05",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-05",
+    "filial": "Botafogo",
+    "marcadas": 10,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-12-05",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-07",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-07",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 7
+   },
+   {
+    "data": "2026-12-07",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-08",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-08",
+    "filial": "Botafogo",
+    "marcadas": 11,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-12-08",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-09",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-09",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-12-09",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-10",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-10",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-12-10",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-11",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-11",
+    "filial": "Botafogo",
+    "marcadas": 7,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-11",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-12",
+    "filial": "Barra",
+    "marcadas": 5,
+    "realizadas": 5
+   },
+   {
+    "data": "2026-12-12",
+    "filial": "Botafogo",
+    "marcadas": 6,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-12",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-14",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-14",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-14",
+    "filial": "Goiânia",
+    "marcadas": 7,
+    "realizadas": 6
+   },
+   {
+    "data": "2026-12-15",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-15",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-15",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-16",
+    "filial": "Barra",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-16",
+    "filial": "Botafogo",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-16",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 3
+   }
+  ]
+ }
 };
