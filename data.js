@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-17T12:19:04-03:00",
+ "atualizado_em": "2026-12-17T12:25:51-03:00",
  "data_referencia": "2026-12-16",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2764,14 +2764,20 @@ window.PAINEL_DATA = {
   {
    "data": "2026-12-16",
    "closer": "Assucena",
-   "avP": 0,
+   "avP": 1,
    "avV": 0,
-   "vendas": [],
+   "vendas": [
+    {
+     "valor": 9000,
+     "canal": "P",
+     "origem": "Assucena"
+    }
+   ],
    "trat": 0,
    "vet": 0,
-   "ind": 0,
-   "status": "pendente",
-   "obs": ""
+   "ind": 1,
+   "status": "ok",
+   "obs": "Relatório enviado em 16/12 às 18h41, não carregou no WhatsApp Web; repassado e confirmado pela Karina em 17/12/2026 (manter)"
   },
   {
    "data": "2026-12-16",
