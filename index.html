@@ -135,20 +135,32 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- detalhe por filial e closer ---------- */
-.brk{margin-top:24px}
-.brk table{min-width:820px}
+.brk-wrap{max-width:1320px;margin:0 auto;padding:0 28px 26px}
+.brk{padding:16px 14px 8px}
+.brk table{min-width:1120px;font-size:13.5px;font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
 .brk thead tr.grp th{font-size:13px;font-weight:600;color:var(--ink);text-align:center;border-bottom:0;padding-bottom:0}
 .brk thead tr.grp th span{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
+.brk thead tr.sub2 th{border-bottom:0;padding-bottom:0}
+.brk thead tr.sub2 th.av{text-align:center}
+.brk thead tr.hd th{padding-top:1px}
 .brk th.gs,.brk td.gs{border-left:1px solid var(--line)}
-.brk td{padding:8px 10px}
+.brk th{padding-left:4px;padding-right:4px;font-size:12px}
+.brk td{padding:7px 4px;vertical-align:top;line-height:1.3}
+.brk td:last-child,.brk th:last-child{padding-right:8px}
+.brk th.e,.brk td.e{padding-right:9px}
+.brk td .x{display:block;font-size:11px;font-weight:500;min-height:15px;color:var(--ink-3)}
+.brk .x .d.flat i{display:none}
+.brk .x .d{padding:0;background:none;font-size:11px;gap:2px}
 .brk tr.fil td{font-weight:600;background:var(--bg)}
-.brk tr.fil td:first-child{padding-left:10px}
-.brk tr.cl td:first-child{padding-left:28px;color:var(--ink-2)}
+.brk th:first-child,.brk td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.brk tr.fil td:first-child{padding-left:8px;background:var(--bg)}
+.brk tr.cl td:first-child{padding-left:25px;color:var(--ink-2)}
 .brk tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
-.brk tr.tot td:first-child{padding-left:10px}
+.brk tr.tot td:first-child{padding-left:8px}
 .brk .z{color:var(--ink-3)}
-.brk .tag{font-size:11.5px;color:var(--ink-3);font-weight:400;margin-left:6px}
+.brk .tag{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
 .brk .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
+@media (max-width:640px){.brk-wrap{padding-left:16px;padding-right:16px}}
 
 </style>
 </head>
@@ -175,11 +187,11 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 
 <section class="score-wrap">
   <div class="score-head"><h1 id="hTitle"></h1><span id="hUpd"></span></div>
+  <div class="brk-wrap"><div class="p brk"><h4>Por filial e closer</h4><div class="sub" id="brkSub"></div><div class="tw" id="brk"></div></div></div>
   <div class="score" id="score"></div>
 </section>
 
 <main>
-  <div class="p brk"><h4>Por filial e closer</h4><div class="sub">Avaliações realizadas (presenciais e por vídeo), vendas de transplante e receita em cada período</div><div class="tw" id="brk"></div></div>
   <div class="hl" id="hl"></div>
 
   <h3 class="sec">Ranking <small id="rkSub"></small></h3>
@@ -341,9 +353,15 @@ function renderScore(){
 // ---------- detalhe por filial e closer ----------
 const FCOL={Botafogo:"--c1",Barra:"--c2","Goiânia":"--c3"};
 function renderBrk(){
-  const d=S.dia, P=[["Dia",[d],`${wd(d)} ${dm(d)}`],["Semana",weekDates(d),`${dm(monday(d))} a ${dm(d)}`],["Mês",monthDates(d),`${dm(d.slice(0,8)+"01")} a ${dm(d)}`]];
-  const cells=(f,c)=>P.map(([,ds],i)=>{const a=agg(ds,f,c); const z=v=>v?"":" z";
-    return `<td class="gs${z(a.av)}">${a.av}</td><td class="${z(a.n).trim()}">${a.n}</td><td class="${z(a.rec).trim()}">${a.rec?brl(a.rec):"–"}</td>`;}).join("");
+  const d=S.dia,p=addDays(d,-7),pm=prevMonthDates(d);
+  const P=[["Dia",[d],`${wd(d)} ${dm(d)}`,[p]],["Semana",weekDates(d),`${dm(monday(d))} a ${dm(d)}`,prevWeekDates(d)],["Mês",monthDates(d),`${dm(d.slice(0,8)+"01")} a ${dm(d)}`,pm]];
+  document.getElementById("brkSub").textContent=`Percentuais contra ${wd(p)} ${dm(p)}, o mesmo ponto da semana passada e ${MESES[toD(pm[0]||d).getMonth()]} até dia ${toD(d).getDate()}`;
+  const REL=(f,c)=>REG.some(x=>x.data===d&&x.status==="ok"&&(f==="todas"||x.filial===f)&&(c==="todos"||x.closer===c));
+  const cells=(f,c)=>P.map(([,ds,,pv],i)=>{
+    const a=agg(ds,f,c),b=agg(pv,f,c),show=i>0||REL(f,c);
+    const td=(v,zero,x,cls="")=>`<td class="${cls}${zero?" z":""}">${v}<span class="x">${x||""}</span></td>`;
+    const dl=(x,y,pp)=>show&&x!=null&&y!=null&&!(x===0&&y===0)?delta(x,y,pp):"";
+    return td(a.avP,!a.avP,"","gs")+td(a.avV,!a.avV)+td(a.n,!a.n,dl(a.n,b.n))+td(pct(a.conv),a.conv==null,dl(a.conv,b.conv,true))+td(a.ticket?num(Math.round(a.ticket)):"–",!a.ticket,dl(a.ticket,b.ticket))+td(a.rec?num(a.rec):"–",!a.rec,dl(a.rec,b.rec),"e");}).join("");
   const dayTag=c=>{const r=REG.find(x=>x.data===d&&x.closer===c); if(!r) return ""; return r.status==="pendente"?'<span class="tag">sem relatório no dia</span>':(r.status==="folga"?'<span class="tag">folga no dia</span>':"");};
   let rows="";
   visF().forEach(f=>{
@@ -352,8 +370,9 @@ function renderBrk(){
   });
   if(visF().length>1) rows+=`<tr class="tot"><td>Total</td>${cells("todas","todos")}</tr>`;
   document.getElementById("brk").innerHTML=`<table class="t"><thead>
-    <tr class="grp"><th></th>${P.map(([n,,r])=>`<th colspan="3" class="gs">${n}<span>${r}</span></th>`).join("")}</tr>
-    <tr><th></th>${P.map(()=>'<th class="gs">Avaliações</th><th>Vendas</th><th>Receita</th>').join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+    <tr class="grp"><th></th>${P.map(([n,,r])=>`<th colspan="6" class="gs">${n}<span>${r}</span></th>`).join("")}</tr>
+    <tr class="sub2"><th></th>${P.map(()=>'<th colspan="2" class="gs av">Avaliações</th><th></th><th></th><th>Ticket</th><th class="e">Receita</th>').join("")}</tr>
+    <tr class="hd"><th></th>${P.map(()=>'<th class="gs">Presenciais</th><th>Vídeos</th><th>Fechamentos</th><th>Conversão</th><th>médio (R$)</th><th class="e">(R$)</th>').join("")}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 // ---------- destaques ----------
