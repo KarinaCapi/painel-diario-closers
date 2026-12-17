@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-17T11:08:23-03:00",
+ "atualizado_em": "2026-12-17T12:19:04-03:00",
  "data_referencia": "2026-12-16",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2794,13 +2794,19 @@ window.PAINEL_DATA = {
   {
    "data": "2026-12-16",
    "closer": "João Pedro",
-   "avP": 0,
+   "avP": 1,
    "avV": 0,
-   "vendas": [],
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
    "trat": 0,
    "vet": 0,
-   "ind": 0,
-   "status": "pendente",
+   "ind": 2,
+   "status": "ok",
    "obs": ""
   },
   {
