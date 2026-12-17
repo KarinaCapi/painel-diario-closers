@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-16T11:46:05-03:00",
- "data_referencia": "2026-12-15",
+ "atualizado_em": "2026-12-17T11:08:23-03:00",
+ "data_referencia": "2026-12-16",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -2760,6 +2760,66 @@ window.PAINEL_DATA = {
    "ind": 1,
    "status": "ok",
    "obs": "Cabeçalho traz 1 tratamento fechado, mas não houve fechamento, só o atendimento: confirmado pela Karina em 16/12/2026"
+  },
+  {
+   "data": "2026-12-16",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "pendente",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-16",
+   "closer": "Fabi",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-16",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "pendente",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-16",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 2,
+   "vendas": [
+    {
+     "valor": 15900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": ""
   }
  ]
 };
