@@ -2405,7 +2405,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 1,
    "status": "ok",
-   "obs": ""
+   "obs": "Relatório postado pelo João Pedro; as vendas são da Fabi (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-09",
@@ -2918,7 +2918,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 5,
    "status": "ok",
-   "obs": "Campo Vídeos em branco; paciente já atendido antes"
+   "obs": "Campo Vídeos em branco = 0; paciente já atendido antes (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-18",
@@ -2948,7 +2948,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Relatório sem data, enviado em 18/12 às 18:15"
+   "obs": "Relatório sem data, enviado em 18/12 às 18:15: vale 18/12 (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-18",
@@ -2999,7 +2999,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Venda de paciente já atendido antes; cabeçalho Vetados 0"
+   "obs": "Venda de paciente já atendido antes; cabeçalho Vetados 0 vale (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-19",
