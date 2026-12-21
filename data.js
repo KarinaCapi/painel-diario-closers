@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-21T11:11:48-03:00",
+ "atualizado_em": "2026-12-21T12:12:49-03:00",
  "data_referencia": "2026-12-19",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -2354,7 +2354,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 3,
    "status": "ok",
-   "obs": "Cabeçalho 'Fechamentos (transplante): 0', mas a venda listada (12.500) conta: confirmado pela Karina em 16/12/2026"
+   "obs": "Cabeçalho 'Fechamentos (transplante): 0', mas a venda listada (12.500) conta: confirmado pela Karina em 16/12 e 21/12/2026"
   },
   {
    "data": "2026-12-09",
@@ -2981,7 +2981,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Relatório enviado em 21/12 às 10:52; inclui 1 segundo transplante (9k) e 1 paciente já atendido antes"
+   "obs": "Relatório enviado em 21/12 às 10:52; inclui 1 segundo transplante (9k) e 1 paciente já atendido antes; a venda de 18.900 é de paciente diferente da venda de 13.900 em 09/12 (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-18",
@@ -3010,8 +3010,8 @@ window.PAINEL_DATA = {
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "folga",
-   "obs": "Sábado (escala): sem relatório"
+   "status": "pendente",
+   "obs": "Trabalhou no sábado: relatório pendente (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-19",
