@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-17T13:31:20-03:00",
- "data_referencia": "2026-12-16",
+ "atualizado_em": "2026-12-21T11:11:48-03:00",
+ "data_referencia": "2026-12-19",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -2832,10 +2832,226 @@ window.PAINEL_DATA = {
    "ind": 3,
    "status": "ok",
    "obs": ""
+  },
+  {
+   "data": "2026-12-17",
+   "closer": "Assucena",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 23000,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Mayara"
+    },
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": "Relatório enviado em 18/12 às 09:53"
+  },
+  {
+   "data": "2026-12-17",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 12000,
+     "canal": "V",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 1,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-17",
+   "closer": "João Pedro",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": "Relatório enviado em 18/12 às 09:46; campo Fechamento = 2"
+  },
+  {
+   "data": "2026-12-17",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 12500,
+     "canal": "P",
+     "origem": "ind"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": "Campo Vídeos em branco; paciente já atendido antes"
+  },
+  {
+   "data": "2026-12-18",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": ""
+  },
+  {
+   "data": "2026-12-18",
+   "closer": "Fabi",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 11900,
+     "canal": "V",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório sem data, enviado em 18/12 às 18:15"
+  },
+  {
+   "data": "2026-12-18",
+   "closer": "João Pedro",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 11100,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 9000,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 11900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 21/12 às 10:52; inclui 1 segundo transplante (9k) e 1 paciente já atendido antes"
+  },
+  {
+   "data": "2026-12-18",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 3,
+   "vendas": [
+    {
+     "valor": 11900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Venda de paciente já atendido antes; cabeçalho Vetados 0"
+  },
+  {
+   "data": "2026-12-19",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-19",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-19",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-19",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
   }
  ],
  "agenda": {
-  "ate": "2026-12-16",
+  "ate": "2026-12-20",
   "dias": [
    {
     "data": "2026-11-03",
@@ -3332,14 +3548,14 @@ window.PAINEL_DATA = {
    {
     "data": "2026-12-07",
     "filial": "Barra",
-    "marcadas": 3,
-    "realizadas": 1
+    "marcadas": 4,
+    "realizadas": 2
    },
    {
     "data": "2026-12-07",
     "filial": "Botafogo",
-    "marcadas": 9,
-    "realizadas": 7
+    "marcadas": 8,
+    "realizadas": 6
    },
    {
     "data": "2026-12-07",
@@ -3434,7 +3650,7 @@ window.PAINEL_DATA = {
    {
     "data": "2026-12-12",
     "filial": "Goiânia",
-    "marcadas": 5,
+    "marcadas": 4,
     "realizadas": 1
    },
    {
@@ -3465,7 +3681,7 @@ window.PAINEL_DATA = {
     "data": "2026-12-15",
     "filial": "Botafogo",
     "marcadas": 9,
-    "realizadas": 3
+    "realizadas": 4
    },
    {
     "data": "2026-12-15",
@@ -3477,7 +3693,7 @@ window.PAINEL_DATA = {
     "data": "2026-12-16",
     "filial": "Barra",
     "marcadas": 2,
-    "realizadas": 1
+    "realizadas": 2
    },
    {
     "data": "2026-12-16",
@@ -3488,8 +3704,56 @@ window.PAINEL_DATA = {
    {
     "data": "2026-12-16",
     "filial": "Goiânia",
-    "marcadas": 5,
+    "marcadas": 4,
     "realizadas": 3
+   },
+   {
+    "data": "2026-12-17",
+    "filial": "Barra",
+    "marcadas": 4,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-17",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 8
+   },
+   {
+    "data": "2026-12-17",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 2
+   },
+   {
+    "data": "2026-12-18",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-18",
+    "filial": "Botafogo",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-18",
+    "filial": "Goiânia",
+    "marcadas": 5,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-12-19",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-19",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 2
    }
   ]
  }
