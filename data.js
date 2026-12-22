@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-21T12:12:49-03:00",
- "data_referencia": "2026-12-19",
+ "atualizado_em": "2026-12-22T11:08:17-03:00",
+ "data_referencia": "2026-12-21",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -3004,14 +3004,25 @@ window.PAINEL_DATA = {
   {
    "data": "2026-12-19",
    "closer": "Assucena",
-   "avP": 0,
+   "avP": 2,
    "avV": 0,
-   "vendas": [],
+   "vendas": [
+    {
+     "valor": 20000,
+     "canal": "P",
+     "origem": "Joyce"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Assucena"
+    }
+   ],
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "pendente",
-   "obs": "Trabalhou no sábado: relatório pendente (confirmado pela Karina em 21/12/2026)"
+   "status": "ok",
+   "obs": "Relatório enviado em 22/12 às 10:25; trabalhou no sábado (confirmado pela Karina em 21/12/2026)"
   },
   {
    "data": "2026-12-19",
@@ -3048,10 +3059,96 @@ window.PAINEL_DATA = {
    "ind": 0,
    "status": "folga",
    "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-21",
+   "closer": "Assucena",
+   "avP": 4,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 20000,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 10000,
+     "canal": "P",
+     "origem": "Joyce"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 22/12 às 10:31; 1 venda de paciente já atendido antes; sessão avulsa de tratamento (500) não é venda"
+  },
+  {
+   "data": "2026-12-21",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11900,
+     "canal": "P",
+     "origem": "Joyce"
+    },
+    {
+     "valor": 14000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório sem data, enviado em 22/12 às 09:21 em resposta ao pedido dos relatórios de 21/12: considerado 21/12; 1 venda de paciente já atendido antes"
+  },
+  {
+   "data": "2026-12-21",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Jordana"
+    },
+    {
+     "valor": 13000,
+     "canal": "V",
+     "origem": "Luana"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 22/12 às 09:22; campo Fechamento Transplante = 2; tratamento fechado (10.500) não é venda"
+  },
+  {
+   "data": "2026-12-21",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "pendente",
+   "obs": ""
   }
  ],
  "agenda": {
-  "ate": "2026-12-20",
+  "ate": "2026-12-21",
   "dias": [
    {
     "data": "2026-11-03",
@@ -3735,7 +3832,7 @@ window.PAINEL_DATA = {
     "data": "2026-12-18",
     "filial": "Botafogo",
     "marcadas": 2,
-    "realizadas": 1
+    "realizadas": 2
    },
    {
     "data": "2026-12-18",
@@ -3753,7 +3850,25 @@ window.PAINEL_DATA = {
     "data": "2026-12-19",
     "filial": "Botafogo",
     "marcadas": 4,
-    "realizadas": 2
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-21",
+    "filial": "Barra",
+    "marcadas": 3,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-21",
+    "filial": "Botafogo",
+    "marcadas": 12,
+    "realizadas": 8
+   },
+   {
+    "data": "2026-12-21",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 0
    }
   ]
  }
