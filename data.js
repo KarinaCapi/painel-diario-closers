@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-22T11:08:17-03:00",
+ "atualizado_em": "2026-12-22T12:17:44-03:00",
  "data_referencia": "2026-12-21",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3092,16 +3092,16 @@ window.PAINEL_DATA = {
    "data": "2026-12-21",
    "closer": "Fabi",
    "avP": 0,
-   "avV": 0,
+   "avV": 2,
    "vendas": [
     {
      "valor": 11900,
-     "canal": "P",
+     "canal": "V",
      "origem": "Joyce"
     },
     {
      "valor": 14000,
-     "canal": "P",
+     "canal": "V",
      "origem": "Waleska"
     }
    ],
@@ -3109,7 +3109,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Relatório sem data, enviado em 22/12 às 09:21 em resposta ao pedido dos relatórios de 21/12: considerado 21/12; 1 venda de paciente já atendido antes"
+   "obs": "Relatório sem data, enviado em 22/12 às 09:21: vale 21/12; as 2 avaliações e os 2 fechamentos foram por vídeo (confirmado pela Karina em 22/12/2026); 1 venda de paciente já atendido antes"
   },
   {
    "data": "2026-12-21",
