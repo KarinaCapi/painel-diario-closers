@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-22T12:17:44-03:00",
+ "atualizado_em": "2026-12-22T12:28:04-03:00",
  "data_referencia": "2026-12-21",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3143,8 +3143,8 @@ window.PAINEL_DATA = {
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "pendente",
-   "obs": ""
+   "status": "folga",
+   "obs": "Atestado (informado pela Karina em 22/12/2026)"
   }
  ],
  "agenda": {
