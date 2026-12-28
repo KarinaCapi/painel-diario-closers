@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-22T12:28:04-03:00",
- "data_referencia": "2026-12-21",
+ "atualizado_em": "2026-12-28T11:16:33-03:00",
+ "data_referencia": "2026-12-26",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -3144,11 +3144,172 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "folga",
-   "obs": "Atestado (informado pela Karina em 22/12/2026)"
+   "obs": "Atestado (informado pela Karina em 22/12/2026); relatório de 21/12 enviado em 28/12 às 10:04 com tudo zerado e 3 indicações: mantido como folga até a Karina confirmar"
+  },
+  {
+   "data": "2026-12-22",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "pendente",
+   "obs": "Sem relatório (cobrado pela Karina em 28/12)"
+  },
+  {
+   "data": "2026-12-22",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "pendente",
+   "obs": "Sem relatório"
+  },
+  {
+   "data": "2026-12-22",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 1,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 27/12 às 20:30; campos de atendimento em branco; tratamento fechado (6k) não é venda"
+  },
+  {
+   "data": "2026-12-22",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [],
+   "trat": 1,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 28/12 às 10:04; tratamento fechado (5k) não é venda"
+  },
+  {
+   "data": "2026-12-23",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Filial fechada em 23/12"
+  },
+  {
+   "data": "2026-12-23",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Filial fechada em 23/12"
+  },
+  {
+   "data": "2026-12-23",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Filial fechada em 23/12"
+  },
+  {
+   "data": "2026-12-23",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "ind"
+    },
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 28/12 às 10:04; campo Fechamentos = 2; 1 venda de paciente já atendido antes; renovação (2.500) não é venda"
+  },
+  {
+   "data": "2026-12-26",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-26",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
+  },
+  {
+   "data": "2026-12-26",
+   "closer": "João Pedro",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 16900,
+     "canal": "P",
+     "origem": "Jordana"
+    }
+   ],
+   "trat": 1,
+   "vet": 0,
+   "ind": 5,
+   "status": "ok",
+   "obs": "Relatório enviado em 27/12 às 20:33; campo Fechamento Transplante = 1; tratamento fechado não é venda"
+  },
+  {
+   "data": "2026-12-26",
+   "closer": "Luana",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Sábado (escala): sem relatório"
   }
  ],
  "agenda": {
-  "ate": "2026-12-21",
+  "ate": "2026-12-27",
   "dias": [
    {
     "data": "2026-11-03",
@@ -3869,6 +4030,36 @@ window.PAINEL_DATA = {
     "filial": "Goiânia",
     "marcadas": 3,
     "realizadas": 0
+   },
+   {
+    "data": "2026-12-22",
+    "filial": "Botafogo",
+    "marcadas": 9,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-22",
+    "filial": "Goiânia",
+    "marcadas": 4,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-23",
+    "filial": "Goiânia",
+    "marcadas": 2,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-26",
+    "filial": "Botafogo",
+    "marcadas": 7,
+    "realizadas": 3
+   },
+   {
+    "data": "2026-12-26",
+    "filial": "Goiânia",
+    "marcadas": 1,
+    "realizadas": 1
    }
   ]
  }
