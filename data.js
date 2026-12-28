@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-28T12:14:07-03:00",
+ "atualizado_em": "2026-12-28T12:48:41-03:00",
  "data_referencia": "2026-12-26",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3149,14 +3149,25 @@ window.PAINEL_DATA = {
   {
    "data": "2026-12-22",
    "closer": "Assucena",
-   "avP": 0,
+   "avP": 2,
    "avV": 0,
-   "vendas": [],
+   "vendas": [
+    {
+     "valor": 13000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 10000,
+     "canal": "P",
+     "origem": "Assucena"
+    }
+   ],
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "pendente",
-   "obs": "Sem relatório; mantido pendente (confirmado pela Karina em 28/12/2026)"
+   "status": "ok",
+   "obs": "Relatório enviado em 28/12 às 12:12; campo Fechamento Transplante = 2"
   },
   {
    "data": "2026-12-22",
@@ -3168,7 +3179,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "folga",
-   "obs": "Férias (confirmado pela Karina em 28/12/2026)"
+   "obs": "Férias até 03/01/2027, volta em 04/01 (confirmado pela Karina em 28/12/2026)"
   },
   {
    "data": "2026-12-22",
