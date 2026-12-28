@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-28T11:16:33-03:00",
+ "atualizado_em": "2026-12-28T12:14:07-03:00",
  "data_referencia": "2026-12-26",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3144,7 +3144,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "folga",
-   "obs": "Atestado (informado pela Karina em 22/12/2026); relatório de 21/12 enviado em 28/12 às 10:04 com tudo zerado e 3 indicações: mantido como folga até a Karina confirmar"
+   "obs": "Atestado (confirmado pela Karina em 28/12/2026); relatório zerado enviado em 28/12 desconsiderado"
   },
   {
    "data": "2026-12-22",
@@ -3156,7 +3156,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "pendente",
-   "obs": "Sem relatório (cobrado pela Karina em 28/12)"
+   "obs": "Sem relatório; mantido pendente (confirmado pela Karina em 28/12/2026)"
   },
   {
    "data": "2026-12-22",
@@ -3167,8 +3167,8 @@ window.PAINEL_DATA = {
    "trat": 0,
    "vet": 0,
    "ind": 0,
-   "status": "pendente",
-   "obs": "Sem relatório"
+   "status": "folga",
+   "obs": "Férias (confirmado pela Karina em 28/12/2026)"
   },
   {
    "data": "2026-12-22",
@@ -3263,7 +3263,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "folga",
-   "obs": "Sábado (escala): sem relatório"
+   "obs": "Sábado (escala): sem relatório; folga confirmada pela Karina em 28/12/2026"
   },
   {
    "data": "2026-12-26",
@@ -3305,7 +3305,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "folga",
-   "obs": "Sábado (escala): sem relatório"
+   "obs": "Sábado (escala): sem relatório; folga confirmada pela Karina em 28/12/2026"
   }
  ],
  "agenda": {
