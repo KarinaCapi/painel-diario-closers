@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-28T12:48:41-03:00",
- "data_referencia": "2026-12-26",
+ "atualizado_em": "2026-12-29T11:25:00-03:00",
+ "data_referencia": "2026-12-28",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -3317,10 +3317,90 @@ window.PAINEL_DATA = {
    "ind": 0,
    "status": "folga",
    "obs": "Sábado (escala): sem relatório; folga confirmada pela Karina em 28/12/2026"
+  },
+  {
+   "data": "2026-12-28",
+   "closer": "Assucena",
+   "avP": 2,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "Assucena"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 29/12 às 10:26; campo Fechamento Transplante = 2"
+  },
+  {
+   "data": "2026-12-28",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "folga",
+   "obs": "Férias até 03/01/2027, volta em 04/01 (confirmado pela Karina em 28/12/2026)"
+  },
+  {
+   "data": "2026-12-28",
+   "closer": "João Pedro",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [
+    {
+     "valor": 15000,
+     "canal": "P",
+     "origem": "Luana"
+    },
+    {
+     "valor": 18900,
+     "canal": "P",
+     "origem": "Joyce"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "JP"
+    },
+    {
+     "valor": 12000,
+     "canal": "P",
+     "origem": "JP"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": "Relatório enviado em 28/12 às 21:45; campo Fechamento Transplante = 4 (fechamentos de follow-up); mensagem seguinte fala em receita de 51.400, a lista soma 59.800 (TM 14.950)"
+  },
+  {
+   "data": "2026-12-28",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 1,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 3,
+   "status": "ok",
+   "obs": "Relatório enviado em 28/12 às 18:12"
   }
  ],
  "agenda": {
-  "ate": "2026-12-27",
+  "ate": "2026-12-28",
   "dias": [
    {
     "data": "2026-11-03",
@@ -3968,7 +4048,7 @@ window.PAINEL_DATA = {
     "data": "2026-12-16",
     "filial": "Botafogo",
     "marcadas": 3,
-    "realizadas": 1
+    "realizadas": 2
    },
    {
     "data": "2026-12-16",
@@ -4045,8 +4125,8 @@ window.PAINEL_DATA = {
    {
     "data": "2026-12-22",
     "filial": "Botafogo",
-    "marcadas": 9,
-    "realizadas": 0
+    "marcadas": 11,
+    "realizadas": 2
    },
    {
     "data": "2026-12-22",
@@ -4071,6 +4151,24 @@ window.PAINEL_DATA = {
     "filial": "Goiânia",
     "marcadas": 1,
     "realizadas": 1
+   },
+   {
+    "data": "2026-12-28",
+    "filial": "Barra",
+    "marcadas": 1,
+    "realizadas": 0
+   },
+   {
+    "data": "2026-12-28",
+    "filial": "Botafogo",
+    "marcadas": 11,
+    "realizadas": 4
+   },
+   {
+    "data": "2026-12-28",
+    "filial": "Goiânia",
+    "marcadas": 3,
+    "realizadas": 2
    }
   ]
  }
