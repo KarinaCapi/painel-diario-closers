@@ -8,6 +8,7 @@ Segunda a sexta, 11h (America/Sao_Paulo). D-1 = último dia de atendimento antes
 
 ## Pendências
 Relatório que faltar (dia útil sem relatório do closer) não aparece no painel: vai como lista de pendências no resumo da conversa de cada atualização.
+Decisão da Karina em 22/12/2026: relatório com leitura duvidosa também entra como **pendência para a Karina resolver** (não como simples dúvida), com closer, dia e o que precisa ser definido. Exemplos: relatório sem data; fechamento sem indicar se foi presencial ou vídeo (ex.: "Atendimento 0" com fechamentos e sem a palavra vídeo); cabeçalho diferente da lista; relatório postado por outra pessoa. Enquanto ela não responder, lance pela leitura padrão (sem "vídeo" = presencial; sem data = dia a que o relatório responde) e mantenha na lista de pendências a cada execução. Depois que ela resolver, grave em `obs` "confirmado pela Karina em ..." e não cite mais.
 
 ## Fonte
 Somente o grupo de WhatsApp **"Closeres"** (WhatsApp Web logado no Chrome da Karina). O relatório oficial do closer é a única fonte que confirma uma venda. Não usar planilha.
@@ -37,6 +38,8 @@ Decisão da Karina em 17/12/2026: a tabela "Por filial e closer" mostra o percen
 ## Closers ativos (unidade)
 João Pedro e Assucena → Botafogo · Fabi → Barra · Luana (Luana Melo, número +55 62 9221-6439) → Goiânia.
 A venda é do autor do relatório. Para um closer novo, adicionar em `closers` dentro do `data.js`.
+Férias (informado pela Karina em 28/12/2026): **Fabi de 22/12/2026 a 03/01/2027, volta em 04/01/2027**. Nesses dias, sem relatório dela = `status:"folga"` com `obs:"Férias até 03/01/2027, volta em 04/01 (confirmado pela Karina em 28/12/2026)"` (não é pendência). Se ela mandar relatório nesse período, vale o relatório.
+**Regra de férias (decisão da Karina em 30/12/2026):** venda de paciente de um closer de férias, atendido por outro closer, conta sempre para o closer de férias e a filial dele (ex.: relatório da Fabi em 29/12/2026). Lance no registro do closer de férias, com `status:"ok"`, e não cite como pendência.
 
 ## Metas e dias úteis (no `data.js`)
 - `meta_diaria` por mês e filial (vendas por dia útil): nov/2026 Botafogo 3, Barra 1, Goiânia 2; dez/2026 Botafogo 4, Barra 1, Goiânia 1. Mês sem entrada usa o último mês definido: ao virar o mês, peça a meta nova à gestão.

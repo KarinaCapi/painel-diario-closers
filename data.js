@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-30T11:45:00-03:00",
+ "atualizado_em": "2026-12-30T12:00:00-03:00",
  "data_referencia": "2026-12-29",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3384,7 +3384,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 3,
    "status": "ok",
-   "obs": "Relatório enviado em 28/12 às 21:45; campo Fechamento Transplante = 4 (fechamentos de follow-up); mensagem seguinte fala em receita de 51.400, a lista soma 59.800 (TM 14.950)"
+   "obs": "Relatório enviado em 28/12 às 21:45; campo Fechamento Transplante = 4 (fechamentos de follow-up); mensagem seguinte fala em receita de 51.400, vale a soma da lista 59.800 (TM 14.950) (confirmado pela Karina em 30/12/2026)"
   },
   {
    "data": "2026-12-28",
