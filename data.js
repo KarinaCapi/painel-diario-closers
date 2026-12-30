@@ -1,5 +1,5 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-30T11:30:00-03:00",
+ "atualizado_em": "2026-12-30T11:45:00-03:00",
  "data_referencia": "2026-12-29",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
@@ -3327,7 +3327,7 @@ window.PAINEL_DATA = {
     {
      "valor": 12000,
      "canal": "P",
-     "origem": "Assucena"
+     "origem": "ind"
     },
     {
      "valor": 13900,
@@ -3339,7 +3339,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Relatório enviado em 29/12 às 10:26; campo Fechamento Transplante = 2"
+   "obs": "Relatório enviado em 29/12 às 10:26; campo Fechamento Transplante = 2; venda de 12k é individual por indicação, sem agendamento (confirmado pela Karina em 30/12/2026)"
   },
   {
    "data": "2026-12-28",
@@ -3437,7 +3437,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Relatório enviado em 29/12 às 20:17 durante as férias (vale o relatório); campo Fechamento = 2, Atendimento 0 e sem a palavra vídeo: lançado como presencial; inclui 1 segundo transplante (10k)"
+   "obs": "Relatório enviado em 29/12 às 20:17 durante as férias: pacientes dela, atendidos por outro closer; as vendas contam para Fabi e Barra (confirmado pela Karina em 30/12/2026); inclui 1 segundo transplante (10k); sem a palavra vídeo = presencial"
   },
   {
    "data": "2026-12-29",
@@ -3449,7 +3449,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 0,
    "status": "ok",
-   "obs": "Sem atendimento (mensagem em 30/12 às 10:11)"
+   "obs": "Sem atendimento (mensagem em 30/12 às 10:11, após cobrança) (confirmado pela Karina em 30/12/2026)"
   },
   {
    "data": "2026-12-29",
@@ -3467,7 +3467,7 @@ window.PAINEL_DATA = {
    "vet": 0,
    "ind": 4,
    "status": "ok",
-   "obs": "Relatório enviado em 29/12 às 17:33 com a data 28/12; pacientes diferentes do relatório de 28/12 (enviado em 28/12 às 18:12): lançado em 29/12 até a Karina confirmar"
+   "obs": "Relatório enviado em 29/12 às 17:33 com a data 28/12 por erro de digitação: é de 29/12 (confirmado pela Karina em 30/12/2026)"
   }
  ],
  "agenda": {
