@@ -1,6 +1,6 @@
 window.PAINEL_DATA = {
- "atualizado_em": "2026-12-29T11:25:00-03:00",
- "data_referencia": "2026-12-28",
+ "atualizado_em": "2026-12-30T11:30:00-03:00",
+ "data_referencia": "2026-12-29",
  "fonte": "Grupo de WhatsApp 'Closeres' (relatórios diários)",
  "closers": [
   {
@@ -3397,10 +3397,81 @@ window.PAINEL_DATA = {
    "ind": 3,
    "status": "ok",
    "obs": "Relatório enviado em 28/12 às 18:12"
+  },
+  {
+   "data": "2026-12-29",
+   "closer": "Assucena",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 11000,
+     "canal": "P",
+     "origem": "Fabi"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 29/12 às 20:59; campo Fechamento Transplante = 1; paciente atendido presencialmente em 28/12 e fechado em 29/12"
+  },
+  {
+   "data": "2026-12-29",
+   "closer": "Fabi",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 10000,
+     "canal": "P",
+     "origem": "Fabi"
+    },
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Joyce"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Relatório enviado em 29/12 às 20:17 durante as férias (vale o relatório); campo Fechamento = 2, Atendimento 0 e sem a palavra vídeo: lançado como presencial; inclui 1 segundo transplante (10k)"
+  },
+  {
+   "data": "2026-12-29",
+   "closer": "João Pedro",
+   "avP": 0,
+   "avV": 0,
+   "vendas": [],
+   "trat": 0,
+   "vet": 0,
+   "ind": 0,
+   "status": "ok",
+   "obs": "Sem atendimento (mensagem em 30/12 às 10:11)"
+  },
+  {
+   "data": "2026-12-29",
+   "closer": "Luana",
+   "avP": 1,
+   "avV": 0,
+   "vendas": [
+    {
+     "valor": 13900,
+     "canal": "P",
+     "origem": "Waleska"
+    }
+   ],
+   "trat": 0,
+   "vet": 0,
+   "ind": 4,
+   "status": "ok",
+   "obs": "Relatório enviado em 29/12 às 17:33 com a data 28/12; pacientes diferentes do relatório de 28/12 (enviado em 28/12 às 18:12): lançado em 29/12 até a Karina confirmar"
   }
  ],
  "agenda": {
-  "ate": "2026-12-28",
+  "ate": "2026-12-29",
   "dias": [
    {
     "data": "2026-11-03",
@@ -4126,7 +4197,7 @@ window.PAINEL_DATA = {
     "data": "2026-12-22",
     "filial": "Botafogo",
     "marcadas": 11,
-    "realizadas": 2
+    "realizadas": 3
    },
    {
     "data": "2026-12-22",
@@ -4169,6 +4240,18 @@ window.PAINEL_DATA = {
     "filial": "Goiânia",
     "marcadas": 3,
     "realizadas": 2
+   },
+   {
+    "data": "2026-12-29",
+    "filial": "Botafogo",
+    "marcadas": 4,
+    "realizadas": 1
+   },
+   {
+    "data": "2026-12-29",
+    "filial": "Goiânia",
+    "marcadas": 2,
+    "realizadas": 1
    }
   ]
  }
